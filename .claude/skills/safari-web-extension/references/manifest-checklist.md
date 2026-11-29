@@ -1,6 +1,6 @@
 # Manifest checklist
 
-Run before editing `extension/manifest.json` or adding files under `extension/`. Current state: MV3, `default_locale: "en"`, background page with `type: "module"` and `persistent: false`, one content script on `*://*.youtube.com/*`, `action` with `popup.html` and an SVG toolbar icon, `permissions: []`, `strict_min_version: "17.0"`; `tests/manifest.test.js` pins these.
+Run before editing `extension/manifest.json` or adding files under `extension/`. Current state: MV3, `default_locale: "en"`, background page with `type: "module"` and `persistent: false`, two content-script entries on `*://*.youtube.com/*` (`page.js` and `winfull.js` in `world: "MAIN"`; `defaults.js`, `content.js` and the `content-*.js` modules in the isolated world), both `document_start` and `all_frames`, `action` with an SVG toolbar icon and no popup (the click opens `options_ui.page`), `permissions: ["storage", "cookies"]`, `optional_host_permissions` for the SponsorBlock and Return YouTube Dislike APIs, `strict_min_version: "17.0"`; `tests/manifest.test.js` pins these.
 
 ## 1. Is the key supported?
 
@@ -21,7 +21,7 @@ Run before editing `extension/manifest.json` or adding files under `extension/`.
 
 | Check | Detail | Source |
 | --- | --- | --- |
-| Every referenced file exists under `extension/` | `js`, `css`, `default_popup`, `default_icon`, `icons`, `_locales/<default_locale>/messages.json`; the test checks presence | `tests/manifest.test.js` |
+| Every referenced file exists under `extension/` | `js`, `css`, `options_ui.page`, `default_icon`, `icons`, `_locales/<default_locale>/messages.json`; the test checks presence | `tests/manifest.test.js` |
 | New subfolder | Add it to `opaque-folders` on the `extension` folder entry in `Commander.xcodeproj/project.xcproj` (currently `_locales`, `images`), then `xcrun xcprojformatter --update Commander.xcodeproj` and `xcodebuild -list`; without it Xcode flattens the folder into the bundle `Resources/` | `.atlas/research/2026-11-02-xcode27-xcproj-format-notes.md` |
 | Only shipped files inside `extension/` | Tests, fixtures and notes stay outside; everything inside is copied into the `.appex` | https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension |
 
@@ -46,7 +46,7 @@ Run before editing `extension/manifest.json` or adding files under `extension/`.
 | Check | Detail | Source |
 | --- | --- | --- |
 | `permissions` minimal | API permissions never prompt, host patterns do; the test rejects `<all_urls>`, `*://*/*`, `webRequest`, `webRequestBlocking`, `tabs` | https://developer.apple.com/documentation/safariservices/managing-safari-web-extension-permissions |
-| `host_permissions` vs `optional_host_permissions` | Needed on every page: `host_permissions`; user-triggered feature: optional plus `browser.permissions.request` from the popup | https://developer.apple.com/documentation/safariservices/managing-safari-web-extension-permissions , https://developer.apple.com/videos/play/wwdc2026/216/ |
+| `host_permissions` vs `optional_host_permissions` | Needed on every page: `host_permissions`; user-triggered feature: optional plus `browser.permissions.request` from the options page | https://developer.apple.com/documentation/safariservices/managing-safari-web-extension-permissions , https://developer.apple.com/videos/play/wwdc2026/216/ |
 | `declarativeNetRequest` | Add `declarativeNetRequestWithHostAccess` only when a rule redirects or modifies headers | https://webkit.org/blog/13966/webkit-features-in-safari-16-4/ |
 | `nativeMessaging` | Required before any `sendNativeMessage` call; background and extension pages only | https://developer.apple.com/documentation/safariservices/messaging-between-the-app-and-javascript-in-a-safari-web-extension |
 
@@ -63,7 +63,7 @@ Run before editing `extension/manifest.json` or adding files under `extension/`.
 | Check | Detail | Source |
 | --- | --- | --- |
 | `content_security_policy.extension_pages` only when needed | MV3 default already forbids remote scripts, inline scripts and `eval`; object form; `sandbox` unsupported | https://developer.apple.com/videos/play/wwdc2022/10099/ , https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Browser_compatibility_for_manifest.json |
-| Popup markup | `<script type="module" src="popup.js">`, no inline handlers or `javascript:` URLs | https://developer.apple.com/videos/play/wwdc2022/10099/ |
+| Extension page markup | Script files only (`<script src="options.js">`), no inline handlers or `javascript:` URLs | https://developer.apple.com/videos/play/wwdc2022/10099/ |
 | `web_accessible_resources` | Object form with `matches` limited to the YouTube hosts | https://developer.apple.com/videos/play/wwdc2022/10099/ |
 
 ## 9. i18n

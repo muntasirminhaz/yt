@@ -35,7 +35,7 @@ Run the matching rows before writing code. A failed row is a blocker to raise, n
 | A purchase | In-app purchase only, in the container app only, never in the extension; restore purchases; no license keys or codes | 3.1.1, 4.4 |
 | A login | Prefer none. A third-party login for a primary account needs an equivalent privacy-preserving option (Sign in with Apple is the usual one); account creation needs in-app deletion | 4.8, 5.1.1(v) |
 | Product name, icon, listing copy, in-app strings | Naming rule below; no YouTube logo, red-and-white play-button trade dress, or "YouTube" inside our product name | 5.2.1, 2.3.7, brand page |
-| Extension UI (popup, injected controls) | No ads, marketing or purchases; must not cover or imitate Safari or system UI | 4.4, 4.4.2, 2.5.18 |
+| Extension UI (options page, injected controls) | No ads, marketing or purchases; must not cover or imitate Safari or system UI | 4.4, 4.4.2, 2.5.18 |
 | Deployment target or SDK | Still runs on the current Safari and OS; app and extension targets stay identical | 2.5.1, 4.4.2 |
 
 ## Pre-submission checklist
@@ -44,7 +44,7 @@ Run the matching rows before writing code. A failed row is a blocker to raise, n
 |---|---|---|
 | 1 | Program and record | Enrolled; Account Holder signed the latest agreement; team set on all four targets; record created with the final name and the app bundle ID; both platforms on one record |
 | 2 | Name and marks | Name "Commander" done; icon still to be drawn and must pass `references/naming-and-trademark.md` |
-| 3 | Build | Release archive per platform tested on a device and a Mac running the current OS: extension enables, content script runs after the site grant, popup is a sheet on iPhone and a popover on iPad and Mac, no crash |
+| 3 | Build | Release archive per platform tested on a device and a Mac running the current OS: extension enables, content script runs after the site grant, toolbar button opens the options page, no crash |
 | 4 | Manifest | `extension/manifest.json` permissions and hosts minimal; `scripts/test.sh js` green |
 | 5 | Privacy manifests | Both files match the code; privacy report generated from the archive |
 | 6 | Privacy policy | Published at a public HTTPS URL, entered in App Store Connect, linked inside the container app |

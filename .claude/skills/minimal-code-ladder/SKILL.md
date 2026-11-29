@@ -32,11 +32,11 @@ Understand the flow first: read the task, the affected files in `extension/` or 
 | Rung | Instinct | Ladder result |
 |------|----------|---------------|
 | 1 | Add a settings-migration layer for the first release | No stored settings exist yet; skip it |
-| 2 | Write a second `sendMessage` wrapper in `popup.js` | Reuse the listener pattern already in `background.js` |
+| 2 | Write a second `sendMessage` wrapper in `options.js` | Reuse the listener pattern already in `background.js` |
 | 3 | Hand-roll a URL parser for the watch page | `new URL(location.href).searchParams.get("v")` |
 | 3 | Write a Swift JSON encoder for the native reply | `Codable` and `JSONSerialization` from Foundation |
 | 4 | Build a timer loop in the background script | `browser.alarms.create` plus `onAlarm`; survives iOS unloading the background |
-| 4 | Ship a dark-mode toggle in the popup | `color-scheme: light dark` and `font: -apple-system-body` |
+| 4 | Ship a dark-mode toggle in the options page | `color-scheme: light dark` and `font: -apple-system-body` |
 | 4 | Sync a setting app-to-extension over native messaging | `UserDefaults(suiteName: "group.<app id>")` via App Groups |
 | 5 | Add a test runner or assertion library | `node:test` and `node:assert/strict`, already used in `tests/` |
 | 6 | A helper class to read one stored key | `const { muted = false } = await browser.storage.local.get("muted");` |

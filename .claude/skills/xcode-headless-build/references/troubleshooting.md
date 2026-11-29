@@ -4,7 +4,7 @@
 |---|---|---|
 | `xcode-select: error: tool 'xcodebuild' requires Xcode` | Active developer dir is Command Line Tools (local) | Prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`; the scripts do; or the user runs `sudo xcode-select -s /Applications/Xcode.app` once |
 | `xcrun: error: unable to find utility "simctl"` | Same cause | Same fix |
-| `requires a development team` or `No signing certificate` | Automatic signing with no team (local state) | `CODE_SIGNING_ALLOWED=NO` (simulator, compile) or `SIGN=adhoc` (macOS run); team signing waits for enrolment |
+| `requires a development team` or `No signing certificate` | Build invoked without the project team or its certificate | `CODE_SIGNING_ALLOWED=NO` (simulator, compile) or `SIGN=adhoc` (macOS run); `SIGN=auto` (team in the project; used by `scripts/run-ios-device.sh`) |
 | `Unable to find a destination matching {name=iPhone 17 Pro, OS=27.2}` | Device names are per runtime (local) | `xcrun simctl list devices available`, pass `id=<UDID>` |
 | `open -a Simulator` says "Unable to find application named 'Simulator'" | Xcode 27.2 ships the simulator window as Device Hub (local) | `open -a /Applications/Xcode.app/Contents/Applications/DeviceHub.app`; `simctl` boot, install, launch and openurl work without any window |
 | Build succeeds but Safari does not list the extension | App never launched, or Safari developer toggles off | `open <Commander.app>` once; Settings > Advanced > web developer features; Settings > Developer > Allow unsigned extensions (resets on quit); check `pluginkit -mAvvv -p com.apple.Safari.web-extension` |

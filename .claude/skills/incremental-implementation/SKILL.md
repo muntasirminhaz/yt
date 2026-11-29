@@ -1,6 +1,6 @@
 ---
 name: incremental-implementation
-description: "Incremental implementation for agents: build features as thin vertical slices across storage, background, content script, popup and the Swift bridge; test each slice; keep every change revertible. Use when implementing any multi-step feature or fix."
+description: "Incremental implementation for agents: build features as thin vertical slices across storage, background, content script, options page and the Swift bridge; test each slice; keep every change revertible. Use when implementing any multi-step feature or fix."
 license: MIT
 metadata:
   author: Agent execution patterns
@@ -23,11 +23,11 @@ Build features in thin vertical slices: one complete path from stored setting to
 
 ## 1. Vertical Slice Architecture
 
-A slice here spans setting, background, content script or popup, optional Swift bridge, test. Each one is demonstrable with `scripts/run-mac.sh` and independently revertible.
+A slice here spans setting, background, content script or options page, optional Swift bridge, test. Each one is demonstrable with `scripts/run-mac.sh` and independently revertible.
 
 ```
-Wrong (horizontal): all storage keys, then all listeners, then all popup UI, then wire, then test
-Right (vertical):   slice 1 = one setting + listener + popup control + node:test      (done)
+Wrong (horizontal): all storage keys, then all listeners, then all options page UI, then wire, then test
+Right (vertical):   slice 1 = one setting + listener + options page control + node:test      (done)
                     slice 2 = content script reads the setting on the watch page      (done)
                     slice 3 = app-side mirror through App Group + native message      (done)
 ```
@@ -50,7 +50,7 @@ A slice touching more than five files is two slices.
 1. Read the files in `Files` and the matching `.claude/rules/*.md`; climb the `minimal-code-ladder`.
 2. Storage and background first: keys, defaults, top-level listeners (`browser.storage.local`, `browser.alarms`).
 3. Write the `node:test` case; run `scripts/test.sh js -- --test-name-pattern <name>`.
-4. Content script or popup: smallest DOM change; feature-detect; handle mid-page injection and `m.youtube.com`.
+4. Content script or options page: smallest DOM change; feature-detect; handle mid-page injection and `m.youtube.com`.
 5. Swift bridge only if the slice needs it: `beginRequest`, JSON-serialisable payload, reply once.
 6. Quality: `scripts/lint.sh --fix`, then `scripts/build.sh macos` (JS reaches Safari only after a rebuild).
 7. Demonstrate with `scripts/run-mac.sh` or `scripts/run-ios-sim.sh`; note the result in the plan.

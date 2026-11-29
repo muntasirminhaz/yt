@@ -14,7 +14,7 @@ Guideline text: https://developer.apple.com/app-store/review/guidelines/. Patter
 | 2.3.3 screenshots | Only the container's on/off page | Screenshots of Safari with the extension acting on youtube.com | A (metadata) |
 | 2.3.7 or 5.2.1 trademark in name or metadata | "YouTube" or "YT" in name, subtitle, keywords or icon | Rename in App Store Connect and in binary strings (new build when in-app); never argue the trademark | A |
 | 4.2 Minimum functionality | Container judged a shell | Settings the extension honours, enable guide, help and privacy links; then describe them | C, then A |
-| 4.4 Extensions | Description does not disclose the extension; popup carries promo or a purchase | Disclose in the first paragraph; strip promo | A |
+| 4.4 Extensions | Description does not disclose the extension; options page or injected UI carries promo or a purchase | Disclose in the first paragraph; strip promo | A |
 | 4.4.2 host access or UI interference | Hosts beyond youtube.com, `<all_urls>`, or injected UI over Safari chrome | Narrow `matches`; keep UI inside page content | A |
 | 5.2.2 or 5.2.3 third-party terms; "Authorization must be provided upon request" | Reviewer asks for YouTube's permission; a save or download feature; anything resembling ad blocking | No media download and no ad blocking in v1; state exactly what runs where (template B); if facts were misread, appeal (judgment) | B |
 | 5.1.1(i) privacy policy | URL missing, dead, or no in-app link | Publish, link in the app and the record | A |

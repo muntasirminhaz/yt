@@ -19,8 +19,8 @@ Sources: App Store Review Guidelines https://developer.apple.com/app-store/revie
 
 | Option | Pros | Cons |
 |---|---|---|
-| Keep the WKWebView page and extend `Main.html` | One HTML/CSS/JS skill set shared with the popup, tiny Swift surface, same look on both platforms | Native feel limited; needs a JS bridge (`webkit.messageHandlers`) for every setting; Dynamic Type and VoiceOver must be handled in HTML |
-| SwiftUI settings screens | Native controls, accessibility and Dynamic Type for free, HIG-aligned on both platforms | More Swift to write and review; separate from the popup UI |
+| Keep the WKWebView page and extend `Main.html` | One HTML/CSS/JS skill set shared with the options page, tiny Swift surface, same look on both platforms | Native feel limited; needs a JS bridge (`webkit.messageHandlers`) for every setting; Dynamic Type and VoiceOver must be handled in HTML |
+| SwiftUI settings screens | Native controls, accessibility and Dynamic Type for free, HIG-aligned on both platforms | More Swift to write and review; separate from the options page UI |
 
 Decision ladder: start with the WKWebView page (already there) and move to SwiftUI only if the settings grow beyond a handful of toggles. Either way, settings must be shared with the extension through an App Group (`references/app-groups-and-entitlements.md`) or pushed via native messaging (`references/native-messaging.md`).
 

@@ -21,6 +21,8 @@ Everything here was verified on this Mac on 2026-11-02 with Xcode 27.2 unless ma
 | Build iOS Simulator | `scripts/build.sh ios` | `.../Products/<Config>-iphonesimulator/Commander.app` |
 | Run in macOS Safari | `scripts/run-mac.sh` | builds ad-hoc, launches once, prints Safari steps |
 | Run in iOS Simulator | `scripts/run-ios-sim.sh [Debug] [name-substring]` | boots, installs, launches, opens m.youtube.com |
+| Run on a connected iPhone or iPad | `scripts/run-ios-device.sh [Debug\|Release] [name-substring]` | team-signed build, `devicectl` install and launch; device unlocked and paired |
+| Live checks on real YouTube | `safaridriver -p 4444`, then `node tests/live/run.mjs [check…]` | quit Safari first; `ios.mjs` and `ipad.mjs` drive simulators |
 | Tests | `scripts/test.sh [js\|swift\|all]` | node:test now; `xcodebuild test` once a test target exists |
 | Lint | `scripts/lint.sh [--fix]` | ESLint + swift-format (repo `.swift-format`, 4 spaces) |
 
@@ -39,9 +41,9 @@ Project facts the commands depend on: project `Commander.xcodeproj`; schemes `Co
 |---|---|---|
 | none (`CODE_SIGNING_ALLOWED=NO`) | Simulator builds, CI-style compile checks | default in `scripts/build.sh` |
 | ad-hoc ("Sign to Run Locally") | Running the macOS app so the sandbox and App Group entitlements apply | `SIGN=adhoc`, sets `CODE_SIGN_IDENTITY=-` with manual style and no team |
-| team (automatic signing) | Real devices, TestFlight, App Store | needs Developer Program enrolment, `DEVELOPMENT_TEAM=<ID>` and `-allowProvisioningUpdates` |
+| team (automatic signing) | Real devices, TestFlight, App Store | `SIGN=auto`: uses the `DEVELOPMENT_TEAM` in the project with `-allowProvisioningUpdates -allowProvisioningDeviceRegistration`; `scripts/run-ios-device.sh [Debug\|Release] [name-substring]` builds this way, installs and launches on a connected iPhone or iPad |
 
-No signing identity exists on this Mac yet (`security find-identity -v -p codesigning` lists none), so team mode fails until enrolment.
+This Mac holds one Apple Development identity and no distribution identity (`security find-identity -v -p codesigning`, checked 2026-11-30): device builds work, archive export for TestFlight or the App Store does not yet. Personal-team device builds expire after 7 days; rerun the device script to refresh.
 
 ## Enabling the extension after a build
 

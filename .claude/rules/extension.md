@@ -14,7 +14,7 @@ paths:
 - `webRequest` cannot block in Safari and is unsupported on iOS; use `declarativeNetRequest` only if a feature truly needs network rules, and only with host access limited to YouTube.
 - Hosts: `*://*.youtube.com/*` covers `www.` and `m.`; `youtube-nocookie.com` and `googlevideo.com` are separate hosts and are added only when a feature needs them (App Review 4.4.2 wants minimal access).
 - iPhone serves `m.youtube.com` (different DOM); iPad serves the desktop site. Code for both, and never assume desktop selectors on iOS.
-- Popup is a full-width sheet on iPhone and a popover on iPad and Mac: no fixed widths, background on `body`, `color-scheme: light dark`, system font via `font: -apple-system-body` so Dynamic Type applies, respect `prefers-reduced-motion`.
+- There is no popup: the toolbar button opens `options.html` in a tab (`browser.action.onClicked` → `runtime.openOptionsPage()`), and in-page controls come from `content-ui.js`. Extension pages: no fixed widths, background on `body`, `color-scheme: light dark`, system font via `font: -apple-system-body` so Dynamic Type applies, respect `prefers-reduced-motion`.
 - Native messaging (`browser.runtime.sendNativeMessage`) works only from background or extension pages, never from content scripts; on iOS the app cannot push to the extension.
 - No remote code, no `eval`, no inline scripts in extension pages (MV3 CSP). No ads, marketing or purchases inside the extension (App Review 4.4).
 - Localised strings go through `_locales/<locale>/messages.json` and `browser.i18n.getMessage`; user-facing copy never says "YouTube" as part of our product name.

@@ -58,7 +58,8 @@ Symptom fixes to avoid: a 500 ms `setInterval`, or forcing a full reload. Both m
 ## 4. Debugging Workflow
 
 - Content script: Safari Web Inspector on the YouTube tab; `console.log` output appears there.
-- Background and popup: Develop menu, Web Extension Background Content; or inspect the popup.
+- Background: Develop menu, Web Extension Background Content. Options page: an ordinary tab, inspect it directly.
+- Live YouTube DOM: `safaridriver -p 4444`, then `node tests/live/run.mjs [check…]` (quit Safari first; the automation window uses its own empty settings and is signed out).
 - Swift handler: `os_log` lines in Console.app, or `log stream --predicate 'subsystem CONTAINS "com.cyberm3.commander"'` redirected to `.atlas/tmp/`.
 - Build and test failures: the scripts write `.atlas/tmp/build/<name>.log`; grep `error:|failed`, never read the whole log.
 - Time a suspect path; anything over a frame on `timeupdate` is a performance bug.

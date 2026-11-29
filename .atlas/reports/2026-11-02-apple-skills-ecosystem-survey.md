@@ -7,7 +7,7 @@ Purpose: a durable map of what Claude Code skills, plugins and MCP servers exist
 
 | Source | What it gave |
 |---|---|
-| Claude web chat suggestion (`.atlas/skills suggestion from claude web.txt`) | Names of 10 community packs and the hint that Safari extensions are the thinnest area |
+| Claude web chat suggestion (`.atlas/research/2026-11-02-claude-web-skills-suggestion.md`) | Names of 10 community packs and the hint that Safari extensions are the thinnest area |
 | 5 web articles (Medium, LinkedIn, awesomeskill.ai, aitmpl.com catalog API, codelynx.dev) | 45 skill candidates; none mention Safari extensions |
 | 16 GitHub repos cloned read-only (nothing executed) | Skill lists, licenses, SDK requirements, overlap |
 | Claude plugin directory cache on this Mac (3,605 listings) | In-account plugins: `apple-skills`, `swift-lsp` (official), HIG/App Review auditors, extension builders |

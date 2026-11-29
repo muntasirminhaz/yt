@@ -55,15 +55,16 @@ Scratch & Temp Files (no littering):
 
 Build & Run:
 
-- Use the scripts: `scripts/build.sh macos|ios [Debug|Release]`, `scripts/run-mac.sh`, `scripts/run-ios-sim.sh`, `scripts/test.sh`, `scripts/lint.sh`. They set `DEVELOPER_DIR`, pass `-quiet`, write logs to `.atlas/tmp/build/`, and print only the result and errors.
+- Use the scripts: `scripts/build.sh macos|ios [Debug|Release]`, `scripts/run-mac.sh`, `scripts/run-ios-sim.sh`, `scripts/run-ios-device.sh`, `scripts/test.sh`, `scripts/lint.sh`. `SIGN=none|adhoc|auto` picks the signing mode for `build.sh` (default `none`; `auto` uses the project team). They set `DEVELOPER_DIR`, pass `-quiet`, write logs to `.atlas/tmp/build/`, and print only the result and errors.
 - Anything the scripts don't cover: prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, add `-quiet`, redirect to `.atlas/tmp/build/<name>.log`, then grep.
 - JavaScript changes reach Safari only after a rebuild (resources are copied into the `.appex`), or through Safari's "Add Temporary Extension" loop on macOS.
+- Live checks against real YouTube: quit Safari, `safaridriver -p 4444`, then `node tests/live/run.mjs [check…]`.
 
 Project Gotchas (non-obvious; verify before relying):
 
 - Layout: the Xcode project and its source folders sit at the repo root; `extension/` is the WebExtension exactly as shipped and the xcproj references it as a sibling folder; `tests/` and `scripts/` stay outside both so nothing extra ships. Project names (scheme, bundle IDs) live in `scripts/env.sh`.
 - `xcode-select` points at Command Line Tools and `sudo` is unavailable: always use `DEVELOPER_DIR` (the scripts do).
-- "Allow unsigned extensions" in Safari resets every time Safari quits; no Apple Developer team is configured yet, so local builds are unsigned or ad-hoc signed.
+- "Allow unsigned extensions" in Safari resets every time Safari quits. The project has a development team and this Mac an Apple Development identity, so `SIGN=auto` builds run on devices; there is no distribution identity yet for TestFlight or the App Store.
 - Naming: never put "YouTube" or "YT" in the public app name or icon; "<Name> for YouTube" is permitted. The product is "Commander" (App Store listing "Commander for YouTube"); the rename record is `.atlas/runbooks/rename-checklist.md`.
 - Everything else that is path-specific (Safari API limits, xcproj editing, entitlements, App Review rules) lives in `.claude/rules/extension.md` and `.claude/rules/swift.md`, which load automatically when those files are touched.
 

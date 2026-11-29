@@ -11,7 +11,7 @@ Always-on rules live in `CLAUDE.md`; path-scoped rules in `.claude/rules/extensi
 | minimal-code-ladder | Least code that solves the task: YAGNI, reuse, platform API, native feature, installed dep, one line, minimum | Before writing, adding, fixing or refactoring any code or file |
 | context-engineering | Layered loading, progressive disclosure, noise purging | Reading files, delegating, as context grows |
 | planning-and-task-breakdown | Small verifiable tasks with acceptance criteria and risks | Before non-trivial or multi-file work; plans go to `.atlas/plans/` |
-| incremental-implementation | Thin vertical slices across storage, background, content script, popup, Swift bridge | During any multi-step feature |
+| incremental-implementation | Thin vertical slices across storage, background, content script, options page, Swift bridge | During any multi-step feature |
 | debugging-and-error-recovery | Reproduce, localize, reduce, fix, guard | Failing tests, build errors, Safari misbehaviour |
 | token-efficiency-patterns | Compress, defer, script over prose, normalize output | Writing skills, prompts, reports, delegation briefs |
 | code-review-and-quality | Scope limits, lint/test/build gates, revert fast | Before a commit or when asked if a change is ready |
@@ -20,7 +20,7 @@ Always-on rules live in `CLAUDE.md`; path-scoped rules in `.claude/rules/extensi
 
 | Skill | Focus | Activate |
 |---|---|---|
-| safari-web-extension (authored) | Manifest, content scripts, background, popup, storage, permissions, i18n, Safari API support by version, debugging, YouTube SPA navigation, mobile vs desktop DOM | Before adding a feature, editing the manifest, picking an API, or debugging code that does not run in Safari |
+| safari-web-extension (authored) | Manifest, content scripts, background, options page, storage, permissions, i18n, Safari API support by version, debugging, YouTube SPA navigation, mobile vs desktop DOM | Before adding a feature, editing the manifest, picking an API, or debugging code that does not run in Safari |
 
 ## Layer 3: Apple wrapper (Swift, xcproj, plists, entitlements)
 
@@ -52,9 +52,9 @@ Always-on rules live in `CLAUDE.md`; path-scoped rules in `.claude/rules/extensi
 | axiom-design (vendored) | HIG, SF Symbols, typography, app structure | Visual or interaction design decisions in the host app |
 | accessibility-audit (vendored) | VoiceOver, Dynamic Type, Accessibility Nutrition Labels | Before release and when adding UI |
 
-## Layer 6 (next stage): YouTube page model
+## YouTube page facts (no separate skill)
 
-`youtube-page-model` will be authored once features are designed: YouTube DOM structure, player API, navigation detection, m.youtube.com versus www.youtube.com differences.
+The planned `youtube-page-model` skill was not written. Verified page behaviour lives in `.claude/rules/extension.md` (always loaded for `extension/**`) and `.atlas/knowledge/safari-youtube-limits.md`; the live checks in `tests/live/` are the executable record of the DOM the features rely on.
 
 ## Activation strategy
 

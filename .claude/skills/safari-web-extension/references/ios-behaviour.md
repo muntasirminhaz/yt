@@ -12,11 +12,13 @@
 
 ## Popup as a sheet
 
+This project ships no popup: the toolbar button opens `options.html` in a tab. The sheet and popover rows apply only if a popup is added; the body-background, width and system-font rows apply to the options page as well.
+
 | Rule | Why | Source |
 | --- | --- | --- |
 | Full-width sheet on iPhone, popover on iPad and Mac | Safari displays the popup page "as a sheet" on iPhone; it "may be laid out taller than the content expects", in landscape too | https://developer.apple.com/videos/play/wwdc2021/10104/ |
 | Background colour on `body`, padding on the content | The sheet shows body background beyond the content | https://developer.apple.com/videos/play/wwdc2021/10104/ |
-| No fixed widths (`popup.css` uses `min-width: 240px`, `max-width: 100vw`) | The sheet is full width; the popover sizes to content | https://developer.apple.com/videos/play/wwdc2021/10104/ |
+| No fixed widths | The sheet is full width; the popover sizes to content | https://developer.apple.com/videos/play/wwdc2021/10104/ |
 | `font: -apple-system-body` (also `-apple-system-headline`, `-subheadline`, `-footnote`, `-caption1`, `-caption2`) | System text styles follow the user's Dynamic Type size; test several sizes | https://webkit.org/blog/3709/using-the-system-font-in-web-content/ , https://developer.apple.com/videos/play/wwdc2021/10104/ |
 | `:root { color-scheme: light dark; }` | Dark Mode without custom colours | https://developer.apple.com/documentation/safariservices/optimizing-your-web-extension-for-safari |
 | Pointer Events, not mouse events | Touch and pencil input | https://developer.apple.com/documentation/safariservices/optimizing-your-web-extension-for-safari |

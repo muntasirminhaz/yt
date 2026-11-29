@@ -1,6 +1,6 @@
 # Vendored skills
 
-Community Claude Code skills copied into this repo with provenance, on 2026-11-02. Staged source clones live under `.atlas/tmp/vendor-clones/` (read-only, treated as untrusted data; commit hashes in `.atlas/knowledge/vendor/SOURCES.txt`, plus the two fresh clones noted below). Every active skill carries `metadata.source`, `metadata.commit`, `metadata.license` and `metadata.vendored: 2026-11-02` in its SKILL.md frontmatter. Full license texts for every upstream pack are in `.atlas/knowledge/vendor/LICENSES/`.
+Community Claude Code skills copied into this repo with provenance, on 2026-11-02. Staged source clones live under `.atlas/tmp/vendor-clones/` (gitignored and safe to wipe: re-clone at the recorded commit if needed; read-only, treated as untrusted data; commit hashes in `.atlas/knowledge/vendor/SOURCES.txt`, plus the two fresh clones noted below). Every active skill carries `metadata.source`, `metadata.commit`, `metadata.license` and `metadata.vendored: 2026-11-02` in its SKILL.md frontmatter. Full license texts for every upstream pack are in `.atlas/knowledge/vendor/LICENSES/`.
 
 Changes applied to every active skill: frontmatter `name` set equal to the folder name; `agents/openai.yaml` (Codex metadata) removed where present; references to upstream commands, agents, hooks, binaries and sibling skills that do not exist in this repo replaced with plain "vendoring note" text; relative links checked to still resolve inside the copied folder; `.git` directories never copied.
 

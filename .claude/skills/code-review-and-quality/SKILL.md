@@ -29,7 +29,7 @@ Measure before reviewing: files changed, lines added and removed, commits, conce
 - More than one concern (extension JS, Swift bridge and project file for unrelated reasons): split.
 - More than 5 commits for one slice: squash.
 
-Valid: "feat: mute autoplay toggle. background.js, content.js, popup.*, one test. 140 lines, 5 files, 1 commit." Invalid: "Rework settings, add native sync, restyle popup. 1800 lines, 40 files, 14 commits."
+Valid: "feat: mute autoplay toggle. background.js, content.js, options.*, one test. 140 lines, 5 files, 1 commit." Invalid: "Rework settings, add native sync, restyle options. 1800 lines, 40 files, 14 commits."
 
 ## 2. Quality Gates
 
@@ -52,9 +52,9 @@ Request changes
    Issue: yt-navigate-finish and the MutationObserver both call apply()
    Fix: track the current video id; apply only when it changes
 
-2. Hard-coded copy (extension/popup.html:12)
+2. Hard-coded copy (extension/options.html:12)
    Issue: "Mute autoplay" is inline; it belongs in _locales
-   Fix: i18n key plus browser.i18n.getMessage in popup.js
+   Fix: i18n key plus browser.i18n.getMessage in options.js
 
 Approved after fixes
 ```

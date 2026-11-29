@@ -81,7 +81,7 @@ Enable paths: https://support.apple.com/guide/iphone/get-extensions-iphab0432bf6
 | Review | The first build added to an external group is reviewed; "beta app description and beta app review information are required in order to share your beta with external testers" | https://developer.apple.com/testflight/ |
 | macOS | "To use TestFlight for Mac, build your macOS apps with Xcode 13 or later"; testers install through the TestFlight app | https://developer.apple.com/help/app-store-connect/test-a-beta-version/overview-of-testflight |
 | Extension caveat | Extension details in iOS Settings appear "only ... for debug builds of your app from Xcode and not for copies from the App Store or TestFlight"; testers enable it under Settings > Apps > Safari > Extensions | https://developer.apple.com/videos/play/wwdc2021/10104/ |
-| What to test | Enable flow on both platforms, site-permission prompt, popup as sheet (iPhone) and popover (iPad, Mac), every control on `m.youtube.com` and `www.youtube.com`, sync of the enabled state across devices | https://developer.apple.com/documentation/safariservices/syncing-safari-web-extensions-across-devices-and-platforms |
+| What to test | Enable flow on both platforms, site-permission prompt, toolbar button opens the options page, every control on `m.youtube.com` and `www.youtube.com`, sync of the enabled state across devices | https://developer.apple.com/documentation/safariservices/syncing-safari-web-extensions-across-devices-and-platforms |
 
 ## 8. Archive and upload
 

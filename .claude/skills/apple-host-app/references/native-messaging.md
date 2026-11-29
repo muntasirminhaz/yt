@@ -41,7 +41,7 @@ Rules: one reply per request; never throw out of `beginRequest`; unknown `type` 
 | Popup / options page | yes | `sendNativeMessage` |
 | Content script on youtube.com | no | `browser.runtime.sendMessage` -> background `onMessage` -> `sendNativeMessage` -> reply chain |
 | Container app, macOS | push to JS | `SFSafariApplication.dispatchMessage` -> `connectNative` port |
-| Container app, iOS | none | write the App Group store; JS asks on popup open, background start or a `browser.alarms` tick |
+| Container app, iOS | none | write the App Group store; JS asks on options page open, background start or a `browser.alarms` tick |
 
 ## JavaScript side (background.js)
 

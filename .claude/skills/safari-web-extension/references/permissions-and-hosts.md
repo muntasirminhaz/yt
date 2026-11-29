@@ -42,7 +42,7 @@ Pattern rules: the host wildcard may only lead (`*.youtube.com`, never `youtube.
 | Expectation | Practice here | Source |
 | --- | --- | --- |
 | "Safari extensions should not claim access to more websites than strictly necessary to function" | `permissions: []` and one host pattern today; a new host or permission lands in the same change as the feature that needs it, with the reason recorded in the plan under `.atlas/plans/` | https://developer.apple.com/app-store/review/guidelines/ |
-| 4.4: the app should include help screens and settings; extensions may not include marketing, advertising or in-app purchases | Explanations and settings live in the container app and App Store copy, not in the popup | https://developer.apple.com/app-store/review/guidelines/ |
+| 4.4: the app should include help screens and settings; extensions may not include marketing, advertising or in-app purchases | Help lives in the container app and App Store copy; the options page holds settings only, with no marketing or purchases | https://developer.apple.com/app-store/review/guidelines/ |
 | 4.4.2: must run on the current Safari and never interfere with System or Safari UI | Verify on the installed Safari (27.2 on this Mac) before any release-facing change | https://developer.apple.com/app-store/review/guidelines/ |
 | 5.1.1 and the privacy label | On-device-only processing is not data collection; anything collected needs consent and a privacy policy link | https://developer.apple.com/app-store/app-privacy-details/ , https://developer.apple.com/app-store/review/guidelines/ |
 

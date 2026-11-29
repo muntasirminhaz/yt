@@ -1,6 +1,6 @@
 # Signing, archive, export and upload
 
-State on this Mac (2026-11-02): no signing identities, no team in the project (`CODE_SIGN_STYLE = Automatic` with no `DEVELOPMENT_TEAM`). Everything in sections 1 and 2 works today; sections 3 to 6 wait for Apple Developer Program enrolment (US$99/year, https://developer.apple.com/programs/).
+State on this Mac (2026-11-30): `DEVELOPMENT_TEAM` is set in the project (`CODE_SIGN_STYLE = Automatic`) and one Apple Development identity exists; there is no distribution identity. Sections 1 and 2 work, and so do team-signed device builds (`SIGN=auto scripts/build.sh ios`, `scripts/run-ios-device.sh`). Archive export and upload in the later sections need a paid Apple Developer Program membership and a distribution identity (US$99/year, https://developer.apple.com/programs/); the sections below were written before the team existed, so re-verify each step on first use.
 
 ## 1. Unsigned builds (today)
 
