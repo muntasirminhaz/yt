@@ -39,7 +39,7 @@ What was done before any extension feature work, in one place for the next sessi
 - App icons (empty asset catalogs) before the first archive.
 - Consider turning ultracode off; it pushes toward large multi-agent runs.
 
-Status 2026-11-30: device builds are signed (team in the project, Apple Development identity; no distribution identity yet), product renamed to Commander (`com.cyberm3.commander`) and icons shipped. Token rotation is unconfirmed. The reference screenshots moved to `.atlas/research/Enhancer for YouTube chrome/`.
+Status 2026-11-30: paid Developer Program team `NRZ49VJVL5` set on all four targets (no Apple Distribution certificate yet), product renamed to Commander (`com.cyberm3.commander`) and icons shipped. Token rotation is unconfirmed. The reference screenshots moved to `.atlas/research/Enhancer for YouTube chrome/`.
 
 ## Next session
 - Feature design for the extension; the saved reference screenshots are in `.atlas/research/images/`. Start by reading `CLAUDE.md`, `.claude/skills/OVERVIEW.md`, `.atlas/runbooks/build-run-debug.md`.

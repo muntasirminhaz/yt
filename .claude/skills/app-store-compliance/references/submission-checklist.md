@@ -2,7 +2,7 @@
 
 Blocks are in dependency order. Apple's timings are quoted where it states them; otherwise plan days per cycle.
 
-## 1. Apple Developer Program (none yet)
+## 1. Apple Developer Program (active: team `NRZ49VJVL5`, through 2027-11-24)
 
 | Item | Detail | Source |
 |---|---|---|

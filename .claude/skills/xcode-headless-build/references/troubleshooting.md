@@ -4,6 +4,7 @@
 |---|---|---|
 | `xcode-select: error: tool 'xcodebuild' requires Xcode` | Active developer dir is Command Line Tools (local) | Prefix with `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`; the scripts do; or the user runs `sudo xcode-select -s /Applications/Xcode.app` once |
 | `xcrun: error: unable to find utility "simctl"` | Same cause | Same fix |
+| `Embedded binary is not signed with the same certificate as the parent app` | Switching `SIGN` mode on an incremental build leaves the app or the `.appex` signed the old way (seen 2026-11-30 going from `auto` to `adhoc`) | Run the same build again; it re-signs and passes |
 | `requires a development team` or `No signing certificate` | Build invoked without the project team or its certificate | `CODE_SIGNING_ALLOWED=NO` (simulator, compile) or `SIGN=adhoc` (macOS run); `SIGN=auto` (team in the project; used by `scripts/run-ios-device.sh`) |
 | `Unable to find a destination matching {name=iPhone 17 Pro, OS=27.2}` | Device names are per runtime (local) | `xcrun simctl list devices available`, pass `id=<UDID>` |
 | `open -a Simulator` says "Unable to find application named 'Simulator'" | Xcode 27.2 ships the simulator window as Device Hub (local) | `open -a /Applications/Xcode.app/Contents/Applications/DeviceHub.app`; `simctl` boot, install, launch and openurl work without any window |

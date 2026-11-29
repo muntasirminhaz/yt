@@ -64,7 +64,7 @@ Project Gotchas (non-obvious; verify before relying):
 
 - Layout: the Xcode project and its source folders sit at the repo root; `extension/` is the WebExtension exactly as shipped and the xcproj references it as a sibling folder; `tests/` and `scripts/` stay outside both so nothing extra ships. Project names (scheme, bundle IDs) live in `scripts/env.sh`.
 - `xcode-select` points at Command Line Tools and `sudo` is unavailable: always use `DEVELOPER_DIR` (the scripts do).
-- "Allow unsigned extensions" in Safari resets every time Safari quits. The project has a development team and this Mac an Apple Development identity, so `SIGN=auto` builds run on devices; there is no distribution identity yet for TestFlight or the App Store.
+- "Allow unsigned extensions" in Safari resets every time Safari quits. The project signs with the paid Developer Program team `NRZ49VJVL5` (all four targets; seller name "Rizvi Ahmed", valid through 2027-11-24), so `SIGN=auto` builds are team-signed. An older free personal team (`3YD5LQ56PJ`) also has an identity on this Mac; do not switch back to it. No Apple Distribution certificate exists yet.
 - Naming: never put "YouTube" or "YT" in the public app name or icon; "<Name> for YouTube" is permitted. The product is "Commander" (App Store listing "Commander for YouTube"); the rename record is `.atlas/runbooks/rename-checklist.md`.
 - Everything else that is path-specific (Safari API limits, xcproj editing, entitlements, App Review rules) lives in `.claude/rules/extension.md` and `.claude/rules/swift.md`, which load automatically when those files are touched.
 

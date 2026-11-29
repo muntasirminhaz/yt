@@ -43,7 +43,7 @@ Project facts the commands depend on: project `Commander.xcodeproj`; schemes `Co
 | ad-hoc ("Sign to Run Locally") | Running the macOS app so the sandbox and App Group entitlements apply | `SIGN=adhoc`, sets `CODE_SIGN_IDENTITY=-` with manual style and no team |
 | team (automatic signing) | Real devices, TestFlight, App Store | `SIGN=auto`: uses the `DEVELOPMENT_TEAM` in the project with `-allowProvisioningUpdates -allowProvisioningDeviceRegistration`; `scripts/run-ios-device.sh [Debug\|Release] [name-substring]` builds this way, installs and launches on a connected iPhone or iPad |
 
-This Mac holds one Apple Development identity and no distribution identity (`security find-identity -v -p codesigning`, checked 2026-11-30): device builds work, archive export for TestFlight or the App Store does not yet. Personal-team device builds expire after 7 days; rerun the device script to refresh.
+The project team is the paid Developer Program team `NRZ49VJVL5` ("Rizvi Ahmed"). Verified 2026-11-30: `SIGN=auto scripts/build.sh macos` signs app and extension with that team. `scripts/run-ios-device.sh` registered the iPhone, got one-year profiles and installed the app; launch fails while the phone is locked, and if the script reports no connected device, `xcrun devicectl device info lockState --device <UDID>` brings the tunnel up. No Apple Distribution certificate exists yet, so archive export for TestFlight or the App Store waits on creating one. A second identity from the free personal team `3YD5LQ56PJ` is also in the keychain; its 7-day profiles are obsolete.
 
 ## Enabling the extension after a build
 
