@@ -69,13 +69,13 @@
 
   const REMOVE_WL = /remove from watch later/i;
   const menuClick = async (card, re) => {
-    const button = card.querySelector("ytd-menu-renderer yt-icon-button button, ytd-menu-renderer button, #menu button");
+    const button = card.querySelector("ytd-menu-renderer yt-icon-button button, ytd-menu-renderer button, #menu button, .yt-lockup-metadata-view-model__menu-button button, button-view-model button[aria-haspopup]");
     if (!button) return false;
     button.click();
     await wait(400);
-    const item = [...document.querySelectorAll("ytd-menu-popup-renderer ytd-menu-service-item-renderer, ytd-menu-popup-renderer tp-yt-paper-item, tp-yt-iron-dropdown ytd-menu-service-item-renderer")].find((el) => re.test(el.textContent));
+    const item = [...document.querySelectorAll("ytd-popup-container ytd-menu-service-item-renderer, ytd-popup-container tp-yt-paper-item, ytd-popup-container yt-list-item-view-model, ytd-popup-container [role='menuitem'], tp-yt-iron-dropdown ytd-menu-service-item-renderer")].filter((el) => el.checkVisibility?.() !== false && re.test(el.textContent)).sort((a, b) => a.textContent.length - b.textContent.length)[0];
     if (!item) { document.body.click(); return false; }
-    item.click();
+    (item.querySelector("[role='menuitem'], button, tp-yt-paper-item, a") ?? item).click();
     return true;
   };
   const onTimeWL = async (ctx) => {
@@ -83,34 +83,42 @@
     if (!ctx.settings.enabled || !ctx.settings.wlAutoRemove || !v || state.wlDone === ctx.videoId || !Number.isFinite(v.duration) || v.duration < 30 || v.duration - v.currentTime > 6) return;
     if (new URLSearchParams(location.search).get("list") !== "WL") return;
     state.wlDone = ctx.videoId;
-    const card = document.querySelector("ytd-playlist-panel-video-renderer[selected]");
-    const ok = card && await menuClick(card, REMOVE_WL);
+    const ok = (await ctx.call("wlRemove", [ctx.videoId])) === true || await menuClick(document.querySelector("ytd-playlist-panel-video-renderer[selected]") ?? document.createElement("div"), REMOVE_WL);
     ytx.hud(t(ok ? "h_removed_wl" : "h_wl_failed"));
   };
-  const watchedCards = () => [...document.querySelectorAll("ytd-playlist-video-renderer")].filter((c) => parseFloat(c.querySelector("ytd-thumbnail-overlay-resume-playback-renderer #progress")?.style.width) >= 90);
+  const watchedCards = (min) => [...document.querySelectorAll("ytd-playlist-video-renderer, ytd-browse[page-subtype='playlist'] yt-lockup-view-model")].filter((c) => parseFloat(c.querySelector("ytd-thumbnail-overlay-resume-playback-renderer #progress, [class*='WatchedProgressBarSegment']")?.style.width) >= min);
+  const cardId = (c) => ytx.videoIdFrom(c.querySelector("a[href*='watch?v=']")?.href ?? "");
+  const wlRemover = (ctx, label, none, min) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: t(label) });
+    let armed = 0;
+    b.addEventListener("click", async () => {
+      const fromData = new Set((await ctx.call("wlWatched", min)) ?? []);
+      const cards = [...new Set([...watchedCards(min), ...[...document.querySelectorAll("ytd-playlist-video-renderer")].filter((c) => fromData.has(cardId(c)))])];
+      if (!cards.length) { b.textContent = t(none); setTimeout(() => { b.textContent = t(label); }, 2000); return; }
+      if (!armed) { armed = setTimeout(() => { armed = 0; b.textContent = t(label); }, 4000); b.textContent = `${t("wl_confirm")} (${cards.length})`; return; }
+      clearTimeout(armed);
+      armed = 0;
+      b.disabled = true;
+      let n = 0;
+      const ids = cards.map(cardId).filter(Boolean);
+      if ((await ctx.call("wlRemove", ids)) === true) { n = ids.length; for (const c of cards) c.remove(); }
+      else for (const card of cards) { if (await menuClick(card, REMOVE_WL)) { n++; card.remove(); } await wait(700); }
+      b.disabled = false;
+      b.textContent = `${t("wl_done")} ${n}`;
+      setTimeout(() => { b.textContent = t(label); }, 3000);
+    });
+    return b;
+  };
   const wlButton = (ctx) => {
     const on = ctx.settings.enabled && ctx.settings.wlRemoveWatched && location.pathname === "/playlist" && new URLSearchParams(location.search).get("list") === "WL";
     const existing = document.querySelector(".ytx-wl");
     if (!on) { existing?.remove(); return; }
     if (existing) return;
-    const host = document.querySelector("ytd-browse[page-subtype='playlist'] yt-page-header-renderer, ytd-browse[page-subtype='playlist'] ytd-playlist-header-renderer, ytd-browse[page-subtype='playlist'] #header");
+    const host = ["yt-flexible-actions-view-model", "yt-page-header-renderer", "ytd-playlist-header-renderer", "#header"].map((sel) => document.querySelector(`ytd-browse[page-subtype='playlist'] ${sel}`)).find(Boolean);
     if (!host) return;
-    const b = Object.assign(document.createElement("button"), { type: "button", className: "ytx-wl", textContent: t("wl_remove") });
-    let armed = 0;
-    b.addEventListener("click", async () => {
-      const cards = watchedCards();
-      if (!cards.length) { b.textContent = t("wl_none"); setTimeout(() => { b.textContent = t("wl_remove"); }, 2000); return; }
-      if (!armed) { armed = setTimeout(() => { armed = 0; b.textContent = t("wl_remove"); }, 4000); b.textContent = `${t("wl_confirm")} (${cards.length})`; return; }
-      clearTimeout(armed);
-      armed = 0;
-      b.disabled = true;
-      let n = 0;
-      for (const card of cards) { if (await menuClick(card, REMOVE_WL)) n++; await wait(700); }
-      b.disabled = false;
-      b.textContent = `${t("wl_done")} ${n}`;
-      setTimeout(() => { b.textContent = t("wl_remove"); }, 3000);
-    });
-    host.append(b);
+    const box = Object.assign(document.createElement("div"), { className: "ytx-wl" });
+    box.append(wlRemover(ctx, "wl_remove", "wl_none", 90), wlRemover(ctx, "wl_remove_started", "wl_none_started", 1));
+    host.append(box);
   };
 
   const CHANNEL_ROOT = /^\/(@[^/]+|channel\/[^/]+|c\/[^/]+|user\/[^/]+)\/?(featured)?$/;

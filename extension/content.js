@@ -20,7 +20,7 @@
   const call = (method, ...args) => new Promise((resolve) => {
     const id = ++seq;
     pending.set(id, resolve);
-    setTimeout(() => pending.delete(id) && resolve(undefined), 1000);
+    setTimeout(() => pending.delete(id) && resolve(undefined), method === "wlRemove" ? 10000 : 1000);
     document.dispatchEvent(new CustomEvent("ytx:call", { detail: JSON.stringify({ id, method, args }) }));
   });
   document.addEventListener("ytx:reply", (e) => {

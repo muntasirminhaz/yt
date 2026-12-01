@@ -8,7 +8,7 @@
   const COMMENTS = "ytd-comment-thread-renderer, ytd-comment-view-model, ytm-comment-thread-renderer";
   let lists = { channels: [], keywords: [], comments: [], ai: [] };
   let opts = { shorter: 0, longer: 0, caps: false, frames: false, fade: [] };
-  const words = (q) => [...new Set(String(q ?? "").toLowerCase().split(/[^\p{L}\p{N}#]+/u).filter((w) => w.length >= 3))].slice(0, 8);
+  const words = (q) => [...new Set(String(q ?? "").toLowerCase().split(/[^\p{L}\p{N}#]+/u).filter((w) => w.length >= 3).map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w)))].slice(0, 8);
 
   const scan = () => {
     for (const card of document.querySelectorAll(CARDS)) {

@@ -833,12 +833,6 @@
   "n_rydEnabled": {
     "message": "Uses the Return YouTube Dislike service (returnyoutubedislikeapi.com). Sends the video ID. Asks once for access to that server."
   },
-  "s_backgroundPlay": {
-    "message": "Keep playing in the background"
-  },
-  "n_backgroundPlay": {
-    "message": "Keeps playing when you lock the screen on iPhone and iPad. To keep watching in another app, tap Picture in Picture before you leave Safari. Reload the page after changing."
-  },
   "h_copied_link": {
     "message": "Link copied"
   },
@@ -1279,10 +1273,10 @@
     "message": "When a video from your Watch Later list ends, it is removed from the list through YouTube’s own menu."
   },
   "s_wlRemoveWatched": {
-    "message": "Remove watched button on Watch Later"
+    "message": "Remove buttons on Watch Later"
   },
   "n_wlRemoveWatched": {
-    "message": "Adds a button to the Watch Later page that removes every video you have mostly watched. A second tap confirms."
+    "message": "Adds two buttons to the Watch Later page: Remove watched (90% or more watched) and Remove started (any progress). A second tap confirms."
   },
   "s_channelVideosTab": {
     "message": "Open channels on their Videos tab"
@@ -1768,7 +1762,7 @@
     "message": "Open"
   },
   "sp_limits": {
-    "message": "Known limit: Safari pauses videos when you switch to another app. Tap Picture in Picture first to keep watching; locking the screen keeps playing."
+    "message": "Known limit: closing the tab, or swiping Safari away, stops playback. Background play and Audio mode cover locking the screen and switching apps."
   },
   "b_confirm": {
     "message": "Confirm"
@@ -1845,7 +1839,30 @@
     }
   },
   "ph_channelSkips": {
-    "message": "@LinusTechTips 13 17\n@mkbhd 0:20\nChannel Name 10 30",
+    "message": "@channelhandle 15 30\n@anotherchannel 0:20\nChannel Name 10",
     "description": "Example lines in the per-channel skip box: handle or name, seconds to skip at the start, seconds to cut from the end"
+  },
+  "s_showToolbar": {
+    "message": "Show the toolbar"
+  },
+  "n_showToolbar": {
+    "message": "Off hides the buttons on the watch page; keyboard shortcuts keep working."
+  },
+  "ab_apply": {
+    "message": "Apply",
+    "description": "Starts the A–B loop with the typed times"
+  },
+  "wl_remove_started": {
+    "message": "Remove started",
+    "description": "Watch Later button: removes every video with any watch progress"
+  },
+  "wl_none_started": {
+    "message": "Nothing started here"
+  },
+  "s_backgroundPlay": {
+    "message": "Keep playing in the background"
+  },
+  "n_backgroundPlay": {
+    "message": "Keeps playing when you lock the screen or switch apps. The picture comes back a moment after you return to Safari. Closing the tab or Safari stops playback."
   }
 }

@@ -46,7 +46,7 @@
       for (const key of [...HIDE, "fullTitles", "grayscale", "controlsAlwaysVisible"]) html.classList.toggle("ytx-" + key.toLowerCase(), s.enabled && Boolean(s[key]));
       if (document.body) watchViews(s.enabled && s.hideViews);
       if (s.enabled && s.hideAppPromo) document.querySelector(APP_META)?.remove();
-      try { localStorage.setItem("ytxBg", s.enabled && s.backgroundPlay ? "1" : "0"); localStorage.setItem("ytxAppPromo", s.enabled && s.hideAppPromo ? "1" : "0"); } catch { /* storage blocked */ }
+      try { localStorage.setItem("ytxAppPromo", s.enabled && s.hideAppPromo ? "1" : "0"); } catch { /* storage blocked */ }
       const theme = s.enabled ? s.theme : "system";
       const want = theme === "system" ? "device" : theme === "light" ? "light" : "dark";
       const mismatch = want === "dark" ? !html.hasAttribute("dark") : want === "light" ? html.hasAttribute("dark") : false;

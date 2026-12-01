@@ -4,10 +4,7 @@ Internal tracking only; nothing in the shipped UI marks these. Delete a row once
 
 | Key | Status |
 |---|---|
-| `backgroundPlay` | Known limit (2026-12-01 iPhone): keeps playing when locked and in PiP; Safari pauses on leaving without PiP; autopictureinpicture experiment removed |
 | `findPanels` | unverified |
-| `wlAutoRemove` | unverified |
-| `wlRemoveWatched` | unverified |
 | `chatFilter` | unverified |
 | `exactStats` | unverified |
 | `searchFade` | unverified |
@@ -19,3 +16,4 @@ Internal tracking only; nothing in the shipped UI marks these. Delete a row once
 | `setIntro` | unverified (typed skips pass; the button is untested) |
 | `chapters` | unverified |
 | open-preferences button (iOS container app) | added 2026-12-01, unverified |
+| `backgroundPlay` | Passed on iPhone 2026-12-01; iPad untested; 0.5 s gap on return with the picture on |

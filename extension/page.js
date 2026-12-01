@@ -3,20 +3,58 @@
   const player = () => (location.pathname.startsWith("/shorts/") && document.getElementById("shorts-player")) || document.getElementById("movie_player");
   let appReady = false;
   document.addEventListener("yt-navigate-finish", () => { appReady = true; });
-  let bg = false;
-  try { bg = (localStorage.getItem("ytxBg") ?? (navigator.maxTouchPoints > 1 ? "1" : "0")) === "1"; } catch { /* storage blocked */ }
-  if (bg) {
+  if (navigator.maxTouchPoints > 1) {
+    const away = () => document.documentElement.classList.contains("ytx-audio") || document.documentElement.classList.contains("ytx-bg");
+    let dropped = [];
     const realHidden = Object.getOwnPropertyDescriptor(Document.prototype, "hidden")?.get;
-    let hiddenAt = -Infinity, paused = null, pausedAt = -Infinity;
-    const resume = (v) => { for (const ms of [0, 300, 1000]) setTimeout(() => { if (v.paused && !v.ended && realHidden?.call(document)) v.play().catch(() => {}); }, ms); };
-    document.addEventListener("visibilitychange", () => { if (!realHidden?.call(document)) return; hiddenAt = performance.now(); if (paused && hiddenAt - pausedAt < 1000) resume(paused); }, true);
-    document.addEventListener("pause", (e) => { if (!(e.target instanceof HTMLVideoElement)) return; paused = e.target; pausedAt = performance.now(); if (pausedAt - hiddenAt < 2000 && realHidden?.call(document)) resume(paused); }, true);
-    for (const [owner, prop] of [[Document.prototype, "hidden"], [Document.prototype, "visibilityState"], [Document.prototype, "webkitHidden"], [Document.prototype, "webkitVisibilityState"]]) {
-      try { Object.defineProperty(owner, prop, { configurable: true, get: () => (prop.endsWith("State") ? "visible" : false) }); } catch { /* read-only */ }
+    const hidden = () => Boolean(realHidden?.call(document));
+    let hiddenAt = -Infinity, blurAt = -Infinity, paused = null, pausedAt = -Infinity, userAt = -Infinity;
+    const byUser = () => performance.now() - userAt < 1500;
+    for (const type of ["touchend", "pointerup", "keydown"]) document.addEventListener(type, () => { userAt = performance.now(); }, true);
+    const session = navigator.mediaSession;
+    if (session?.setActionHandler) {
+      const set = session.setActionHandler.bind(session);
+      const mark = (fn) => (details) => { userAt = performance.now(); return fn?.(details); };
+      session.setActionHandler = (action, fn) => set(action, fn && ["pause", "stop"].includes(action) ? mark(fn) : fn);
+      for (const action of ["pause", "stop"]) try { set(action, mark(() => document.querySelector("video")?.pause())); } catch { /* unsupported action */ }
+    }
+    const resume = (v) => { const at = pausedAt; for (const ms of [0, 300, 1000, 2500, 5000]) setTimeout(() => { if (away() && v.paused && !v.ended && hidden() && userAt < at) v.play().catch(() => {}); }, ms); };
+    const drop = () => { if (!document.documentElement.classList.contains("ytx-audio")) for (const v of document.querySelectorAll("video")) if (!v.paused) for (const track of v.videoTracks ?? []) if (track.selected) { track.selected = false; dropped.push(track); } };
+    const restore = () => {
+      if (!dropped.length) return;
+      const playing = [...document.querySelectorAll("video")].filter((v) => !v.paused);
+      for (const track of dropped) track.selected = true;
+      dropped = [];
+      for (const v of playing) for (const ms of [50, 400, 1200]) setTimeout(() => { if (v.paused && !v.ended && !byUser() && !hidden()) v.play().catch(() => {}); }, ms);
+    };
+    const onVisibility = () => {
+      if (!away()) return;
+      if (!hidden()) { restore(); return; }
+      hiddenAt = performance.now();
+      drop();
+      if (paused && hiddenAt - pausedAt < 3000) resume(paused);
+    };
+    window.addEventListener("visibilitychange", onVisibility, true);
+    document.addEventListener("visibilitychange", onVisibility, true);
+    window.addEventListener("blur", (e) => { if (e.target !== window) return; blurAt = performance.now(); if (away()) drop(); }, true);
+    window.addEventListener("focus", (e) => { if (e.target === window && !hidden()) restore(); }, true);
+    document.addEventListener("pause", (e) => {
+      if (!away() || !(e.target instanceof HTMLVideoElement)) return;
+      if (byUser()) { paused = null; return; }
+      paused = e.target;
+      pausedAt = performance.now();
+      if (hidden() || pausedAt - hiddenAt < 3000) resume(paused);
+      else if (pausedAt - blurAt < 1500) setTimeout(() => { if (hidden()) resume(paused); }, 600);
+    }, true);
+    for (const prop of ["hidden", "visibilityState", "webkitHidden", "webkitVisibilityState"]) {
+      const real = Object.getOwnPropertyDescriptor(Document.prototype, prop)?.get;
+      if (!real) continue;
+      try { Object.defineProperty(Document.prototype, prop, { configurable: true, get() { return away() ? (prop.endsWith("State") ? "visible" : false) : real.call(this); } }); } catch { /* read-only */ }
     }
     for (const type of ["visibilitychange", "webkitvisibilitychange", "pagehide", "blur"]) {
-      document.addEventListener(type, (e) => e.stopImmediatePropagation(), true);
-      window.addEventListener(type, (e) => e.stopImmediatePropagation(), true);
+      const stop = (e) => { if (away()) e.stopImmediatePropagation(); };
+      document.addEventListener(type, stop, true);
+      window.addEventListener(type, stop, true);
     }
   }
   const flags = { fps: false, avc: false };
@@ -85,6 +123,27 @@
       document.addEventListener("yt-navigate-finish", go, { once: true });
       return "queued";
     },
+    wlWatched: (min) => [...document.querySelectorAll("ytd-playlist-video-renderer")].map((el) => {
+      const d = el.data ?? el.__data?.data;
+      const pct = d?.thumbnailOverlays?.find((o) => o.thumbnailOverlayResumePlaybackRenderer)?.thumbnailOverlayResumePlaybackRenderer.percentDurationWatched;
+      return pct >= min ? d.videoId : null;
+    }).filter(Boolean),
+    wlRemove: async (ids) => {
+      const cfg = (k) => globalThis.ytcfg?.get?.(k);
+      const cookie = (name) => document.cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))?.[1];
+      const sapisid = cookie("SAPISID") ?? cookie("__Secure-3PAPISID");
+      if (!sapisid || !cfg("INNERTUBE_CONTEXT") || !ids?.length) return false;
+      const ts = Math.floor(Date.now() / 1000);
+      const digest = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(`${ts} ${sapisid} ${location.origin}`));
+      const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const r = await fetch("/youtubei/v1/browse/edit_playlist?prettyPrint=false", {
+        method: "POST",
+        credentials: "include",
+        headers: { "content-type": "application/json", authorization: `SAPISIDHASH ${ts}_${hash}`, "x-origin": location.origin, "x-goog-authuser": String(cfg("SESSION_INDEX") ?? 0) },
+        body: JSON.stringify({ context: cfg("INNERTUBE_CONTEXT"), playlistId: "WL", actions: ids.map((id) => ({ action: "ACTION_REMOVE_VIDEO_BY_VIDEO_ID", removedVideoId: id })) }),
+      });
+      return r.ok && (await r.json())?.status === "STATUS_SUCCEEDED";
+    },
     cue: () => { const p = player(); const id = p?.getVideoData?.().video_id; if (id) p.cueVideoById(id); return id ?? null; },
     details: () => {
       const p = player();
@@ -116,8 +175,10 @@
   };
   document.addEventListener("ytx:call", (e) => {
     const { id, method, args } = JSON.parse(e.detail);
+    const reply = (result) => document.dispatchEvent(new CustomEvent("ytx:reply", { detail: JSON.stringify({ id, result }) }));
     let result;
     try { result = api[method]?.(...args) ?? null; } catch (err) { result = { error: String(err) }; }
-    document.dispatchEvent(new CustomEvent("ytx:reply", { detail: JSON.stringify({ id, result }) }));
+    if (result instanceof Promise) result.then((r) => reply(r ?? null), (err) => reply({ error: String(err) }));
+    else reply(result);
   });
 })();

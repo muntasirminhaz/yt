@@ -11,6 +11,8 @@
   const applyAudio = (ctx) => {
     const on = ctx.settings.enabled && (ctx.settings.audioMode || (ctx.settings.audioOnBlur && ytx.audioAway)) && ctx.watch;
     html.classList.toggle("ytx-audio", on);
+    html.classList.toggle("ytx-bg", Boolean(ctx.settings.enabled && ctx.settings.backgroundPlay && ytx.device !== "mac"));
+    if (ytx.device !== "mac") for (const track of ctx.video?.videoTracks ?? []) if (track.selected === on) track.selected = !on;
     const player = ctx.q("player");
     const id = new URLSearchParams(location.search).get("v");
     if (player) player.style.backgroundImage = on && id ? `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)` : "";

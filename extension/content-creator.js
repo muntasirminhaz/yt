@@ -219,9 +219,10 @@
   const csv = () => ["channel,name,date,subscribers,videos", ...Object.entries(state.snapshots).flatMap(([k, s]) => (s.history ?? []).map((x) => [k, JSON.stringify(s.name ?? ""), new Date(x.at).toISOString(), x.subs, x.videos].join(",")))].join("\n");
   const tracker = async (ctx) => {
     document.querySelector(".ytx-track")?.remove();
+    const run = (state.trackRun = (state.trackRun ?? 0) + 1);
     const key = channelKey();
     if (!ctx.settings.enabled || !ctx.settings.channelTracker || ctx.mobile || !key) return;
-    if (!await ytx.retry(() => readHeader(), 12, 400) || channelKey() !== key) return;
+    if (!await ytx.retry(() => readHeader(), 12, 400) || channelKey() !== key || run !== state.trackRun) return;
     const now = readHeader();
     const host = document.querySelector("yt-page-header-renderer yt-content-metadata-view-model, yt-page-header-renderer .page-header-view-model-wiz__page-header-headline-info, ytd-c4-tabbed-header-renderer #meta, #channel-header");
     if (!host) return;

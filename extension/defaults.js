@@ -33,7 +33,7 @@
   const LANGS = "ab aa af ak sq am ar hy as ay az bn ba eu be bho bs br bg my ca ceb zh-Hans zh-Hant co hr cs da dv nl dz en eo et ee fo fj fil fi fr gaa gl lg ka de el gn gu ht ha haw iw hi hmn hu is ig id iu ga it ja jv kl kn kk kha km rw ko kri ku ky lo la lv ln lt lua luo lb mk mg ms ml mt gv mi mr mn mfe ne new nso no ny oc or om os pam ps fa pl pt pt-PT pa qu ro rn ru sm sg sa gd sr crs sn sd si sk sl so st es su sw ss sv tg ta tt te th bo ti to ts tn tum tr tk uk ur ug uz ve vi war cy fy wo xh yi yo zu".split(" ");
   const langNames = () => { try { const names = new Intl.DisplayNames([navigator.language], { type: "language" }); return Object.fromEntries(LANGS.map((code) => [code, names.of(code)])); } catch { return {}; } };
   const LANG_NAMES = langNames();
-  const RELOAD = new Set(["qualityAuto", "qualityVideo", "qualityPlaylist", "qualityFullscreen", "qualityFsVideo", "qualityFsPlaylist", "qualityRevert", "codecStandardFps", "codecAvc", "autoTheater", "backgroundPlay", "shortsAutoNext"]);
+  const RELOAD = new Set(["qualityAuto", "qualityVideo", "qualityPlaylist", "qualityFullscreen", "qualityFsVideo", "qualityFsPlaylist", "qualityRevert", "codecStandardFps", "codecAvc", "autoTheater", "shortsAutoNext"]);
 
   const SCHEMA = [
     { id: "playback", rows: [
@@ -48,7 +48,7 @@
       sw("timeRemaining", false, { ...NO_PHONE }),
       sw("pauseOnBlur"),
       sw("resumePositions", true),
-      sw("backgroundPlay", false, { not: ["mac"] }),
+      sw("backgroundPlay", true, { not: ["mac"] }),
     ] },
     { id: "quality", rows: [
       sw("qualityAuto"),
@@ -116,9 +116,10 @@
       row("screenshotTo", "select", "file", { options: ["file", "clipboard"], actions: ["screenshot"] }),
     ] },
     { id: "toolbar", rows: [
-      row("controlsPlacement", "select", "player", { options: ["player", "below", "both"], ...NO_PHONE }),
+      sw("showToolbar", true),
+      row("controlsPlacement", "select", "player", { options: ["player", "below", "both"], parent: "showToolbar", ...NO_PHONE }),
       sw("toolbarLabels", true, { parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
-      row("controls", "set", ["speedDown", "speedUp", "speedReset", "loop", "pip", "screenshot", "settings"], { options: ACTIONS, prefix: "a_", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
+      row("controls", "set", ["speedDown", "speedUp", "speedReset", "loop", "pip", "screenshot", "settings"], { options: ACTIONS, prefix: "a_", parent: "showToolbar", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
       row("controlsBelow", "set", ["speedDown", "speedUp", "speedReset", "loop", "audio", "sleepTimer", "pip", "screenshot"], { options: ACTIONS, prefix: "a_", parent: "controlsPlacement", when: "both", ...NO_PHONE }),
       row("menuSide", "select", "auto", { options: ["auto", "above", "below"], prefix: "ms_", parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
     ] },

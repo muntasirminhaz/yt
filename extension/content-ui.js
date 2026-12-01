@@ -93,7 +93,10 @@
     }
     const clear = Object.assign(document.createElement("button"), { type: "button", className: "ytx-reset", textContent: t("ab_clear") });
     clear.addEventListener("click", () => { for (const input of Object.values(inputs)) input.value = ""; ytx.actions.setAB({}); refresh(); });
-    panel.append(clear);
+    const apply = Object.assign(document.createElement("button"), { type: "button", className: "ytx-reset", textContent: t("ab_apply") });
+    apply.addEventListener("click", () => commit());
+    panel.append(Object.assign(document.createElement("div"), { className: "ytx-pair" }));
+    panel.lastChild.append(apply, clear);
     panel.sync = () => { const ab = ytx.actions.getAB?.(); if (ab) { inputs.a.value = ytx.formatTime(ab.a); inputs.b.value = ytx.formatTime(ab.b); } };
     function commit() { const ab = ytx.actions.setAB({ a: parseTime(inputs.a.value), b: parseTime(inputs.b.value), times: Number(inputs.times?.value) || 0 }); if (ab) { inputs.a.value = ytx.formatTime(ab.a); inputs.b.value = ytx.formatTime(ab.b); ytx.hud(`${t("a_loopAB")} ${inputs.a.value}–${inputs.b.value}`); } refresh(); }
     return panel;
@@ -152,7 +155,7 @@
     bar.ab = buildAB(ctx);
     const allowed = ytx.actionsFor(ctx.settings);
     for (const id of ids) if (allowed.includes(id) && !(id === "settings" && ctx.mobile)) bar.append(button(id, t("a_" + id), () => (id === "filters" ? toggle(bar, bar.panel, ctx) : id === "loopAB" ? toggle(bar, bar.ab, ctx) : run(id)), labels));
-    for (const type of ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup"]) bar.addEventListener(type, (e) => e.stopPropagation());
+    for (const type of ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup", "keydown", "keyup", "keypress"]) bar.addEventListener(type, (e) => e.stopPropagation());
     bar.append(bar.panel, bar.ab);
     return bar;
   };
@@ -184,7 +187,7 @@
         document.addEventListener("click", closeAll);
         document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
       }
-      if (!ctx.settings.enabled || !ctx.watch) { unmount(); if (waiting) { waiting = false; ytx.scanner.set("toolbar", null); } return; }
+      if (!ctx.settings.enabled || !ctx.watch || !ctx.settings.showToolbar) { unmount(); if (waiting) { waiting = false; ytx.scanner.set("toolbar", null); } return; }
       mount(ctx);
       const need = ctx.mobile || ctx.settings.controlsPlacement !== "both" ? 1 : 2;
       if (bars.length < need && !waiting && document.body) { waiting = true; ytx.scanner.set("toolbar", () => { mount(ctx); if (bars.length >= need) { waiting = false; ytx.scanner.set("toolbar", null); refresh(); } }); }
