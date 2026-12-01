@@ -29,5 +29,5 @@ Mac: nothing left to test by hand. iPad: no device.
 - Mac: closed. The final code passed both live suites (10 of 10 and 18 of 18) after the last change, so earlier hand results are not repeated.
 - iPhone: closed for everything on by default. Background play, Audio mode, the picture fix and one-tap sound were recorded on the final build.
 - Not rechecked on iPhone, by decision: Pause, Show the toolbar off, Play with sound off, loop Apply. Each is the same code that passed on the Mac and does not touch the iPhone page layout.
-- Two iPhone checks worth doing before release, both off by default and first enabled on iPhone today: Chapter maker (toolbar Chapters, mark three moments, Copy) and Mark ad breaks (yellow marks on a long video with mid-roll ads).
+- Mark ad breaks passed on iPhone 2026-12-01 (owner check). One iPhone check left, off by default: Chapter maker (toolbar Chapters, mark three moments, Copy).
 - Carried as unverified, off by default: Intro ends here button, Hide Playables on iPhone, everything on iPad.
