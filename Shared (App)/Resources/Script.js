@@ -15,4 +15,4 @@ function openPreferences() {
     webkit.messageHandlers.controller.postMessage("open-preferences");
 }
 
-document.querySelector("button.open-preferences").addEventListener("click", openPreferences);
+for (const button of document.querySelectorAll("button.open-preferences")) button.addEventListener("click", openPreferences);

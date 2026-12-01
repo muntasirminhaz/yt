@@ -38,6 +38,7 @@
       if (reason === "settings" && ctx.changed.has("guestMode") && s.guestMode) { try { for (const key of Object.keys(localStorage)) if (!key.startsWith("ytx")) localStorage.removeItem(key); sessionStorage.clear(); } catch { /* storage blocked */ } }
       for (const key of [...HIDE, "fullTitles", "grayscale", "controlsAlwaysVisible"]) html.classList.toggle("ytx-" + key.toLowerCase(), s.enabled && Boolean(s[key]));
       if (document.body) watchViews(s.enabled && s.hideViews);
+      if (s.enabled && s.hideAppPromo) document.querySelector("meta[name='apple-itunes-app']")?.remove();
       try { localStorage.setItem("ytxBg", s.enabled && s.backgroundPlay ? "1" : "0"); } catch { /* storage blocked */ }
       const theme = s.enabled ? s.theme : "system";
       const want = theme === "system" ? "device" : theme === "light" ? "light" : "dark";

@@ -22,7 +22,6 @@
       node.closest(".row").querySelector(".text").append(panel);
     });
   };
-  const badge = (key) => (globalThis.ytx.BETA.has(key) ? [el("span", { className: "badge", textContent: t("badge_beta") })] : []);
 
   const segment = (row, value, options = row.options) => {
     const seg = el("div", { className: "seg", role: "radiogroup" });
@@ -83,7 +82,7 @@
         };
         window.addEventListener("keydown", onKey, true);
       });
-      const line = el("div", { className: "keyrow" }, [el("span", { textContent: t("a_" + id) }, badge(id)), key]);
+      const line = el("div", { className: "keyrow" }, [el("span", { textContent: t("a_" + id) }), key]);
       line.dataset.action = id;
       box.append(line);
     }
@@ -129,7 +128,6 @@
 
   const control = (row, value, settings) => {
     if (row.type === "shortcuts") return shortcuts(row, value, settings);
-    if (row.type === "link") { const b = el("button", { type: "button", className: "plain", textContent: t("b_" + row.key) }); b.addEventListener("click", () => { location.hash = "welcome"; }); return b; }
     if (row.type === "backup") return backup();
     if (row.type === "switch") {
       const input = el("input", { type: "checkbox", checked: value });
@@ -141,7 +139,7 @@
     if (row.type === "choice") return choice(row, value);
     if (row.type === "set") {
       return el("div", { className: "set" }, (row.options === globalThis.ytx.ACTIONS ? globalThis.ytx.actionsFor(settings) : row.options).map((o) =>
-        el("label", {}, [el("input", { type: "checkbox", value: o, checked: value.includes(o) }), el("span", { textContent: optionLabel(row, o) }, badge(o))])));
+        el("label", {}, [el("input", { type: "checkbox", value: o, checked: value.includes(o) }), el("span", { textContent: optionLabel(row, o) })])));
     }
     if (row.type === "textarea") return el("textarea", { value, rows: 6 });
     return el("input", { type: row.type, value, min: row.min ?? "", max: row.max ?? "", step: row.step ?? "", placeholder: row.placeholder ?? "", autocomplete: "off" });
@@ -164,12 +162,12 @@
     const hint = row.actions ? row.actions.map((id) => settings.shortcuts?.[id] && `${globalThis.ytx.comboLabel(settings.shortcuts[id])} ${t("a_" + id)}`).filter(Boolean).join(" · ") : "";
     const more = row.link ? el("a", { className: "note more", href: row.link, target: "_blank", rel: "noopener noreferrer", textContent: t("o_learn") }) : null;
     more?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); (browser.tabs?.create ? browser.tabs.create({ url: row.link }) : Promise.reject()).catch(() => window.open(row.link, "_blank", "noopener")); });
-    const text = el("span", { className: "text" }, [el("span", { className: "label", textContent: t(typeof row.label === "function" ? row.label(settings) : row.label ?? "s_" + row.key) }, badge(row.key)), ...(t("n_" + row.key) ? [el("span", { className: "note", textContent: t("n_" + row.key) })] : []), ...(row.actions ? [el("span", { className: "note", textContent: hint ? `${t("k_hint")} ${hint}` : t("k_hint_none") })] : []), ...(more ? [more] : [])]);
+    const text = el("span", { className: "text" }, [el("span", { className: "label", textContent: t(typeof row.label === "function" ? row.label(settings) : row.label ?? "s_" + row.key) }), ...(t("n_" + row.key) ? [el("span", { className: "note", textContent: t("n_" + row.key) })] : []), ...(row.actions ? [el("span", { className: "note", textContent: hint ? `${t("k_hint")} ${hint}` : t("k_hint_none") })] : []), ...(more ? [more] : [])]);
     const container = el(labelled ? "label" : "div", { className: "row" + (stack ? " stack" : "") }, [text, node, ...(row.type === "range" ? [el("output", { textContent: settings[row.key] })] : [])]);
     container.dataset.key = row.key;
     if (row.parent) Object.assign(container.dataset, { parent: row.parent, when: row.when ?? "" });
     if (row.type === "range") node.addEventListener("input", () => (container.querySelector("output").textContent = node.value));
-    if (row.type !== "backup" && row.type !== "link") container.addEventListener("change", (e) => {
+    if (row.type !== "backup") container.addEventListener("change", (e) => {
       const value = read(row, node);
       if (row.origins && value === true && browser.permissions?.request && !e.granted) return ask(row, node, e);
       globalThis.ytx.save({ [row.key]: value });

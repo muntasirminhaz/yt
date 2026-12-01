@@ -87,7 +87,6 @@ for (const area of [main, results]) area.addEventListener("change", (e) => saved
 
 const manifest = browser.runtime.getManifest();
 const supportEmail = t("support_email");
-const allset = el("p", { className: "allset", textContent: t("h_allset"), hidden: true });
 const stats = el("p", { className: "note" });
 browser.storage.local.get("watchStats").then(({ watchStats = {} }) => {
   const day = new Date().toISOString().slice(0, 10);
@@ -99,8 +98,8 @@ pages.home.append(
   el("img", { src: "images/icon-128.png", alt: "" }),
   el("h2", { textContent: t("h_title") }),
   el("p", { textContent: t("h_intro") }),
+  el("p", { textContent: t("h_private") }),
   stats,
-  allset,
   el("p", { className: "note" }, [t("h_feedback") + " ", el("a", { href: "#support", textContent: t("g_support") })]),
 );
 const copyMail = el("button", { type: "button", className: "plain", textContent: t("sp_copy") });
@@ -121,40 +120,25 @@ exportLink.addEventListener("click", async (e) => {
   const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(await load(), null, 2)], { type: "application/json" })), download: "commander-settings.json" });
   document.body.append(a); a.click(); a.remove();
 });
-foot.append(el("a", { href: "#welcome", textContent: t("f_welcome") }), el("a", { href: "#support", textContent: t("f_support") }), exportLink, el("span", { textContent: `${name} ${manifest.version}` }));
+foot.append(el("a", { href: "#support", textContent: t("f_support") }), exportLink, el("span", { textContent: `${name} ${manifest.version}` }));
 
-const welcome = document.getElementById("welcome");
-let preset = "recommended";
-const what = el("p", { className: "what", textContent: t("w_recommended_note") });
-const chooser = el("div", { className: "seg", role: "radiogroup" });
-for (const id of ["recommended", "focused", "fast", "clean"]) {
-  const b = el("button", { type: "button", role: "radio", textContent: t("w_" + id) });
-  b.setAttribute("aria-checked", String(id === preset));
-  b.addEventListener("click", () => { preset = id; what.textContent = t("w_" + id + "_note"); for (const c of chooser.children) c.setAttribute("aria-checked", String(c === b)); });
-  chooser.append(b);
-}
-const start = el("button", { type: "button", className: "start", textContent: t("w_done") });
-start.addEventListener("click", async () => { if (PRESETS[preset]) await save(PRESETS[preset]); allset.hidden = false; notify(t("t_saved")); location.hash = "home"; });
-welcome.append(el("img", { src: "images/icon-128.png", alt: "" }), el("h2", { textContent: t("w_title") }), el("p", { textContent: t("w_intro") }), chooser, what, el("p", { textContent: t("w_devices") }), start);
 
 const narrow = matchMedia("(max-width: 700px)");
 const title = document.getElementById("title");
 const back = document.getElementById("back");
 const scroll = document.getElementById("scroll");
 const show = (id) => {
-  const isWelcome = id === "welcome";
   const page = pages[id] ? id : null;
   const known = sections[id] ? id : null;
-  const current = known ?? page ?? (isWelcome ? "welcome" : narrow.matches ? "" : "home");
+  const current = known ?? page ?? (narrow.matches ? "" : "home");
   const root = narrow.matches && !current;
   list.hidden = !root;
-  welcome.hidden = current !== "welcome";
   for (const [k, p] of Object.entries(pages)) p.hidden = current !== k;
   main.hidden = !known;
   results.hidden = true;
   for (const [k, s] of Object.entries(sections)) s.hidden = k !== known;
   for (const a of nav.children) { if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
-  title.textContent = root ? t("o_settings") : current === "welcome" ? "" : t("g_" + current);
+  title.textContent = root ? t("o_settings") : t("g_" + current);
   back.hidden = !(narrow.matches && current);
   scroll.scrollTop = 0;
   scroll.classList.remove("enter");
@@ -164,7 +148,7 @@ const show = (id) => {
 const route = () => show(location.hash.slice(1));
 window.addEventListener("hashchange", route);
 narrow.addEventListener("change", route);
-back.addEventListener("click", () => { location.hash = ""; });
+back.addEventListener("click", () => { for (const input of document.querySelectorAll("input[type=search]")) input.value = ""; location.hash = ""; route(); });
 route();
 
 const search = (q) => {
@@ -176,7 +160,7 @@ const search = (q) => {
     if (!hits.length) continue;
     results.append(el("h2", { textContent: t("g_" + g.id) }), el("section", { className: "group" }, hits.map((row) => renderRow(row, settings))));
   }
-  list.hidden = welcome.hidden = main.hidden = true;
+  list.hidden = main.hidden = true;
   for (const p of Object.values(pages)) p.hidden = true;
   results.hidden = false;
   back.hidden = !narrow.matches;

@@ -3,6 +3,7 @@
 //  Shared (App)
 //
 
+import SafariServices
 import WebKit
 
 #if os(iOS)
@@ -10,7 +11,6 @@ import WebKit
     typealias PlatformViewController = UIViewController
 #elseif os(macOS)
     import Cocoa
-    import SafariServices
     typealias PlatformViewController = NSViewController
 #endif
 
@@ -66,8 +66,14 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
     func userContentController(
         _ userContentController: WKUserContentController, didReceive message: WKScriptMessage
     ) {
-        #if os(macOS)
-            guard message.body as? String == "open-preferences" else { return }
+        guard message.body as? String == "open-preferences" else { return }
+        #if os(iOS)
+            if #available(iOS 26.2, *) {
+                SFSafariSettings.openExtensionsSettings(forIdentifiers: [extensionBundleIdentifier])
+            } else if let url = URL(string: UIApplication.openSettingsURLString) {
+                UIApplication.shared.open(url)
+            }
+        #elseif os(macOS)
 
             SFSafariApplication.showPreferencesForExtension(withIdentifier: extensionBundleIdentifier) { error in
                 guard error == nil else { return }

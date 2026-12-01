@@ -30,8 +30,6 @@
   const CAP_EDGES = { none: 0, shadow: 4, raised: 1, depressed: 2, outline: 3 };
   const AI_WORDS = "ai generated\nai-generated\nai video\nai videos\nai film\nai films\nai animation\nai animations\nai music\nai cover\nai covers\nai song\nai songs\nai art\nai short\nai shorts\nai slop\nmade with ai\n#ai\n#aivideo\n#aiart\n#aigenerated\n#aigeneratedvideo\nveo 3\nveo3\nveo 3.1\nsora 2\nsora ai\nopenai sora\nkling ai\nrunway gen\nrunway ml\npika labs\nluma dream\nluma ai\nhailuo\nmidjourney\nseedance\nsuno ai\nudio";
   const SB_CATEGORIES = { sponsor: "skip", selfpromo: "skip", interaction: "skip", intro: "mark", outro: "mark", preview: "off", music_offtopic: "off", filler: "off" };
-  // note: built but not yet verified on YouTube in Safari; delete a key once it is confirmed working.
-  const BETA = new Set(["backgroundPlay", "previewCaptionsOff", "findPanels", "loopExtras", "wlAutoRemove", "wlRemoveWatched", "chatFilter", "channelSkips", "thumbViewer", "exactStats", "searchFade", "timestampPreview", "hideAiVideos", "transcriptSave", "factsPanel", "chapterMaker", "channelTracker", "thumbTest", "setIntro", "thumbnail", "saveTranscript", "chapters"]);
   const LANGS = "ab aa af ak sq am ar hy as ay az bn ba eu be bho bs br bg my ca ceb zh-Hans zh-Hant co hr cs da dv nl dz en eo et ee fo fj fil fi fr gaa gl lg ka de el gn gu ht ha haw iw hi hmn hu is ig id iu ga it ja jv kl kn kk kha km rw ko kri ku ky lo la lv ln lt lua luo lb mk mg ms ml mt gv mi mr mn mfe ne new nso no ny oc or om os pam ps fa pl pt pt-PT pa qu ro rn ru sm sg sa gd sr crs sn sd si sk sl so st es su sw ss sv tg ta tt te th bo ti to ts tn tum tr tk uk ur ug uz ve vi war cy fy wo xh yi yo zu".split(" ");
   const langNames = () => { try { const names = new Intl.DisplayNames([navigator.language], { type: "language" }); return Object.fromEntries(LANGS.map((code) => [code, names.of(code)])); } catch { return {}; } };
   const LANG_NAMES = langNames();
@@ -49,11 +47,11 @@
       row("captionsLang", "dropdown", "auto", { parent: "captionsAuto", options: ["auto", ...LANGS.sort((a, b) => (LANG_NAMES[a] ?? a).localeCompare(LANG_NAMES[b] ?? b))], labels: LANG_NAMES }),
       sw("timeRemaining", false, { ...NO_PHONE }),
       sw("pauseOnBlur"),
-      sw("resumePositions"),
-      sw("backgroundPlay", false, { not: ["mac"] }),
+      sw("resumePositions", true),
+      sw("backgroundPlay", device !== "mac", { not: ["mac"] }),
     ] },
     { id: "quality", rows: [
-      sw("qualityAuto", true),
+      sw("qualityAuto"),
       quality("qualityVideo", "hd1080", { parent: "qualityAuto" }),
       quality("qualityPlaylist", "hd720", { parent: "qualityAuto" }),
       sw("qualityFullscreen", false, { parent: "qualityAuto", ...NO_PHONE }),
@@ -68,7 +66,7 @@
     ] },
     { id: "appearance", rows: [
       sw("hideRelated"), sw("hideComments"), sw("hideChat"),
-      sw("hideEndScreens"), sw("hideEndWall", true), sw("hideCards"), sw("hideMoreVideos"), sw("hideNotifications"),
+      sw("hideEndScreens"), sw("hideEndWall"), sw("hideCards"), sw("hideMoreVideos"), sw("hideNotifications"),
     ] },
     { id: "shorts", rows: [
       sw("hideShorts"), sw("shortsAsVideos"), sw("shortsAutoNext"), sw("shortsComments"), sw("shortsCaptions"),
@@ -77,7 +75,7 @@
     { id: "cleanup", rows: [
       sw("hideHomeFeed"), sw("hideThumbnails"), sw("hideViews"), sw("hideChips"),
       sw("hideGuide"), sw("hideNavExplore"), sw("hideNavYou"), sw("hideNavMore"),
-      sw("hideCreate"), sw("hideVoiceSearch"), sw("hidePlayables"), sw("hideAi"),
+      sw("hideCreate"), sw("hideVoiceSearch"), sw("hidePlayables"), sw("hideAi"), sw("hideAppPromo", true, { not: ["mac"] }),
       row("gridColumns", "select", "auto", { options: ["auto", 3, 4, 5, 6], labels: { 3: "3", 4: "4", 5: "5", 6: "6" } }),
     ] },
     { id: "feeds", rows: [
@@ -98,8 +96,8 @@
       sw("previewCaptionsOff"),
     ] },
     { id: "ads", rows: [
-      sw("hidePromoted"),
-      sw("adSkip"),
+      sw("hidePromoted", true),
+      sw("adSkip", true),
       row("adAllowChannels", "textarea", "", { parent: "adSkip" }),
       sw("sbEnabled", false, { origins: ["https://sponsor.ajay.app/*"], link: "https://sponsor.ajay.app/", actions: ["undoSkip"] }),
       ...Object.entries(SB_CATEGORIES).map(([cat, def]) => row("sb_" + cat, "select", def, { options: ["skip", "mute", "mark", "off"], prefix: "sbo_", parent: "sbEnabled" })),
@@ -120,16 +118,16 @@
     { id: "toolbar", rows: [
       row("controlsPlacement", "select", "player", { options: ["player", "below", "both"], ...NO_PHONE }),
       sw("toolbarLabels", true, { parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
-      row("controls", "set", ["speedDown", "speedUp", "cinema", "pip"], { options: ACTIONS, prefix: "a_", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
+      row("controls", "set", ["speedDown", "speedUp", "speedReset", "loop", "pip", "screenshot", "settings"], { options: ACTIONS, prefix: "a_", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
       row("controlsBelow", "set", ["speedDown", "speedUp", "speedReset", "loop", "audio", "sleepTimer", "pip", "screenshot"], { options: ACTIONS, prefix: "a_", parent: "controlsPlacement", when: "both", ...NO_PHONE }),
       row("menuSide", "select", "auto", { options: ["auto", "above", "below"], prefix: "ms_", parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
     ] },
     { id: "autoplay", rows: [
-      sw("autoplayOff"),
+      sw("autoplayOff", true),
       sw("autoplayBlockBackground", true),
       sw("autoplayBlockForeground", false, { parent: "autoplayBlockBackground" }),
       sw("autoplayAllowPlaylists", true, { parent: "autoplayBlockBackground" }),
-      sw("pauseOtherTabs"),
+      sw("pauseOtherTabs", true),
     ] },
     { id: "volume", rows: [
       sw("volumeDefaultOn", false, { ...NO_PHONE }),
@@ -144,10 +142,10 @@
       sw("emailCopy"),
       sw("linksNewTab"),
       sw("noTranslate"),
-      sw("stripTracking"),
+      sw("stripTracking", true),
       sw("rydEnabled", false, { origins: ["https://returnyoutubedislikeapi.com/*"], link: "https://returnyoutubedislike.com/" }),
       sw("rydBar", true, { parent: "rydEnabled" }),
-      sw("dismissContinue"),
+      sw("dismissContinue", true),
       row("commentsSort", "select", "default", { options: ["default", "newest"] }),
       sw("hideActionButtons"),
       row("blockedCommentWords", "textarea", ""),
@@ -203,7 +201,7 @@
     ] },
     { id: "shortcuts", rows: [row("shortcuts", "shortcuts", {}, { ...NO_PHONE, recommended: { speedDown: "Alt+Minus", speedUp: "Alt+Equal", speedReset: "Alt+Digit0", seekBack: "Alt+ArrowLeft", seekForward: "Alt+ArrowRight", frameBack: "Alt+Comma", frameForward: "Alt+Period", loop: "Alt+KeyL", loopAB: "Alt+KeyB", chapterPrev: "Alt+BracketLeft", chapterNext: "Alt+BracketRight", cinema: "Alt+KeyC", miniPlayer: "Alt+KeyM", pip: "Alt+KeyP", audio: "Alt+KeyA", screenshot: "Alt+KeyS", sleepTimer: "Alt+KeyZ", copyLink: "Alt+Shift+KeyC", undoSkip: "Alt+Backspace" } })] },
     { id: "privacy", rows: [sw("guestMode")] },
-    { id: "advanced", rows: [sw("debug"), row("backup", "backup", null), row("welcome", "link", null)] },
+    { id: "advanced", rows: [sw("debug"), row("backup", "backup", null)] },
   ];
 
   const DEFAULTS = Object.fromEntries(SCHEMA.flatMap((g) => g.rows).map((r) => [r.key, r.def]));
@@ -216,10 +214,7 @@
   });
 
   const PRESETS = {
-    recommended: { hideShorts: true, hideChips: true, hideEndWall: true, hideMoreVideos: true, hideNotifications: true, autoplayBlockBackground: true, qualityAuto: true, miniPlayer: true, controlsPlacement: "both", toolbarLabels: true, controls: ["speedDown", "speedUp", "speedReset", "loop", "pip", "screenshot"], controlsBelow: ["speedDown", "speedUp", "speedReset", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"] },
-    focused: { hideShorts: true, hideChips: true, hideEndWall: true, hideNotifications: true, hideMoreVideos: true },
-    fast: { speedDefault: 1.5, speedStep: 0.25, speedWheel: true, controls: ["speedDown", "speedUp", "speedReset", "cinema", "pip"] },
-    clean: { hideShorts: true, hideChips: true, hideEndWall: true, hideNotifications: true, hideMoreVideos: true, hideThumbnails: true, hideViews: true, hideNavExplore: true, hideNavMore: true, hideCreate: true, hideVoiceSearch: true },
+    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedUp", "speedReset", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"] },
   };
   const formatTime = (sec) => {
     sec = Math.max(0, Math.round(sec));
@@ -299,5 +294,5 @@
     return order.find((q) => available.includes(q)) ?? available.find((q) => q !== "auto") ?? wanted;
   };
 
-  globalThis.ytx = { SCHEMA, DEFAULTS, ACTIONS, QUALITY_LABELS, merge, load, save, watch, clampSpeed, pickQuality, device, comboOf, comboLabel, PRESETS, SB_CATEGORIES, BETA, RELOAD, formatTime, listOf, matchList, chapterStarts, sbPrefix, videoIdFrom, parseDuration, titleCase, mostlyCaps, NEEDS, actionsFor, CAP_COLORS, CAP_EDGES, aiPatterns, aiMatch, parseCount, parseSkips, storyboardTile, heatPath, heatPeaks, srt, reset: () => browser.storage.local.set({ settings: {} }) };
+  globalThis.ytx = { SCHEMA, DEFAULTS, ACTIONS, QUALITY_LABELS, merge, load, save, watch, clampSpeed, pickQuality, device, comboOf, comboLabel, PRESETS, SB_CATEGORIES, RELOAD, formatTime, listOf, matchList, chapterStarts, sbPrefix, videoIdFrom, parseDuration, titleCase, mostlyCaps, NEEDS, actionsFor, CAP_COLORS, CAP_EDGES, aiPatterns, aiMatch, parseCount, parseSkips, storyboardTile, heatPath, heatPeaks, srt, reset: () => browser.storage.local.set({ settings: {} }) };
 })();

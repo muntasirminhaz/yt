@@ -42,7 +42,6 @@ a { color: var(--tint); text-decoration: none; }
 .row .note { font: -apple-system-footnote; font-family: inherit; font-size: 13px; color: var(--muted); }
 .row .more { color: var(--tint); text-decoration: none; }
 .ask { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
-.badge { display: inline-block; white-space: nowrap; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font-size: 11px; font-weight: 600; line-height: 16px; vertical-align: 1px; color: var(--tint); background: color-mix(in srgb, var(--tint) 14%, transparent); }
 .row.stack { flex-direction: column; align-items: stretch; }
 .row.stack .text { padding-top: 4px; }
 .row.stack > :not(.text) { align-self: stretch; }

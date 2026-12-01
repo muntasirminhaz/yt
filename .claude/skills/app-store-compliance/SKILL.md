@@ -12,7 +12,7 @@ Product facts this skill assumes; update the row when a fact changes.
 | Distribution | App Store on iOS and macOS from one App Store Connect record; app bundle ID `com.cyberm3.commander`, extension `com.cyberm3.commander.Extension`; universal purchase |
 | Business | Free; no in-app purchase, no ads, no accounts, no analytics. Three opt-in features reach community servers behind optional host permissions (SponsorBlock and DeArrow at sponsor.ajay.app: 4-character hash prefix of the video ID; Return YouTube Dislike: the video ID); otherwise no network calls of our own |
 | Policy and support pages | `docs/privacy.md`, `docs/support.md`, meant for GitHub Pages at `https://muntasirminhaz.github.io/yt/`; linked from `Main.html` and the extension's Support page; Notes for Review draft in `.atlas/runbooks/review-notes.md` |
-| Version 1 scope | Playback and interface controls on `*://*.youtube.com/*`. The code ships two opt-in ad settings, off by default: `hidePromoted` and `adSkip` (`extension/content-ads.js`); both stay in the App Store build (decided 2026-11-30), so Notes for Review must disclose them |
+| Version 1 scope | Playback and interface controls on `*://*.youtube.com/*`. The code ships two ad settings, on by default since 2026-12-01 (owner decision): `hidePromoted` and `adSkip` (`extension/content-ads.js`); both stay in the App Store build (decided 2026-11-30), so Notes for Review must disclose them |
 | Name | Product and display name "Commander" (renamed 2026-11-05); App Store listing name "Commander for YouTube"; GitHub repository still `yt`, so the Pages URLs keep `/yt/` |
 | Team | No Apple Developer Program team yet; device, TestFlight and App Store builds wait for enrolment |
 | Privacy manifests | `Shared (App)/PrivacyInfo.xcprivacy`, `Shared (Extension)/PrivacyInfo.xcprivacy`; today: no tracking, nothing collected, no required-reason APIs |
@@ -26,7 +26,7 @@ Run the matching rows before writing code. A failed row is a blocker to raise, n
 | Change | Check | Rule |
 |---|---|---|
 | Any feature | Works with nothing else installed; no downloaded or evaluated code; the container app still offers real settings and help | 4.2.3(i), 2.5.2, 4.2, 4.4 |
-| Feature acting on YouTube's page | Does not save, convert or download media; ad handling is limited to the opt-in `hidePromoted` and `adSkip` settings, which ship and are disclosed in Notes for Review; stays inside what YouTube's terms permit | 5.2.2, 5.2.3, ad-blocking table below |
+| Feature acting on YouTube's page | Does not save, convert or download media; ad handling is limited to the default-on `hidePromoted` and `adSkip` settings, which ship and are disclosed in Notes for Review; stays inside what YouTube's terms permit | 5.2.2, 5.2.3, ad-blocking table below |
 | Feature a reviewer must see | Add it to Notes for Review with steps; update screenshots and description in the same release | 2.3.1(a), 2.3.3 |
 | New extension permission or API (`storage`, `alarms`, `scripting`, `declarativeNetRequest`, `nativeMessaging`) | Only what the feature needs; never `<all_urls>`; prefer `activeTab` or optional permissions; `webRequest` cannot block in Safari | 4.4.2, 5.1.1(iii) |
 | New host (`youtube-nocookie.com`, `googlevideo.com`, `ytimg.com`) | A named feature fails without it; add the exact host to `content_scripts.matches` or `host_permissions`, no wildcard beyond the domain | 4.4.2 |
@@ -73,7 +73,7 @@ Run the matching rows before writing code. A failed row is a blocker to raise, n
 | YouTube Help | "When you block YouTube ads, you violate YouTube's Terms of Service." and "If you continue to use ad blockers, we may block your video playback." | https://support.google.com/youtube/answer/14129599 |
 | App Review 5.2.2 | Using or displaying a third-party service's content requires being "specifically permitted to do so under the service's terms of use"; "Authorization must be provided upon request." | https://developer.apple.com/app-store/review/guidelines/ |
 | Apple platform | Safari ships a Content Blocker extension API for "hiding elements, blocking loads, and stripping cookies" | https://developer.apple.com/documentation/safariservices/creating-a-content-blocker |
-| This project, version 1 | Opt-in `adSkip` and `hidePromoted` exist in the code, off by default; `adSkip` conflicts with the YouTube rows above, as its own settings note says. Decided 2026-11-30: both ship in the App Store build, disclosed in Notes for Review; rejection or a YouTube-side block is the accepted risk; this skill states positions and recommends none | - |
+| This project, version 1 | `adSkip` and `hidePromoted` exist in the code, on by default since 2026-12-01 (owner decision; raises the rejection risk); `adSkip` conflicts with the YouTube rows above, as its own settings note says. Decided 2026-11-30: both ship in the App Store build, disclosed in Notes for Review; rejection or a YouTube-side block is the accepted risk; this skill states positions and recommends none | - |
 
 ## Read next
 

@@ -38,6 +38,7 @@ html[dark] .ytx-bar:not(.in-player) { color: #f1f1f1; }
 .ytx-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; min-width: 360px; }
 .ytx-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; white-space: nowrap; }
 .ytx-item span { flex: 1; text-align: left; }
+.ytx-close { display: none; }
 .ytx-item kbd { font: 11px ui-monospace, -apple-system, monospace; color: rgba(255, 255, 255, 0.55); }
 .ytx-item:hover { background: rgba(255, 255, 255, 0.12); }
 .ytx-panel { min-width: 260px; }
@@ -69,6 +70,7 @@ html.ytx-hidenotifications ytd-notification-topbar-button-renderer, html.ytx-hid
 @media (max-width: 700px) {
   .ytx-bar .ytx-menu, .ytx-bar:not(.in-player) .ytx-menu { position: fixed; inset: auto 0 0 0; min-width: 0; max-height: 70vh; overflow-y: auto; border-radius: 16px 16px 0 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
   .ytx-bar .ytx-panel, .ytx-bar:not(.in-player) .ytx-panel { position: fixed; inset: auto 0 0 0; border-radius: 16px 16px 0 0; }
+  .ytx-close { display: flex; grid-column: 1 / -1; justify-self: end; justify-content: center; position: sticky; top: 0; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); font-size: 17px; }
   .ytx-btn { width: 44px; height: 44px; }
 }
 html.ytx-audio #movie_player { background: #000 center / contain no-repeat; }
@@ -172,3 +174,4 @@ html[dark] .ytx-test-sub { color: #aaa; }
 html[data-ytx-cap="raised"] .caption-window.ytp-caption-window-bottom { bottom: 22% !important; }
 html[data-ytx-cap="center"] .caption-window.ytp-caption-window-bottom { top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important; }
 html.ytx-capstyle .ytp-caption-segment { color: var(--ytx-cap-color) !important; background-color: var(--ytx-cap-bg) !important; }
+html.ytx-hideapppromo ytm-app-promo-renderer, html.ytx-hideapppromo ytm-mobile-topbar-renderer :is([class*="open-app" i], [class*="upsell" i], [class*="app-promo" i], a[href*="apps.apple.com"], a[href*="itunes.apple.com"], a[href^="vnd.youtube"], a[href^="youtube:"]) { display: none !important; }

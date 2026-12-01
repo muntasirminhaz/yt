@@ -532,6 +532,12 @@
   "n_hideCreate": {
     "message": "In the top bar."
   },
+  "s_hideAppPromo": {
+    "message": "Hide “Open App” prompts"
+  },
+  "n_hideAppPromo": {
+    "message": "The app banner above the page and the Open App button on iPhone and iPad."
+  },
   "s_hideVoiceSearch": {
     "message": "Hide voice search"
   },
@@ -574,45 +580,6 @@
   "o_menu": {
     "message": "Sections"
   },
-  "s_welcome": {
-    "message": "Welcome page"
-  },
-  "n_welcome": {
-    "message": "The setup page shown after installing."
-  },
-  "b_welcome": {
-    "message": "Show again"
-  },
-  "w_title": {
-    "message": "Ready on YouTube"
-  },
-  "w_intro": {
-    "message": "Pick a starting point. Everything can be changed later."
-  },
-  "w_focused": {
-    "message": "Focused"
-  },
-  "w_focused_note": {
-    "message": "No Shorts, topic chips, bell, or suggestion grids."
-  },
-  "w_fast": {
-    "message": "Fast"
-  },
-  "w_fast_note": {
-    "message": "Every video at 1.5×, bigger steps, speed buttons in the toolbar."
-  },
-  "w_clean": {
-    "message": "Clean"
-  },
-  "w_clean_note": {
-    "message": "Focused, plus titles instead of thumbnails and a trimmed sidebar."
-  },
-  "w_devices": {
-    "message": "Also on iPhone and iPad. Settings move with Export and Import."
-  },
-  "w_done": {
-    "message": "Start"
-  },
   "o_back": {
     "message": "Back"
   },
@@ -640,14 +607,11 @@
   "h_intro": {
     "message": "Speed, quality, autoplay, a cleaner page and a small toolbar in the player. Everything is on YouTube itself; this page only sets preferences."
   },
+  "h_private": {
+    "message": "No tracking. Nothing you watch or do is collected, and your settings stay on this device."
+  },
   "h_feedback": {
     "message": "Something missing or broken? Tell me on the Support page."
-  },
-  "h_allset": {
-    "message": "All set. Your choices are saved; browse the sections on the left any time."
-  },
-  "h_allset_short": {
-    "message": "All set. Your choices are saved; browse the sections any time."
   },
   "sp_intro": {
     "message": "Questions, bugs and ideas are welcome. Say which device and Safari version you use and what you expected to happen."
@@ -670,9 +634,6 @@
   "t_saved": {
     "message": "Saved"
   },
-  "f_welcome": {
-    "message": "Welcome"
-  },
   "f_support": {
     "message": "Support"
   },
@@ -682,12 +643,6 @@
   "support_email": {
     "message": "xkmtrx@gmail.com",
     "description": "Support contact shown on the Support page; change before release."
-  },
-  "w_recommended": {
-    "message": "Recommended"
-  },
-  "w_recommended_note": {
-    "message": "Auto 1080p, no autoplay in background tabs, mini player, and no Shorts, chips, bell or suggestion grids."
   },
   "a_loopAB": {
     "message": "Loop a section"
@@ -744,7 +699,7 @@
     "message": "Screenshot goes to"
   },
   "n_screenshotTo": {
-    "message": "A PNG in Downloads, or straight to the clipboard."
+    "message": "A PNG in Downloads (the share sheet on iPhone and iPad), or straight to the clipboard."
   },
   "o_file": {
     "message": "File"
@@ -900,7 +855,7 @@
     "message": "Keep playing in the background"
   },
   "n_backgroundPlay": {
-    "message": "Keeps audio going when you switch apps or lock the screen on iPhone and iPad. Reload the page after changing."
+    "message": "Keeps audio going when you switch apps or lock the screen on iPhone and iPad. On by default. Reload the page after changing."
   },
   "h_copied_link": {
     "message": "Link copied"
@@ -1150,10 +1105,6 @@
   },
   "pl_left": {
     "message": "left"
-  },
-  "badge_beta": {
-    "message": "Beta",
-    "description": "Badge on settings that are built but not yet verified on YouTube in Safari"
   },
   "h_resumed": {
     "message": "Resumed at",

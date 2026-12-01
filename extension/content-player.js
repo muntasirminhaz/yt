@@ -106,11 +106,16 @@
         .then(() => ytx.hud(t("h_saved_image")), (err) => console.warn("[ytx] clipboard", err));
       return;
     }
+    const name = `${document.title.replace(/ - YouTube$/, "")} ${Math.floor(v.currentTime)}s.png`;
+    if (ytx.device !== "mac") {
+      const file = new File([Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), (c) => c.charCodeAt(0))], name, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file] }).catch((err) => console.warn("[ytx] share", err)); return; }
+    }
     canvas.toBlob((blob) => {
       if (!blob) return;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `${document.title.replace(/ - YouTube$/, "")} ${Math.floor(v.currentTime)}s.png`;
+      a.download = name;
       document.body.append(a);
       a.click();
       a.remove();

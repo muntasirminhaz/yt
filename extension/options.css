@@ -33,7 +33,6 @@ nav a[aria-current="page"] { background: rgba(10, 132, 255, 0.14); color: var(--
 #home h2, #support h2 { margin: 0; font: -apple-system-title2; font-family: inherit; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--text); }
 #home > p, #support > p { margin: 0; color: var(--muted); max-width: 52ch; }
 #home .group, #support .group { width: 100%; text-align: left; }
-#home .allset { padding: 10px 14px; border-radius: 10px; background: rgba(52, 199, 89, 0.15); color: var(--text); }
 #support .row .button { padding: 6px 14px; font-size: 14px; }
 #foot { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 24px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 0.5px solid var(--line); font: -apple-system-footnote; font-family: inherit; color: var(--muted); }
 #foot span { margin-left: auto; }
@@ -42,17 +41,9 @@ nav a[aria-current="page"] { background: rgba(10, 132, 255, 0.14); color: var(--
 #toast button { margin-left: 10px; padding: 4px 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; font: inherit; }
 @keyframes ytx-enter { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 #scroll.enter > :not([hidden]) { animation: ytx-enter 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); }
-nav a, #list a, .seg button, .row input[type="checkbox"], .preset, button { transition: background-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s; }
+nav a, #list a, .seg button, .row input[type="checkbox"], button { transition: background-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s; }
 nav a:hover:not([aria-current]) { background: var(--sel); }
 button:active, .seg button:active { transform: scale(0.97); }
-#welcome { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 0; text-align: center; }
-#welcome img { width: 96px; height: 96px; border-radius: 22px; }
-#welcome h2 { margin: 0; font: -apple-system-title1; font-family: inherit; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--text); }
-#welcome p { margin: 0; color: var(--muted); max-width: 46ch; }
-#welcome .seg { margin-top: 8px; }
-#welcome .seg button { padding: 6px 18px; }
-#welcome .what { min-height: 2.6em; font: -apple-system-footnote; font-family: inherit; max-width: 40ch; }
-#welcome .start { margin-top: 8px; min-width: 180px; padding: 11px 24px; border-radius: 11px; font-weight: 600; }
 [hidden] { display: none !important; }
 @media (max-width: 700px) {
   body { padding: 0; min-height: 100vh; }

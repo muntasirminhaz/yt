@@ -10,7 +10,7 @@
     if (!s.enabled || !s.autoplayBlockBackground || state.blockedFor === location.href) return false;
     if (playlist() && s.autoplayAllowPlaylists) return false;
     if (performance.now() - state.playerGestureAt < 1500 || performance.now() - state.playingAt < 5000) return false;
-    if (document.hidden) return true;
+    if (document.hidden) return !(s.backgroundPlay && state.playingAt);
     return s.autoplayBlockForeground;
   };
 

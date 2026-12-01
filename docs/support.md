@@ -12,7 +12,7 @@ Questions, bugs and ideas: xkmtrx@gmail.com. Say which device and Safari version
 - **Something looks wrong on YouTube.** Turn the extension off in Safari's extension settings and reload. If the page is fine without it, write in with the setting you had on.
 - **A setting does nothing.** YouTube changes its page often. Write in with the video link and the setting; fixes ship as updates.
 - **Where are my settings?** On the device, in the extension's own storage. Export and Import in the settings move them between devices.
-- **Does it block ads?** No.
+- **Does it block ads?** It hides promoted items in feeds and skips video ads in the player. Both are on by default and each has a switch under Settings, Ads.
 - **Does it download videos?** No, and it will not.
 
 [Privacy policy](privacy.md)

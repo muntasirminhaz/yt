@@ -4,8 +4,13 @@
   let appReady = false;
   document.addEventListener("yt-navigate-finish", () => { appReady = true; });
   let bg = false;
-  try { bg = localStorage.getItem("ytxBg") === "1"; } catch { /* storage blocked */ }
+  try { bg = (localStorage.getItem("ytxBg") ?? (navigator.maxTouchPoints > 1 ? "1" : "0")) === "1"; } catch { /* storage blocked */ }
   if (bg) {
+    const realHidden = Object.getOwnPropertyDescriptor(Document.prototype, "hidden")?.get;
+    let hiddenAt = -Infinity, paused = null, pausedAt = -Infinity;
+    const resume = (v) => { for (const ms of [0, 300, 1000]) setTimeout(() => { if (v.paused && !v.ended && realHidden?.call(document)) v.play().catch(() => {}); }, ms); };
+    document.addEventListener("visibilitychange", () => { if (!realHidden?.call(document)) return; hiddenAt = performance.now(); if (paused && hiddenAt - pausedAt < 1000) resume(paused); }, true);
+    document.addEventListener("pause", (e) => { if (!(e.target instanceof HTMLVideoElement)) return; paused = e.target; pausedAt = performance.now(); if (pausedAt - hiddenAt < 2000 && realHidden?.call(document)) resume(paused); }, true);
     for (const [owner, prop] of [[Document.prototype, "hidden"], [Document.prototype, "visibilityState"], [Document.prototype, "webkitHidden"], [Document.prototype, "webkitVisibilityState"]]) {
       try { Object.defineProperty(owner, prop, { configurable: true, get: () => (prop.endsWith("State") ? "visible" : false) }); } catch { /* read-only */ }
     }

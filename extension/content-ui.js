@@ -128,6 +128,10 @@
     const menu = document.createElement("div");
     menu.className = "ytx-menu";
     menu.hidden = true;
+    const close = Object.assign(document.createElement("button"), { type: "button", className: "ytx-item ytx-close", textContent: "✕" });
+    close.setAttribute("aria-label", t("lb_close"));
+    close.addEventListener("click", closeAll);
+    menu.append(close);
     for (const id of ytx.actionsFor(ctx.settings)) {
       const item = document.createElement("button");
       item.type = "button";

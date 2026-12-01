@@ -3,7 +3,7 @@
 Paste into App Store Connect > App Review Information > Notes (4000 bytes max). Contact phone in international format.
 
 ```
-Commander is a Safari web extension for youtube.com with a small companion app. No sign-in, no in-app purchase, no analytics. No video or audio is downloaded or converted; the screenshot control saves one still frame. Two optional settings, both off by default, act on advertising: "Hide promoted videos and banners" hides sponsored items in feeds, and "Skip video ads" mutes and fast-forwards player ads and presses Skip when it appears.
+Commander is a Safari web extension for youtube.com with a small companion app. No sign-in, no in-app purchase, no analytics. No video or audio is downloaded or converted; the screenshot control saves one still frame. Two settings, both on by default and each with its own switch under Settings > Ads, act on advertising: "Hide promoted videos and banners" hides sponsored items in feeds, and "Skip video ads" mutes and fast-forwards player ads and presses Skip when it appears.
 
 Enable on iOS: open the app once, then Settings > Apps > Safari > Extensions > Commander > Allow Extension. In Safari load https://www.youtube.com/watch?v=aqz-KE-bpKQ, tap the page menu, choose Commander, allow access.
 Enable on macOS: open the app once, then Safari > Settings > Extensions and tick Commander. Load https://www.youtube.com/watch?v=aqz-KE-bpKQ, click the Commander toolbar button, allow access to youtube.com.

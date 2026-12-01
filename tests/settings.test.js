@@ -61,12 +61,12 @@ test("shortcut combos need a modifier or F-key and render as Mac glyphs", () => 
 
 test("presets only touch known settings", () => {
   for (const [name, preset] of Object.entries(globalThis.ytx.PRESETS)) for (const key of Object.keys(preset)) assert.ok(key in DEFAULTS, `${name}.${key}`);
-  for (const a of [...globalThis.ytx.PRESETS.recommended.controls, ...globalThis.ytx.PRESETS.recommended.controlsBelow]) assert.ok(ACTIONS.includes(a), `recommended ${a}`);
+  for (const a of globalThis.ytx.PRESETS.recommended.controlsBelow) assert.ok(ACTIONS.includes(a), `recommended ${a}`);
 });
 
-test("beta entries name real settings or actions", () => {
+test("reload entries name real settings or actions", () => {
   const known = new Set([...rows.map((r) => r.key), ...ACTIONS]);
-  for (const key of [...globalThis.ytx.BETA, ...globalThis.ytx.RELOAD]) assert.ok(known.has(key), `${key} beta/reload`);
+  for (const key of globalThis.ytx.RELOAD) assert.ok(known.has(key), `${key} reload`);
 });
 
 test("recommended shortcuts name real actions and carry a modifier", () => {
