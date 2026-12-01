@@ -14,14 +14,10 @@ Also passed on iPhone: Play with sound (first tap unmutes), Video facts panel wi
 
 Picture no longer goes black (toggle fault fixed); one tap gives sound after a reload; Audio mode shows the thumbnail and label; quality returns to automatic after Audio mode; background play with Keep playing.
 
-## Mac: remaining checks
+## Mac: Background play, Audio mode, Video facts (passed 2026-12-01 by automation)
 
-| # | Settings to change | How to test | Pass when |
-|---|---|---|---|
-| 1 | Playback › Background play → Keep playing (default) | Play, switch to another tab for 20 s | Keeps playing, picture intact on return |
-| 2 | Background play → Picture off | Play, switch tab, come back | Sound continues; picture returns at once |
-| 3 | Background play → Data saver | Developer logging on; play, switch tab for 15 s, come back | Log shows 144p · away then the old quality · back; "144p → …" message |
-| 4 | Background play → Pause | Play, click another app, click back | Pauses on leaving, resumes on return |
-| 5 | Toolbar › tick Audio mode | Turn it on, then off | Thumbnail with ♪ Audio mode; picture and normal quality return |
-| 6 | Creator tools › Video facts panel → On | Expand the panel | Playing at shows the quality; Quality log only with Developer logging |
-| 7 | Settings page | Open Playback and Quality | One Background play picker; no old pause, background or audio-away switches |
+`node tests/live/background.mjs` through safaridriver, signed out, 9 of 9: toolbar without More; one Background play picker with four options; Keep playing; Picture off; Data saver (144p while hidden, 1080p back on return); Audio mode on (144p, thumbnail, label) and off (1080p back); Video facts Playing at and the debug-only Quality log.
+
+Still by hand on the Mac: Background play → Pause (click another app, click back: pauses, then resumes).
+
+`tests/live/run.mjs` still opens menus through the removed More button and needs updating before its next run.
