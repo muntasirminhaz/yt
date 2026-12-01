@@ -10,10 +10,9 @@ await rect(s, { x: 0, y: 0, width: 1440, height: 900 });
 const q = (script, args = []) => exec(s, script, args);
 const W = (sel, ms = 20000) => execAsync(s, `const [sel, ms, done] = arguments; const t0 = Date.now(); const tick = () => { if (document.querySelector(sel)) return done(true); if (Date.now() - t0 > ms) return done(false); setTimeout(tick, 250); }; tick();`, [sel, ms]);
 const box = (sel) => q(`const e = document.querySelector(arguments[0]); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top + scrollY), Math.round(b.width), Math.round(b.height)];`, [sel]);
-const openOptions = async () => { await W(".ytx-btn[data-action='more']"); const before = await handles(s); await q(`document.querySelector('.ytx-btn[data-action="more"]').click(); document.querySelector('.ytx-item[data-action="settings"]').click();`); await sleep(1500); const opt = (await handles(s)).find((h) => !before.includes(h)); await switchTo(s, opt); return before[0]; };
+const openOptions = async () => { await W(".ytx-btn[data-action='settings']"); const before = await handles(s); await q(`document.querySelector('.ytx-btn[data-action="settings"]').click();`); await sleep(1500); const opt = (await handles(s)).find((h) => !before.includes(h)); await switchTo(s, opt); return before[0]; };
 const set = async (patch) => { const yt = await openOptions(); await execAsync(s, `const [patch, done] = arguments; ytx.save(patch).then(() => done(true));`, [patch]); await closeWindow(s); await switchTo(s, yt); await sleep(800); };
-const MORE = `document.querySelector('.ytx-bar:not(.in-player) .ytx-btn[data-action="more"]').click();`;
-const item = (id) => `${MORE} document.querySelector('.ytx-bar:not(.in-player) .ytx-item[data-action="${id}"]').click();`;
+const item = (id) => `document.querySelector('.ytx-btn[data-action="${id}"]').click();`;
 const check = (name, ok, detail) => { results.push([name, ok, detail]); console.log(`${ok ? "PASS" : "FAIL"} ${name}: ${typeof detail === "string" ? detail : JSON.stringify(detail)}`); };
 const want = (name) => !only.size || only.has(name);
 const watch = async (id = "dQw4w9WgXcQ", extra = "") => { await go(s, `https://www.youtube.com/watch?v=${id}${extra}`); await W("#movie_player video"); };
@@ -26,11 +25,11 @@ try {
   if (want("options")) {
     const yt = await openOptions();
     const nav = await q(`return [...document.querySelectorAll('#nav a')].map((a) => a.getAttribute('href')).join(' ')`);
-    const gate = await execAsync(s, `const done = arguments[0]; const has = () => !!document.querySelector('.row[data-key="controls"] input[value="chapters"]'); const before = has(); ytx.save({ chapterMaker: true }).then(() => setTimeout(() => { const after = has(); ytx.save({ chapterMaker: false }).then(() => done({ before, after })); }, 300));`);
+    const gate = await execAsync(s, `const done = arguments[0]; ytx.load().then((a) => ytx.save({ chapterMaker: true }).then((b) => ytx.save({ chapterMaker: false, controls: a.controls }).then(() => done({ before: a.controls.includes('chapters'), after: b.controls.includes('chapters') }))));`);
     check("options", /#power #creator #access/.test(nav) && !gate.before && gate.after, { nav: nav.split(" ").length, gate });
     await closeWindow(s); await switchTo(s, yt);
   }
-  await set({ exactStats: true, velocityBadge: true, factsPanel: true, findPanels: true, commentTriage: true, loopExtras: true, thumbViewer: true, chapterMaker: true, commentsBeside: true, hideRelated: true, controlsPlacement: "both", hideAiVideos: true, channelVideosTab: true, channelTracker: true, trackedChannels: "@mrbeast", chatTidy: ["avatars", "badges", "emojiOnly", "liveMode"], chatFilter: "all", timestampPreview: true, thumbTest: true, whenAway: "saver" });
+  await set({ exactStats: true, velocityBadge: true, factsPanel: true, findPanels: true, commentTriage: true, loopExtras: true, thumbViewer: true, chapterMaker: true, commentsBeside: true, hideRelated: true, controlsPlacement: "both", hideAiVideos: true, channelVideosTab: true, channelTracker: true, trackedChannels: "@mrbeast", chatTidy: ["avatars", "badges", "emojiOnly", "liveMode"], chatFilter: "all", timestampPreview: true, thumbTest: true, whenAway: "saver", resumePositions: false });
   if (want("loop")) {
     await watch("dQw4w9WgXcQ", "&t=10&loop=10-20&times=2");
     const loop = await execAsync(s, `const done = arguments[0]; const v = document.querySelector('#movie_player video'); let last = v.currentTime; const jumps = []; const hud = new Set(); const t0 = Date.now(); const tick = () => { const h = document.querySelector('.ytx-hud.show'); if (h) hud.add(h.textContent); if (v.currentTime < last - 3) jumps.push(Math.round(last) + '>' + Math.round(v.currentTime)); last = v.currentTime; if (hud.has('Loop done') || Date.now() - t0 > 60000) return done({ jumps, hud: [...hud], t: Math.round(v.currentTime) }); setTimeout(tick, 200); }; tick();`);
@@ -44,8 +43,8 @@ try {
     await W(".ytx-meta .ytx-exact"); await sleep(2000);
     check("toolbar", (await q(`return document.querySelectorAll('.ytx-bar').length`)) === 2 && !!(await q(`return document.querySelector('#below > .ytx-bar')`)), "two bars, one under the video");
     check("stats", /views · Published .* likes/.test(await q(`return document.querySelector('.ytx-exact')?.textContent ?? ''`)) && /views\/day/.test(await q(`return document.querySelector('.ytx-velocity')?.textContent ?? ''`)), await q(`return [document.querySelector('.ytx-exact')?.textContent, document.querySelector('.ytx-velocity')?.textContent]`));
-    const facts = await q(`const f = document.querySelector('.ytx-facts'); if (!f) return null; f.open = true; return { rows: f.querySelectorAll('.ytx-fact').length, tagsWidth: Math.round(f.querySelector('.ytx-fact .ytx-fact-body span').getBoundingClientRect().width), replayed: [...f.querySelectorAll('.ytx-fact')].find((r) => /replayed/.test(r.firstChild.textContent))?.querySelector('.ytx-fact-body').textContent.slice(0, 30) }`);
-    check("facts", facts && facts.rows === 11 && facts.tagsWidth > 300, facts);
+    const facts = await q(`const f = document.querySelector('.ytx-facts'); if (!f) return null; f.open = true; return { rows: f.querySelectorAll('.ytx-fact').length, tagsWidth: Math.round([...f.querySelectorAll('.ytx-fact')].find((r) => /^Tags/.test(r.firstChild.textContent))?.querySelector('.ytx-fact-body span').getBoundingClientRect().width ?? 0), replayed: [...f.querySelectorAll('.ytx-fact')].find((r) => /replayed/.test(r.firstChild.textContent))?.querySelector('.ytx-fact-body').textContent.slice(0, 30) }`);
+    check("facts", facts && facts.rows === 12 && facts.tagsWidth > 300, facts);
     if (want("skip")) { const outro = await execAsync(s, `const done = arguments[0]; document.getElementById('movie_player').seekTo(204); const hud = new Set(); const t0 = Date.now(); const tick = () => { const h = document.querySelector('.ytx-hud.show'); if (h) hud.add(h.textContent); if (hud.has('Skipped outro') || Date.now() - t0 > 6000) return done([...hud]); setTimeout(tick, 150); }; tick();`); check("skip-outro", outro.includes("Skipped outro"), outro); }
   }
   if (want("beside") || want("nav") || want("tip") || want("viewer")) {

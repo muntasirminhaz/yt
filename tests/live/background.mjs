@@ -79,6 +79,15 @@ try {
   const facts = await execAsync(s, `const done = arguments[0]; const box = document.querySelector('.ytx-facts'); if (!box) return done(null); box.open = true; box.dispatchEvent(new Event('toggle')); setTimeout(() => { const rows = [...box.querySelectorAll('.ytx-fact')].map((r) => [r.querySelector('span')?.textContent, r.querySelector('.ytx-fact-body')?.textContent.slice(0, 160)]); done({ playing: rows.find((r) => r[0] === 'Playing at'), log: rows.find((r) => r[0] === 'Quality log'), rows: rows.length }); }, 3000);`);
   check("6 Video facts: Playing at and debug log", Boolean(facts?.playing?.[1] && facts.playing[1] !== "…" && facts.log), facts);
 
+  await set({ whenAway: "pause" });
+  await watch();
+  const front = (app) => { try { execSync(`osascript -e 'tell application "${app}" to activate'`, { timeout: 15000 }); } catch { /* best effort */ } };
+  front("Finder"); await sleep(3000);
+  const left = await state();
+  front("Safari"); await sleep(3000);
+  const returned = await state();
+  check("4 Pause", left.paused && !returned.paused, { left: left.paused, returned: returned.paused });
+
   await set({ debug: false });
   await watch();
   await W(".ytx-facts", 15000);

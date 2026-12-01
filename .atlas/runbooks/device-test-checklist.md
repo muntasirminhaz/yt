@@ -18,6 +18,8 @@ Picture no longer goes black (toggle fault fixed); one tap gives sound after a r
 
 `node tests/live/background.mjs` through safaridriver, signed out, 9 of 9: toolbar without More; one Background play picker with four options; Keep playing; Picture off; Data saver (144p while hidden, 1080p back on return); Audio mode on (144p, thumbnail, label) and off (1080p back); Video facts Playing at and the debug-only Quality log.
 
-Still by hand on the Mac: Background play → Pause (click another app, click back: pauses, then resumes).
+Background play → Pause also passed by automation (Finder brought to the front, then Safari): 10 of 10.
 
-`tests/live/run.mjs` still opens menus through the removed More button and needs updating before its next run.
+`node tests/live/run.mjs` (updated for the toolbar without More), 18 of 18 on 2026-12-01: options, A–B loop, intro and outro skip, two toolbars, exact stats and velocity, video facts, comments beside the video, timestamp previews, thumbnail viewer, navigation, audio while away, AI hiding, thumbnail test card, channel Videos tab and tracker, live chat tidy and search. Signed out, so Watch Later, captions and ads stay manual.
+
+Mac: nothing left to test by hand. iPad: no device.
