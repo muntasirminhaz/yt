@@ -30,12 +30,22 @@
   });
   const ctx = { settings: ytx.DEFAULTS, mobile, video: null, changed: new Set(), call, q, SEL, get watch() { return location.pathname === "/watch"; }, get embed() { return location.pathname.startsWith("/embed/"); }, get shorts() { return location.pathname.startsWith("/shorts/"); }, get videoId() { return ytx.videoIdFrom(location.href); } };
   const scanner = { fns: new Map(), observer: null, timer: 0 };
-  const runScans = () => { for (const fn of scanner.fns.values()) try { fn(); } catch (err) { console.warn("[ytx] scan", err); } };
+  const stats = { scans: 0, ms: 0, max: 0 };
+  const runScans = () => {
+    const t0 = performance.now();
+    for (const fn of scanner.fns.values()) try { fn(); } catch (err) { console.warn("[ytx] scan", err); }
+    if (!ctx.settings.debug) return;
+    const ms = performance.now() - t0;
+    Object.assign(stats, { scans: stats.scans + 1, ms: Math.round((stats.ms + ms) * 10) / 10, max: Math.max(stats.max, Math.round(ms * 10) / 10), fns: [...scanner.fns.keys()].join(",") });
+    root.dataset.ytxStats = JSON.stringify(stats);
+  };
+  const queueScan = () => { if (document.hidden) scanner.dirty = true; else if (!scanner.timer) scanner.timer = setTimeout(() => { scanner.timer = 0; scanner.dirty = false; runScans(); }, 300); };
+  for (const type of ["visibilitychange", "ytx:visibility"]) document.addEventListener(type, () => { if (scanner.dirty && scanner.fns.size) queueScan(); });
   ytx.scanner = {
     set(name, fn) {
       if (fn) scanner.fns.set(name, fn); else scanner.fns.delete(name);
       if (scanner.fns.size && !scanner.observer && document.body) {
-        scanner.observer = new MutationObserver(() => { if (!scanner.timer) scanner.timer = setTimeout(() => { scanner.timer = 0; runScans(); }, 300); });
+        scanner.observer = new MutationObserver(queueScan);
         scanner.observer.observe(document.body, { childList: true, subtree: true });
       }
       if (!scanner.fns.size && scanner.observer) { scanner.observer.disconnect(); scanner.observer = null; }
@@ -65,8 +75,10 @@
   const apply = (reason, video) => {
     ctx.video = video ?? q("video");
     log("apply", reason, { watch: ctx.watch, video: Boolean(ctx.video), changed: [...ctx.changed] });
+    const t0 = performance.now();
     for (const f of features) try { f.apply(ctx, reason); } catch (err) { console.warn("[ytx]", f.id, err); }
     ctx.changed.clear();
+    if (ctx.settings.debug) { Object.assign(stats, { applies: (stats.applies ?? 0) + 1, applyMs: Math.round(((stats.applyMs ?? 0) + performance.now() - t0) * 10) / 10 }); root.dataset.ytxStats = JSON.stringify(stats); }
   };
 
   let href = location.href;
