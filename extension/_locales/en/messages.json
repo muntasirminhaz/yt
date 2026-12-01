@@ -1845,7 +1845,7 @@
     "message": "Play with sound"
   },
   "n_startUnmuted": {
-    "message": "Turns the sound on when YouTube starts a video muted. If Safari blocks it, your first tap anywhere on the page turns it on."
+    "message": "When YouTube starts a video muted, your first tap anywhere on the page turns the sound on. Safari does not allow sound before a tap."
   },
   "fp_quality": {
     "message": "Playing at",

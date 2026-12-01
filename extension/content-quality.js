@@ -81,6 +81,7 @@
         away.bound.add(ctx.video);
         ctx.video.addEventListener("timeupdate", () => onTimeAway(ctx));
       }
+      if (reason === "settings" && ctx.changed.has("audioMode") && !s.audioMode && !s.qualityAuto && ctx.video) { ctx.call("autoQuality").then((q) => note(q ?? "auto", "audio mode off")); return; }
       if (!s.enabled || !(s.qualityAuto || s.audioMode) || !ctx.video) return;
       if (reason === "settings" && !KEYS.some((k) => ctx.changed.has(k))) return;
       if (reason === "nav") { if (away.on) back(ctx); return; }

@@ -69,7 +69,7 @@ html.ytx-hidenotifications ytd-notification-topbar-button-renderer, html.ytx-hid
   .ytx-ab .ytx-reset, .ytx-ab .ytx-now { padding: 10px 14px; font-size: 15px; }
   .ytx-btn { width: 44px; height: 44px; }
 }
-html.ytx-audio #movie_player { background: #000 center / contain no-repeat; }
+html.ytx-audio #movie_player::before { content: "♪ __MSG_a_audio__"; position: absolute; inset: 0; padding: 8px 12px; background: #000 var(--ytx-thumb, none) center / contain no-repeat; color: #fff; font: 600 13px -apple-system, system-ui, sans-serif; text-shadow: 0 1px 3px #000; pointer-events: none; }
 html.ytx-audio #movie_player video { visibility: hidden; }
 .ytx-copy { margin-left: 6px; padding: 1px 8px; border: 0; border-radius: 999px; background: rgba(128, 128, 128, 0.2); color: inherit; font: 500 11px -apple-system, system-ui, sans-serif; cursor: pointer; vertical-align: middle; }
 html.ytx-hidehomefeed ytd-browse[page-subtype="home"] ytd-rich-grid-renderer, html.ytx-hidehomefeed ytm-browse ytm-rich-grid-renderer,

@@ -116,7 +116,7 @@
       sw("showToolbar", true),
       row("controlsPlacement", "select", "player", { options: ["player", "below", "both"], parent: "showToolbar", ...NO_PHONE }),
       sw("toolbarLabels", true, { parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
-      row("controls", "set", ["speedDown", "speedUp", "speedReset", "loop", "pip", "screenshot", "settings"], { options: ACTIONS, prefix: "a_", parent: "showToolbar", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
+      row("controls", "set", ["speedDown", "speedUp", "speedReset", ...(device === "mac" ? [] : ["audio"]), "loop", "pip", "screenshot", "settings"], { options: ACTIONS, prefix: "a_", parent: "showToolbar", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
       row("controlsBelow", "set", ["speedDown", "speedUp", "speedReset", "loop", "audio", "sleepTimer", "pip", "screenshot"], { options: ACTIONS, prefix: "a_", parent: "controlsPlacement", when: "both", ...NO_PHONE }),
       row("menuSide", "select", "auto", { options: ["auto", "above", "below"], prefix: "ms_", parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
     ] },

@@ -20,12 +20,22 @@
     }
     const resume = (v) => { const at = pausedAt; for (const ms of [0, 300, 1000, 2500, 5000]) setTimeout(() => { if (away() && v.paused && !v.ended && hidden() && userAt < at) v.play().catch(() => {}); }, ms); };
     const drop = () => { if (!document.documentElement.classList.contains("ytx-audio")) for (const v of document.querySelectorAll("video")) if (!v.paused) for (const track of v.videoTracks ?? []) if (track.selected) { track.selected = false; dropped.push(track); } };
+    const wantsPicture = () => !hidden() && !document.documentElement.classList.contains("ytx-audio");
+    const showPicture = (v) => { const tracks = [...(v.videoTracks ?? [])]; if (tracks.length && !tracks.some((track) => track.selected)) tracks[0].selected = true; };
+    const checkPicture = (v) => {
+      if (!v.requestVideoFrameCallback) return;
+      let drawn = false;
+      v.requestVideoFrameCallback(() => { drawn = true; });
+      setTimeout(() => { if (drawn || v.paused || !wantsPicture()) return; showPicture(v); const at = v.currentTime; v.currentTime = at; }, 2000);
+    };
     const restore = () => {
-      if (!dropped.length) return;
-      const playing = [...document.querySelectorAll("video")].filter((v) => !v.paused);
+      const videos = [...document.querySelectorAll("video")];
+      const playing = videos.filter((v) => !v.paused);
+      const had = dropped.length;
       for (const track of dropped) track.selected = true;
       dropped = [];
-      for (const v of playing) for (const ms of [50, 400, 1200]) setTimeout(() => { if (v.paused && !v.ended && !byUser() && !hidden()) v.play().catch(() => {}); }, ms);
+      setTimeout(() => { if (wantsPicture()) for (const v of videos) { showPicture(v); if (!v.paused) checkPicture(v); } }, 300);
+      if (had) for (const v of playing) for (const ms of [50, 400, 1200]) setTimeout(() => { if (v.paused && !v.ended && !byUser() && !hidden()) v.play().catch(() => {}); }, ms);
     };
     const onVisibility = () => {
       if (!away()) return;
@@ -38,7 +48,7 @@
     window.addEventListener("visibilitychange", onVisibility, true);
     document.addEventListener("visibilitychange", onVisibility, true);
     window.addEventListener("blur", (e) => { if (e.target !== window) return; blurAt = performance.now(); if (!away()) return; drop(); setTimeout(() => { if (!hidden()) restore(); }, 1000); }, true);
-    document.addEventListener("touchend", () => { if (!hidden()) restore(); }, true);
+    document.addEventListener("touchend", () => { if (!hidden() && dropped.length) restore(); }, true);
     window.addEventListener("focus", (e) => { if (e.target === window && !hidden()) restore(); }, true);
     document.addEventListener("pause", (e) => {
       if (!away() || !(e.target instanceof HTMLVideoElement)) return;
@@ -92,6 +102,7 @@
       if (p.getPlaybackQuality?.() !== level) p.setPlaybackQualityRange?.(level, level);
       return p.getPlaybackQuality?.();
     },
+    autoQuality: () => { const p = player(); quality.desired = null; p?.setPlaybackQualityRange?.("auto", "auto"); p?.setPlaybackQuality?.("auto"); return p?.getPlaybackQuality?.() ?? null; },
     qualities: () => player()?.getAvailableQualityLevels?.() ?? [],
     state: () => player()?.getPlayerState?.(),
     stop: () => player()?.stopVideo?.(),
