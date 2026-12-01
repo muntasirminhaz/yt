@@ -191,7 +191,7 @@
     if (!(s.enabled && s.findPanels)) unmountFind();
   };
 
-  const ownerHandle = () => document.querySelector("ytd-video-owner-renderer a[href^='/@'], #owner a[href^='/@'], ytm-slim-owner-renderer a[href^='/@'], ytm-slim-video-metadata-section-renderer a[href^='/@']")?.getAttribute("href")?.slice(1) ?? "";
+  const ownerHandle = () => document.querySelector("ytd-video-owner-renderer a[href*='/@'], #owner a[href*='/@'], ytm-slim-owner-renderer a[href*='/@'], ytm-slim-video-metadata-section-renderer a[href*='/@'], a.slim-owner-icon-and-title[href*='/@']")?.getAttribute("href")?.match(/\/(@[^/?#]+)/)?.[1] ?? "";
   const applySkips = async (ctx) => {
     const skips = ytx.parseSkips(ctx.settings.channelSkips);
     const v = ctx.video;
@@ -200,15 +200,16 @@
     const id = ctx.videoId;
     await wait(600);
     if (ctx.videoId !== id) return;
-    const author = (await ctx.call("videoData"))?.author ?? "";
-    if (skips.some((x) => x.match.startsWith("@"))) await retry(() => ownerHandle(), 8, 500);
+    const d = await details(ctx);
+    const author = d?.author ?? (await ctx.call("videoData"))?.author ?? "";
+    if (!d?.handle && skips.some((x) => x.match.startsWith("@"))) await retry(() => ownerHandle(), 8, 500);
     if (ctx.videoId !== id) return;
-    const handle = ownerHandle();
+    const handle = d?.handle || ownerHandle();
     state.skip = skips.find((x) => ytx.matchList(handle, [x.match]) || ytx.matchList(author, [x.match])) ?? null;
     state.skipId = id;
     if (!state.skip) return;
     ytx.log("channel skip", state.skip);
-    if (state.skip.start && v.currentTime < state.skip.start && !new URLSearchParams(location.search).has("t")) { v.currentTime = state.skip.start; ytx.hud(t("h_skipped_intro")); }
+    if (state.skip.start && v.currentTime < state.skip.start && !new URLSearchParams(location.search).has("t")) { const to = state.skip.start; ctx.call("seek", to).then((r) => { if (r === null) v.currentTime = to; }); ytx.hud(t("h_skipped_intro")); }
   };
   const onTimeSkip = (ctx) => {
     const v = ctx.video;
@@ -238,13 +239,16 @@
     const box = document.createElement("div");
     box.className = "ytx-lightbox";
     const img = Object.assign(document.createElement("img"), { src: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, alt: "" });
-    const open = Object.assign(document.createElement("a"), { href: img.src, textContent: t("lb_open"), target: "_blank", rel: "noopener" });
-    img.addEventListener("error", () => { if (!img.dataset.fallback) { img.dataset.fallback = "1"; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; open.href = img.src; } });
+    const save = Object.assign(document.createElement("button"), { type: "button", textContent: t("lb_save"), disabled: true });
+    let file = null;
+    img.addEventListener("load", () => fetch(img.src).then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) { file = new File([b], `${document.title.replace(/ - YouTube$/, "")} thumbnail.jpg`, { type: b.type || "image/jpeg" }); save.disabled = false; } }).catch(() => null));
+    img.addEventListener("error", () => { if (!img.dataset.fallback) { img.dataset.fallback = "1"; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } });
+    save.addEventListener("click", (e) => { e.stopPropagation(); if (file) ytx.saveFile(file); });
     const onKey = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); } };
     const close = () => { box.remove(); state.lightbox = null; document.removeEventListener("keydown", onKey, true); };
-    box.addEventListener("click", (e) => { if (e.target !== open) close(); });
+    box.addEventListener("click", close);
     document.addEventListener("keydown", onKey, true);
-    box.append(img, open);
+    box.append(img, save);
     document.body.append(box);
     state.lightbox = box;
   };

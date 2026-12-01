@@ -23,8 +23,8 @@
   const quality = (key, def, extra) => row(key, "select", def, { options: QUALITIES, labels: QUALITY_LABELS, ...extra });
   const SIZES = ["320x180", "400x225", "480x270", "640x360"];
 
-  const ACTIONS = ["speedDown", "speedUp", "speedReset", "seekBack", "seekForward", "frameBack", "frameForward", "audio", "loop", "loopAB", "chapterPrev", "chapterNext", "undoSkip", "sleepTimer", "stop", "cinema", "miniPlayer", "pip", "flip", "rotate", "fillCrop", "filters", "cards", "screenshot", "copyLink", "copyTranscript", "reversePlaylist", "setIntro", "thumbnail", "saveTranscript", "chapters", "settings"];
-  const NEEDS = { setIntro: "channelSkips", thumbnail: "thumbViewer", saveTranscript: "transcriptSave", chapters: "chapterMaker" };
+  const ACTIONS = ["speedDown", "speedUp", "speedReset", "seekBack", "seekForward", "frameBack", "frameForward", "audio", "loop", "loopAB", "chapterPrev", "chapterNext", "undoSkip", "sleepTimer", "stop", "cinema", "miniPlayer", "pip", "flip", "rotate", "fillCrop", "filters", "cards", "screenshot", "copyLink", "copyTranscript", "reversePlaylist", "setIntro", "thumbnail", "chapters", "settings"];
+  const NEEDS = { setIntro: "channelSkips", thumbnail: "thumbViewer", chapters: "chapterMaker" };
   const actionsFor = (s) => ACTIONS.filter((id) => !NEEDS[id] || s[NEEDS[id]]);
   const CAP_COLORS = { white: "#fff", yellow: "#ff0", green: "#0f0", cyan: "#0ff", blue: "#00f", magenta: "#f0f", red: "#f00", black: "#080808" };
   const CAP_EDGES = { none: 0, shadow: 4, raised: 1, depressed: 2, outline: 3 };
@@ -48,7 +48,7 @@
       sw("timeRemaining", false, { ...NO_PHONE }),
       sw("pauseOnBlur"),
       sw("resumePositions", true),
-      sw("backgroundPlay", device !== "mac", { not: ["mac"] }),
+      sw("backgroundPlay", false, { not: ["mac"] }),
     ] },
     { id: "quality", rows: [
       sw("qualityAuto"),
@@ -96,8 +96,8 @@
       sw("previewCaptionsOff"),
     ] },
     { id: "ads", rows: [
-      sw("hidePromoted", true),
-      sw("adSkip", true),
+      sw("hidePromoted"),
+      sw("adSkip"),
       row("adAllowChannels", "textarea", "", { parent: "adSkip" }),
       sw("sbEnabled", false, { origins: ["https://sponsor.ajay.app/*"], link: "https://sponsor.ajay.app/", actions: ["undoSkip"] }),
       ...Object.entries(SB_CATEGORIES).map(([cat, def]) => row("sb_" + cat, "select", def, { options: ["skip", "mute", "mark", "off"], prefix: "sbo_", parent: "sbEnabled" })),
@@ -149,7 +149,6 @@
       row("commentsSort", "select", "default", { options: ["default", "newest"] }),
       sw("hideActionButtons"),
       row("blockedCommentWords", "textarea", ""),
-      sw("dearrowTitles", false, { origins: ["https://sponsor.ajay.app/*"], link: "https://dearrow.ajay.app/" }),
     ] },
     { id: "theme", rows: [
       row("theme", "select", "system", { options: ["system", "light", "dark", "amoled", "accent"] }),
@@ -178,8 +177,6 @@
       row("aiKeywords", "textarea", AI_WORDS, { parent: "hideAiVideos" }),
     ] },
     { id: "creator", rows: [
-      sw("transcriptSave", false, { actions: ["saveTranscript"], ...NO_PHONE }),
-      row("transcriptFormat", "select", "txt", { options: ["txt", "srt"], prefix: "tf_", parent: "transcriptSave", ...NO_PHONE }),
       sw("factsPanel", false, { ...NO_PHONE }),
       sw("velocityBadge", false, { ...NO_PHONE }),
       sw("adBreakMarks", false, { ...NO_PHONE }),
@@ -200,7 +197,6 @@
       row("captionPosition", "select", "default", { options: ["default", "raised", "center"], prefix: "cp_", parent: "captionStyle" }),
     ] },
     { id: "shortcuts", rows: [row("shortcuts", "shortcuts", {}, { ...NO_PHONE, recommended: { speedDown: "Alt+Minus", speedUp: "Alt+Equal", speedReset: "Alt+Digit0", seekBack: "Alt+ArrowLeft", seekForward: "Alt+ArrowRight", frameBack: "Alt+Comma", frameForward: "Alt+Period", loop: "Alt+KeyL", loopAB: "Alt+KeyB", chapterPrev: "Alt+BracketLeft", chapterNext: "Alt+BracketRight", cinema: "Alt+KeyC", miniPlayer: "Alt+KeyM", pip: "Alt+KeyP", audio: "Alt+KeyA", screenshot: "Alt+KeyS", sleepTimer: "Alt+KeyZ", copyLink: "Alt+Shift+KeyC", undoSkip: "Alt+Backspace" } })] },
-    { id: "privacy", rows: [sw("guestMode")] },
     { id: "advanced", rows: [sw("debug"), row("backup", "backup", null)] },
   ];
 
@@ -216,6 +212,7 @@
   const PRESETS = {
     recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedUp", "speedReset", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"] },
   };
+  const recommended = () => ({ ...DEFAULTS, ...Object.fromEntries(SCHEMA.flatMap((g) => g.rows).filter((r) => r.key in DEFAULTS).map((r) => [r.key, r.recommended ?? PRESETS.recommended[r.key] ?? DEFAULTS[r.key]])) });
   const formatTime = (sec) => {
     sec = Math.max(0, Math.round(sec));
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = sec % 60;
@@ -224,7 +221,7 @@
   const listOf = (text) => String(text ?? "").split("\n").map((l) => l.trim().toLowerCase()).filter(Boolean);
   const matchList = (text, list) => {
     const hay = String(text ?? "").toLowerCase();
-    return list.some((needle) => (needle.startsWith("@") ? hay.includes(needle) || hay === needle.slice(1) : hay.includes(needle)));
+    return list.some((needle) => (needle.startsWith("@") ? hay.includes(needle) || hay.replace(/[\s._-]/g, "") === needle.slice(1).replace(/[._-]/g, "") : hay.includes(needle)));
   };
   const chapterStarts = (widths, duration) => {
     const total = widths.reduce((a, b) => a + b, 0);
@@ -276,12 +273,20 @@
     for (const p of peaks) { if (out.length >= n) break; if (out.every((o) => Math.abs(o.t - p.t) > span * 0.03)) out.push(p); }
     return out.sort((a, b) => b.v - a.v);
   };
-  const srtTime = (sec) => { const ms = Math.max(0, Math.round(sec * 1000)); const p = (v, l = 2) => String(v).padStart(l, "0"); return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`; };
-  const srt = (lines) => lines.map((l, i) => `${i + 1}\n${srtTime(l.t)} --> ${srtTime(lines[i + 1]?.t ?? l.t + 4)}\n${l.text}\n`).join("\n");
   const merge = (stored) => ({ ...DEFAULTS, ...stored });
   const load = async () => merge((await browser.storage.local.get("settings")).settings);
+  const linked = (old, next) => {
+    for (const [id, key] of Object.entries(NEEDS)) {
+      if (typeof DEFAULTS[key] !== "boolean") continue;
+      const listed = (s) => s.controls.includes(id) || s.controlsBelow.includes(id);
+      if (next[key] && !old[key] && !listed(next)) next.controls = [...next.controls, id];
+      if (listed(next) && !listed(old)) next[key] = true;
+    }
+    return next;
+  };
   const save = async (patch) => {
-    const settings = { ...(await load()), ...patch };
+    const old = await load();
+    const settings = linked(old, { ...old, ...patch });
     await browser.storage.local.set({ settings });
     return settings;
   };
@@ -294,5 +299,5 @@
     return order.find((q) => available.includes(q)) ?? available.find((q) => q !== "auto") ?? wanted;
   };
 
-  globalThis.ytx = { SCHEMA, DEFAULTS, ACTIONS, QUALITY_LABELS, merge, load, save, watch, clampSpeed, pickQuality, device, comboOf, comboLabel, PRESETS, SB_CATEGORIES, RELOAD, formatTime, listOf, matchList, chapterStarts, sbPrefix, videoIdFrom, parseDuration, titleCase, mostlyCaps, NEEDS, actionsFor, CAP_COLORS, CAP_EDGES, aiPatterns, aiMatch, parseCount, parseSkips, storyboardTile, heatPath, heatPeaks, srt, reset: () => browser.storage.local.set({ settings: {} }) };
+  globalThis.ytx = { SCHEMA, DEFAULTS, ACTIONS, QUALITY_LABELS, merge, load, save, watch, clampSpeed, pickQuality, device, comboOf, comboLabel, PRESETS, SB_CATEGORIES, RELOAD, formatTime, listOf, matchList, chapterStarts, sbPrefix, videoIdFrom, parseDuration, titleCase, mostlyCaps, NEEDS, actionsFor, CAP_COLORS, CAP_EDGES, aiPatterns, aiMatch, parseCount, parseSkips, storyboardTile, heatPath, heatPeaks, reset: () => browser.storage.local.set({ settings: {} }), useRecommended: () => browser.storage.local.set({ settings: recommended() }) };
 })();

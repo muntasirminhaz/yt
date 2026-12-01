@@ -4,28 +4,18 @@ Internal tracking only; nothing in the shipped UI marks these. Delete a row once
 
 | Key | Status |
 |---|---|
-| `backgroundPlay` | 2026-12-01 iPhone: YouTube no longer blocks resume; iOS still pauses on leaving Safari, resume works from lock screen. Auto-resume attempt in `page.js` awaiting retest |
-| `previewCaptionsOff` | unverified |
+| `backgroundPlay` | Known limit (2026-12-01 iPhone): keeps playing when locked and in PiP; Safari pauses on leaving without PiP; autopictureinpicture experiment removed |
 | `findPanels` | unverified |
-| `loopExtras` | unverified |
 | `wlAutoRemove` | unverified |
 | `wlRemoveWatched` | unverified |
 | `chatFilter` | unverified |
-| `channelSkips` | unverified |
-| `thumbViewer` | unverified |
 | `exactStats` | unverified |
 | `searchFade` | unverified |
 | `timestampPreview` | unverified |
-| `hideAiVideos` | unverified |
-| `transcriptSave` | unverified |
 | `factsPanel` | unverified |
 | `chapterMaker` | unverified |
 | `channelTracker` | unverified |
 | `thumbTest` | unverified |
-| `setIntro` | unverified |
-| `thumbnail` | unverified |
-| `saveTranscript` | unverified |
+| `setIntro` | unverified (typed skips pass; the button is untested) |
 | `chapters` | unverified |
-| hideAppPromo | added 2026-12-01, unverified |
-| screenshot (iOS share sheet) | added 2026-12-01, unverified |
 | open-preferences button (iOS container app) | added 2026-12-01, unverified |

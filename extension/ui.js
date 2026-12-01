@@ -11,6 +11,7 @@
   const ask = (row, node, e) => {
     e.stopPropagation();
     node.checked = false;
+    node.closest(".row").querySelector(".ask")?.remove();
     const grant = () => { node.checked = true; const ev = new Event("change", { bubbles: true }); ev.granted = true; node.dispatchEvent(ev); };
     (browser.permissions.contains?.({ origins: row.origins }) ?? Promise.resolve(false)).catch(() => false).then((ok) => {
       if (ok) return grant();
@@ -116,13 +117,16 @@
     const importBtn = el("button", { type: "button", textContent: t("b_import") });
     importBtn.addEventListener("click", () => file.click());
     const copyBtn = button(t("b_copy"), async () => { await navigator.clipboard.writeText(JSON.stringify(await ytx.load(), null, 2)); copyBtn.textContent = t("h_copied"); setTimeout(() => (copyBtn.textContent = t("b_copy")), 1400); });
-    let armed = 0;
-    const resetBtn = button(t("b_reset"), async () => {
-      if (!armed) { armed = setTimeout(() => { armed = 0; resetBtn.textContent = t("b_reset"); resetBtn.classList.remove("armed"); }, 4000); resetBtn.textContent = t("b_reset_confirm"); resetBtn.classList.add("armed"); return; }
-      await ytx.reset();
-      location.reload();
-    }, "danger");
-    box.append(exportBtn, copyBtn, importBtn, resetBtn, file);
+    const confirmed = (label, run, cls) => {
+      let armed = 0;
+      const b = button(t(label), async () => {
+        if (!armed) { armed = setTimeout(() => { armed = 0; b.textContent = t(label); b.classList.remove("armed"); }, 4000); b.textContent = t("b_confirm"); b.classList.add("armed"); return; }
+        await run();
+        location.reload();
+      }, cls);
+      return b;
+    };
+    box.append(exportBtn, copyBtn, importBtn, confirmed("b_recommended", ytx.useRecommended), confirmed("b_reset", ytx.reset, "danger"), file);
     return box;
   };
 
@@ -138,10 +142,10 @@
     if (row.type === "dropdown") { const s = el("select", {}, row.options.map((o) => el("option", { value: o, textContent: optionLabel(row, o) }))); s.value = String(value); if (s.selectedIndex < 0) s.selectedIndex = 0; return s; }
     if (row.type === "choice") return choice(row, value);
     if (row.type === "set") {
-      return el("div", { className: "set" }, (row.options === globalThis.ytx.ACTIONS ? globalThis.ytx.actionsFor(settings) : row.options).map((o) =>
+      return el("div", { className: "set" }, (row.options === globalThis.ytx.ACTIONS ? row.options.filter((id) => typeof settings[globalThis.ytx.NEEDS[id]] !== "string" || settings[globalThis.ytx.NEEDS[id]]) : row.options).map((o) =>
         el("label", {}, [el("input", { type: "checkbox", value: o, checked: value.includes(o) }), el("span", { textContent: optionLabel(row, o) })])));
     }
-    if (row.type === "textarea") return el("textarea", { value, rows: 6 });
+    if (row.type === "textarea") return el("textarea", { value, rows: 6, placeholder: t("ph_" + row.key) });
     return el("input", { type: row.type, value, min: row.min ?? "", max: row.max ?? "", step: row.step ?? "", placeholder: row.placeholder ?? "", autocomplete: "off" });
   };
 
@@ -162,7 +166,7 @@
     const hint = row.actions ? row.actions.map((id) => settings.shortcuts?.[id] && `${globalThis.ytx.comboLabel(settings.shortcuts[id])} ${t("a_" + id)}`).filter(Boolean).join(" · ") : "";
     const more = row.link ? el("a", { className: "note more", href: row.link, target: "_blank", rel: "noopener noreferrer", textContent: t("o_learn") }) : null;
     more?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); (browser.tabs?.create ? browser.tabs.create({ url: row.link }) : Promise.reject()).catch(() => window.open(row.link, "_blank", "noopener")); });
-    const text = el("span", { className: "text" }, [el("span", { className: "label", textContent: t(typeof row.label === "function" ? row.label(settings) : row.label ?? "s_" + row.key) }), ...(t("n_" + row.key) ? [el("span", { className: "note", textContent: t("n_" + row.key) })] : []), ...(row.actions ? [el("span", { className: "note", textContent: hint ? `${t("k_hint")} ${hint}` : t("k_hint_none") })] : []), ...(more ? [more] : [])]);
+    const text = el("span", { className: "text" }, [el("span", { className: "label", textContent: t(typeof row.label === "function" ? row.label(settings) : row.label ?? "s_" + row.key) }), ...(t("n_" + row.key) ? [el("span", { className: "note", textContent: t("n_" + row.key) })] : []), ...(row.actions ? [el("span", { className: "note", textContent: hint ? `${t("k_hint")} ${hint}` : browser.i18n.getMessage("k_hint_toolbar", [row.actions.map((id) => t("a_" + id)).join(", ")]) })] : []), ...(more ? [more] : [])]);
     const container = el(labelled ? "label" : "div", { className: "row" + (stack ? " stack" : "") }, [text, node, ...(row.type === "range" ? [el("output", { textContent: settings[row.key] })] : [])]);
     container.dataset.key = row.key;
     if (row.parent) Object.assign(container.dataset, { parent: row.parent, when: row.when ?? "" });

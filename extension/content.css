@@ -24,23 +24,16 @@
 .ytx-bar:not(.in-player) { gap: 4px; margin: 8px 0 4px; padding: 4px; border-radius: 999px; background: rgba(128, 128, 128, 0.12); color: #0f0f0f; }
 html[dark] .ytx-bar:not(.in-player) { color: #f1f1f1; }
 .ytx-bar:not(.in-player) .ytx-btn { opacity: 1; }
-.ytx-btn, .ytx-item, .ytx-reset { appearance: none; border: 0; background: none; color: inherit; font: 500 13px/1.2 -apple-system, system-ui, sans-serif; cursor: pointer; }
+.ytx-btn, .ytx-reset { appearance: none; border: 0; background: none; color: inherit; font: 500 13px/1.2 -apple-system, system-ui, sans-serif; cursor: pointer; }
 .ytx-btn { width: 40px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; opacity: 0.9; }
 .ytx-bar.in-player .ytx-btn { height: 100%; color: #fff; }
 .ytx-btn:hover { opacity: 1; background: rgba(128, 128, 128, 0.18); }
-.ytx-btn[aria-pressed="true"], .ytx-item[aria-pressed="true"] { color: #0a84ff; }
-.ytx-btn svg, .ytx-item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ytx-item[aria-pressed="true"] svg { stroke-width: 2.2; }
-.ytx-menu, .ytx-panel { position: absolute; right: 0; z-index: 2147481000; min-width: 220px; padding: 6px; border-radius: 14px; background: rgba(28, 28, 30, 0.86); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); color: #fff; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35); text-align: left; }
-.ytx-bar.in-player .ytx-menu, .ytx-bar.in-player .ytx-panel { bottom: 56px; }
-.ytx-bar:not(.in-player) .ytx-menu, .ytx-bar:not(.in-player) .ytx-panel { top: calc(100% + 6px); right: auto; left: 0; }
+.ytx-btn[aria-pressed="true"] { color: #0a84ff; }
+.ytx-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ytx-panel { position: absolute; right: 0; z-index: 2147481000; min-width: 220px; padding: 6px; border-radius: 14px; background: rgba(28, 28, 30, 0.86); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); color: #fff; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35); text-align: left; }
+.ytx-bar.in-player .ytx-panel { bottom: 56px; }
+.ytx-bar:not(.in-player) .ytx-panel { top: calc(100% + 6px); right: auto; left: 0; }
 .ytx-bar:not(.in-player) .ytx-up { top: auto; bottom: calc(100% + 6px); }
-.ytx-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; min-width: 360px; }
-.ytx-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; white-space: nowrap; }
-.ytx-item span { flex: 1; text-align: left; }
-.ytx-close { display: none; }
-.ytx-item kbd { font: 11px ui-monospace, -apple-system, monospace; color: rgba(255, 255, 255, 0.55); }
-.ytx-item:hover { background: rgba(255, 255, 255, 0.12); }
 .ytx-panel { min-width: 260px; }
 .ytx-frow { display: flex; align-items: center; gap: 10px; padding: 6px 8px; font: 500 12px -apple-system, system-ui, sans-serif; }
 .ytx-frow > span { width: 72px; }
@@ -56,7 +49,7 @@ html[data-ytx-mini-pos="br"] .ytx-mini-host { bottom: 16px; right: 16px; }
 html.ytx-reverse ytd-playlist-panel-renderer #items { display: flex; flex-direction: column-reverse; }
 html.ytx-accent { --yt-spec-static-brand-red: var(--ytx-accent); --yt-spec-call-to-action: var(--ytx-accent); --yt-spec-themed-blue: var(--ytx-accent); --yt-spec-brand-link-text: var(--ytx-accent); --yt-spec-icon-active-other: var(--ytx-accent); }
 html.ytx-accent .ytp-play-progress, html.ytx-accent .ytp-swatch-background-color, html.ytx-accent .ytp-volume-slider-handle::before, html.ytx-accent .ytp-scrubber-button, html.ytx-accent .ytp-menuitem[aria-checked="true"] .ytp-menuitem-toggle-checkbox, html.ytx-accent .ytp-chapter-hover-container .ytp-play-progress, html.ytx-accent ytd-thumbnail-overlay-resume-playback-renderer #progress, html.ytx-accent .ytp-live-badge[disabled="false"]::before { background: var(--ytx-accent) !important; }
-html.ytx-accent .ytx-btn[aria-pressed="true"], html.ytx-accent .ytx-item[aria-pressed="true"], html.ytx-accent yt-formatted-string a, html.ytx-accent #description a, html.ytx-accent .yt-core-attributed-string__link { color: var(--ytx-accent) !important; }
+html.ytx-accent .ytx-btn[aria-pressed="true"], html.ytx-accent yt-formatted-string a, html.ytx-accent #description a, html.ytx-accent .yt-core-attributed-string__link { color: var(--ytx-accent) !important; }
 html.ytx-accent .ytx-frow input { accent-color: var(--ytx-accent); }
 html.ytx-hiderelated #related, html.ytx-hiderelated ytd-watch-next-secondary-results-renderer, html.ytx-hiderelated ytm-item-section-renderer[section-identifier="related-items"],
 html.ytx-hidecomments #comments, html.ytx-hidecomments ytd-comments, html.ytx-hidecomments ytm-comment-section-renderer, html.ytx-hidecomments [section-identifier="comments-entry-point"],
@@ -68,9 +61,10 @@ html.ytx-hidecards .ytp-cards-button, html.ytx-hidecards .ytp-cards-teaser, html
 html.ytx-hidemorevideos .ytp-pause-overlay, html.ytx-hidemorevideos .ytp-pause-overlay-container,
 html.ytx-hidenotifications ytd-notification-topbar-button-renderer, html.ytx-hidenotifications ytm-notification-topbar-button-renderer { display: none !important; }
 @media (max-width: 700px) {
-  .ytx-bar .ytx-menu, .ytx-bar:not(.in-player) .ytx-menu { position: fixed; inset: auto 0 0 0; min-width: 0; max-height: 70vh; overflow-y: auto; border-radius: 16px 16px 0 0; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
-  .ytx-bar .ytx-panel, .ytx-bar:not(.in-player) .ytx-panel { position: fixed; inset: auto 0 0 0; border-radius: 16px 16px 0 0; }
-  .ytx-close { display: flex; grid-column: 1 / -1; justify-self: end; justify-content: center; position: sticky; top: 0; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); font-size: 17px; }
+  .ytx-bar .ytx-panel, .ytx-bar:not(.in-player) .ytx-panel { position: fixed; inset: auto 0 0 0; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); border-radius: 16px 16px 0 0; }
+  .ytx-ab .ytx-frow { font-size: 15px; }
+  .ytx-ab .ytx-frow input { padding: 8px 10px; font-size: 16px; }
+  .ytx-ab .ytx-reset, .ytx-ab .ytx-now { padding: 10px 14px; font-size: 15px; }
   .ytx-btn { width: 44px; height: 44px; }
 }
 html.ytx-audio #movie_player { background: #000 center / contain no-repeat; }
@@ -135,7 +129,8 @@ html.ytx-beside ytd-watch-flexy:not([theater]):not([fullscreen]) ytd-comments#co
 .ytx-wl { margin: 8px 0 0; padding: 8px 14px; border: 0; border-radius: 999px; background: #ff3b30; color: #fff; font: 500 13px -apple-system, system-ui, sans-serif; cursor: pointer; }
 .ytx-lightbox { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(0, 0, 0, 0.9); cursor: zoom-out; }
 .ytx-lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 8px; }
-.ytx-lightbox a { padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; font: 500 13px -apple-system, system-ui, sans-serif; text-decoration: none; }
+.ytx-lightbox button { padding: 8px 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; font: 500 15px -apple-system, system-ui, sans-serif; cursor: pointer; }
+.ytx-lightbox button:disabled { opacity: 0.4; }
 .ytx-meta { margin: 6px 0 2px; font: 400 13px -apple-system, system-ui, sans-serif; opacity: 0.85; }
 .ytx-tip { position: fixed; z-index: 2147483000; border-radius: 6px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); background-repeat: no-repeat; pointer-events: none; }
 .ytx-facts, .ytx-chapters { position: static; margin: 8px 0; max-width: 100%; }

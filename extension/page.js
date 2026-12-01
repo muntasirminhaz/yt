@@ -98,7 +98,7 @@
       const text = (x) => x?.simpleText ?? x?.runs?.map((run) => run.text).join("") ?? "";
       const placements = (r.adPlacements ?? []).map((a) => a.adPlacementRenderer?.config?.adPlacementConfig).filter(Boolean);
       return {
-        id: d.videoId, title: d.title, author: d.author, channelId: d.channelId, length: Number(d.lengthSeconds), views: Number(m.viewCount ?? d.viewCount), published: m.publishDate ?? null, category: m.category ?? null, keywords: d.keywords ?? [], live: Boolean(d.isLiveContent),
+        id: d.videoId, title: d.title, author: d.author, handle: String(m.ownerProfileUrl ?? "").match(/\/(@[^/?#]+)/)?.[1] ?? "", channelId: d.channelId, length: Number(d.lengthSeconds), views: Number(m.viewCount ?? d.viewCount), published: m.publishDate ?? null, category: m.category ?? null, keywords: d.keywords ?? [], live: Boolean(d.isLiveContent),
         captions: (r.captions?.playerCaptionsTracklistRenderer?.captionTracks ?? []).map((t) => t.languageCode + (t.kind === "asr" ? " (auto)" : "")),
         storyboard: r.storyboards?.playerStoryboardSpecRenderer?.spec ?? null,
         heat: ((globalThis.ytInitialData?.frameworkUpdates?.entityBatchUpdate?.mutations ?? []).map((m) => m.payload?.macroMarkersListEntity).find((e) => e?.externalVideoId === d.videoId && e.markersList?.markerType === "MARKER_TYPE_HEATMAP")?.markersList.markers ?? []).map((m) => [Number(m.startMillis) / 1000, Number(m.intensityScoreNormalized) || 0]),

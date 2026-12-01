@@ -2,13 +2,13 @@
   const ytx = globalThis.ytx;
   const t = (k) => browser.i18n.getMessage(k);
   const COLORS = { sponsor: "#00d400", selfpromo: "#ffff00", interaction: "#cc00ff", intro: "#00ffff", outro: "#0202ed", preview: "#008fd6", music_offtopic: "#ff9900", filler: "#7300ff" };
-  const state = { videoId: null, segments: [], done: new Set(), bar: null, bound: new WeakSet(), titleFor: null, originalTitle: null, whitelisted: false, lastSkip: null, mutedSeg: null, prevMuted: false };
+  const state = { videoId: null, segments: [], done: new Set(), bar: null, bound: new WeakSet(), whitelisted: false, lastSkip: null, mutedSeg: null, prevMuted: false };
 
   const modes = (s) => Object.fromEntries(Object.keys(ytx.SB_CATEGORIES).map((c) => [c, s["sb_" + c]]));
   const clearBar = () => { state.bar?.remove(); state.bar = null; };
   const drawBar = (ctx) => {
     clearBar();
-    const host = document.querySelector(".ytp-progress-bar");
+    const host = document.querySelector(".ytp-progress-bar, .ytm-progress-bar, ytm-progress-bar");
     const v = ctx.video;
     if (!host || !v || !Number.isFinite(v.duration) || !state.segments.length) return;
     const m = modes(ctx.settings);
@@ -29,6 +29,7 @@
   const onTime = (ctx) => {
     const v = ctx.video;
     if (!v || !state.segments.length || !ctx.settings.sbEnabled || state.whitelisted) return;
+    if (!state.bar?.isConnected) drawBar(ctx);
     const m = modes(ctx.settings);
     const inMute = state.segments.find((seg) => m[seg.category] === "mute" && v.currentTime >= seg.start && v.currentTime < seg.end);
     if (inMute && !state.mutedSeg) { state.prevMuted = v.muted; v.muted = true; state.mutedSeg = inMute; if (ctx.settings.sbNotify) ytx.hud(`${t("sbo_mute")}: ${t("s_sb_" + inMute.category)}`); }
@@ -62,11 +63,12 @@
 
   const dislikes = async (ctx) => {
     const id = ctx.videoId;
-    if (!id || !ctx.settings.rydEnabled || ctx.mobile) return;
+    if (!id || !ctx.settings.rydEnabled) return;
     const data = await browser.runtime.sendMessage({ type: "ryd", videoId: id }).catch(() => null);
     if (!data || ctx.videoId !== id) return;
-    for (let i = 0; i < 10 && !document.querySelector("dislike-button-view-model button"); i++) await new Promise((r) => setTimeout(r, 400));
-    const button = document.querySelector("dislike-button-view-model button");
+    const DISLIKE = "dislike-button-view-model button, ytm-segmented-like-dislike-button-renderer button[aria-label*='islike' i]";
+    for (let i = 0; i < 10 && !document.querySelector(DISLIKE); i++) await new Promise((r) => setTimeout(r, 400));
+    const button = document.querySelector(DISLIKE);
     if (!button) return;
     const n = data.dislikes;
     const text = n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(n >= 1e4 ? 0 : 1)}K` : String(n);
@@ -87,27 +89,12 @@
 
   const untranslate = async (ctx) => {
     const id = ctx.videoId;
-    if (!id || ctx.mobile || !ctx.settings.noTranslate || ctx.settings.dearrowTitles) return;
+    if (!id || ctx.mobile || !ctx.settings.noTranslate) return;
     const data = await ctx.call("videoData");
     if (!data?.title || ctx.videoId !== id) return;
     for (let i = 0; i < 10 && !document.querySelector("ytd-watch-metadata h1"); i++) await new Promise((r) => setTimeout(r, 400));
     const el = document.querySelector("ytd-watch-metadata h1 yt-formatted-string, ytd-watch-metadata h1");
     if (el && el.textContent.trim() !== data.title.trim()) { ytx.log("title restored", { shown: el.textContent.trim(), original: data.title }); el.textContent = data.title; }
-  };
-
-  const dearrow = async (ctx) => {
-    const id = ctx.videoId;
-    const h1 = document.querySelector("ytd-watch-metadata h1 yt-formatted-string, ytd-watch-metadata h1");
-    if (!id || ctx.mobile) return;
-    if (!ctx.settings.dearrowTitles) { if (h1 && state.originalTitle && state.titleFor === id) h1.textContent = state.originalTitle; return; }
-    const data = await browser.runtime.sendMessage({ type: "dearrow", videoId: id }).catch(() => null);
-    if (!data?.title || ctx.videoId !== id) return;
-    for (let i = 0; i < 10 && !document.querySelector("ytd-watch-metadata h1"); i++) await new Promise((r) => setTimeout(r, 400));
-    const el = document.querySelector("ytd-watch-metadata h1 yt-formatted-string, ytd-watch-metadata h1");
-    if (!el) return;
-    if (state.titleFor !== id) { state.titleFor = id; state.originalTitle = el.textContent; }
-    el.textContent = data.title;
-    el.title = state.originalTitle;
   };
 
   ytx.actions.undoSkip = () => {
@@ -129,7 +116,6 @@
       const sbKeys = ["sbEnabled", "sbWhitelist", ...Object.keys(ytx.SB_CATEGORIES).map((c) => "sb_" + c)];
       if (page && (reason === "video" || reason === "boot" || (reason === "settings" && sbKeys.some((k) => ctx.changed.has(k))))) load(ctx);
       if (ctx.watch && (reason === "video" || reason === "boot" || (reason === "settings" && ctx.changed.has("rydEnabled")))) dislikes(ctx);
-      if (ctx.watch && (reason === "video" || reason === "boot" || (reason === "settings" && ctx.changed.has("dearrowTitles")))) dearrow(ctx);
       if (ctx.watch && (reason === "video" || reason === "boot" || (reason === "settings" && ctx.changed.has("noTranslate")))) untranslate(ctx);
     },
   });

@@ -43,6 +43,14 @@
     },
   };
   const log = (...args) => { if (ctx.settings.debug) console.debug("[ytx]", ...args); };
+  ytx.saveFile = (file) => {
+    if (ytx.device !== "mac" && navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file] }).catch((err) => console.warn("[ytx] share", err)); return; }
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(file), download: file.name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
   let hudTimer;
   ytx.hud = (text) => {
     const player = q("player");

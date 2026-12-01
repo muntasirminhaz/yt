@@ -1,9 +1,9 @@
 (() => {
   const ytx = globalThis.ytx;
   const TARGETS = { subscriptions: "/feed/subscriptions", watchlater: "/playlist?list=WL", history: "/feed/history" };
-  const CARDS = "ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, ytd-reel-item-renderer, yt-lockup-view-model, ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer";
+  const CARDS = "ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, ytd-reel-item-renderer, yt-lockup-view-model, ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-reel-item-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2";
   const NAME = "ytd-channel-name #text, ytd-channel-name a, #channel-name, .ytd-channel-name, yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-row:first-child span, .ytm-badge-and-byline-renderer, ytm-channel-name";
-  const TITLE = "#video-title, h3 a, .yt-lockup-metadata-view-model__title, .media-item-headline, .compact-media-item-headline";
+  const TITLE = "#video-title, h3 a, .yt-lockup-metadata-view-model__title, .media-item-headline, .compact-media-item-headline, .shortsLockupViewModelHostMetadataTitle, .shortsLockupViewModelHostOutsideMetadataTitle, .reel-item-metadata h3";
   const DURATION = ".ytd-thumbnail-overlay-time-status-renderer #text, ytd-thumbnail-overlay-time-status-renderer, badge-shape .yt-badge-shape__text, .yt-thumbnail-overlay-badge-view-model, .ytm-thumbnail-overlay-time-status-renderer";
   const COMMENTS = "ytd-comment-thread-renderer, ytd-comment-view-model, ytm-comment-thread-renderer";
   let lists = { channels: [], keywords: [], comments: [], ai: [] };

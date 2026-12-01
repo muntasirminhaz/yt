@@ -107,20 +107,8 @@
       return;
     }
     const name = `${document.title.replace(/ - YouTube$/, "")} ${Math.floor(v.currentTime)}s.png`;
-    if (ytx.device !== "mac") {
-      const file = new File([Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), (c) => c.charCodeAt(0))], name, { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file] }).catch((err) => console.warn("[ytx] share", err)); return; }
-    }
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    });
+    if (ytx.device !== "mac") { ytx.saveFile(new File([Uint8Array.from(atob(canvas.toDataURL("image/png").split(",")[1]), (c) => c.charCodeAt(0))], name, { type: "image/png" })); return; }
+    canvas.toBlob((blob) => { if (blob) ytx.saveFile(new File([blob], name, { type: "image/png" })); });
   };
 
   const chapters = (ctx) => {
@@ -269,7 +257,12 @@
     chapterNext: () => jumpChapter(ytx.ctx, 1),
     copyLink: () => copyLink(ytx.ctx),
     copyTranscript,
-    setAB: ({ a, b, times }) => { state.ab = Number.isFinite(a) && Number.isFinite(b) && b > a ? { a, b, times: Number(times) || 0, done: 0 } : null; return state.ab; },
+    setAB: ({ a, b, times }) => {
+      state.ab = Number.isFinite(a) && Number.isFinite(b) && b > a ? { a, b, times: Number(times) || 0, done: 0 } : null;
+      const v = ytx.ctx.video;
+      if (state.ab && v && (v.currentTime < a || v.currentTime >= b)) ytx.ctx.call("seek", a).then((r) => { if (r === null) v.currentTime = a; });
+      return state.ab;
+    },
     copyLoopLink: () => copyLoopLink(ytx.ctx),
     getAB: () => state.ab,
     reversePlaylist: () => { const on = html.classList.toggle("ytx-reverse"); hudToggle("reversePlaylist", on); return on; },

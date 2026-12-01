@@ -65,8 +65,7 @@
         "default_icon": "images/toolbar-icon.svg"
     },
     "permissions": [
-        "storage",
-        "cookies"
+        "storage"
     ],
     "browser_specific_settings": {
         "safari": {

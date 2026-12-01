@@ -152,7 +152,7 @@
     "message": "Buttons in the toolbar"
   },
   "n_controls": {
-    "message": "Every other action stays one tap away in the ••• menu."
+    "message": "Only the buttons picked here appear. Actions left out still work through keyboard shortcuts."
   },
   "s_theme": {
     "message": "Theme"
@@ -273,9 +273,6 @@
   },
   "g_toolbar": {
     "message": "Toolbar"
-  },
-  "a_more": {
-    "message": "More"
   },
   "f_brightness": {
     "message": "Brightness"
@@ -466,12 +463,6 @@
   "f_copy": {
     "message": "Copy"
   },
-  "s_guestMode": {
-    "message": "Privacy mode"
-  },
-  "n_guestMode": {
-    "message": "Turning this on saves your youtube.com cookies inside the extension and signs YouTube out, so it sees a first-time visitor; turning it off puts them back. If YouTube signs you in again by itself or anything breaks, turn it off and reload. Reloads YouTube tabs."
-  },
   "g_theme": {
     "message": "Theme"
   },
@@ -544,9 +535,6 @@
   "n_hideVoiceSearch": {
     "message": "The microphone next to the search box."
   },
-  "g_privacy": {
-    "message": "Privacy"
-  },
   "g_shortcuts": {
     "message": "Shortcuts"
   },
@@ -566,7 +554,7 @@
     "message": "Backup"
   },
   "n_backup": {
-    "message": "Export writes a JSON file of every setting; Import reads one back; Reset restores the defaults."
+    "message": "Export writes a JSON file of every setting; Import reads one back. Use recommended applies our suggested settings everywhere; Reset all restores the defaults."
   },
   "b_export": {
     "message": "Export"
@@ -845,17 +833,11 @@
   "n_rydEnabled": {
     "message": "Uses the Return YouTube Dislike service (returnyoutubedislikeapi.com). Sends the video ID. Asks once for access to that server."
   },
-  "s_dearrowTitles": {
-    "message": "Clearer titles from DeArrow"
-  },
-  "n_dearrowTitles": {
-    "message": "Replaces clickbait titles on the watch page with community-written ones from DeArrow (sponsor.ajay.app). Same privacy as sponsor skipping."
-  },
   "s_backgroundPlay": {
     "message": "Keep playing in the background"
   },
   "n_backgroundPlay": {
-    "message": "Keeps audio going when you switch apps or lock the screen on iPhone and iPad. On by default. Reload the page after changing."
+    "message": "Keeps playing when you lock the screen on iPhone and iPad. To keep watching in another app, tap Picture in Picture before you leave Safari. Reload the page after changing."
   },
   "h_copied_link": {
     "message": "Link copied"
@@ -1167,10 +1149,6 @@
     "message": "Copy settings",
     "description": "Copies the settings JSON to the clipboard"
   },
-  "b_reset_confirm": {
-    "message": "Confirm reset",
-    "description": "Second press of Reset all"
-  },
   "s_shortsComments": {
     "message": "Open comments with each Short",
     "description": "Shorts setting"
@@ -1250,10 +1228,6 @@
   "k_hint": {
     "message": "Shortcuts:",
     "description": "Prefix before the assigned shortcuts on a related setting"
-  },
-  "k_hint_none": {
-    "message": "No shortcuts set yet; see Shortcuts.",
-    "description": "Shown when none of the related shortcuts is assigned"
   },
   "o_both": {
     "message": "Both"
@@ -1365,13 +1339,13 @@
     "message": "Skip intros and outros per channel"
   },
   "n_channelSkips": {
-    "message": "One channel per line, then the seconds to skip at the start and to cut from the end: @handle 15 30 or Channel name 0:15. The Intro ends here button sets the start for the current channel."
+    "message": "One channel per line: the @handle or name, then the seconds to skip at the start, then (optional) the seconds to cut from the end. Or play to where the intro ends and press the Intro ends here button."
   },
   "s_thumbViewer": {
     "message": "Full-size thumbnail viewer"
   },
   "n_thumbViewer": {
-    "message": "Option-click any thumbnail, or use the Open thumbnail button, to view it at full size."
+    "message": "Option-click any thumbnail on a Mac, or use the Open thumbnail button, to view it at full size and save it."
   },
   "s_exactStats": {
     "message": "Exact date, views and likes"
@@ -1405,24 +1379,6 @@
   },
   "g_creator": {
     "message": "Creator tools"
-  },
-  "s_transcriptSave": {
-    "message": "Save the transcript as a file"
-  },
-  "n_transcriptSave": {
-    "message": "Adds a Save transcript button that downloads the transcript with timestamps."
-  },
-  "s_transcriptFormat": {
-    "message": "Transcript format"
-  },
-  "n_transcriptFormat": {
-    "message": "Plain text with times, or SubRip captions."
-  },
-  "tf_txt": {
-    "message": "Text"
-  },
-  "tf_srt": {
-    "message": "SRT"
   },
   "s_factsPanel": {
     "message": "Video facts panel"
@@ -1577,9 +1533,6 @@
   "a_thumbnail": {
     "message": "Open thumbnail"
   },
-  "a_saveTranscript": {
-    "message": "Save transcript"
-  },
   "a_chapters": {
     "message": "Chapters"
   },
@@ -1630,12 +1583,6 @@
   },
   "h_no_channel": {
     "message": "Channel not found"
-  },
-  "lb_open": {
-    "message": "Open image"
-  },
-  "lb_close": {
-    "message": "Close"
   },
   "ex_views": {
     "message": "views"
@@ -1793,9 +1740,6 @@
   "tt_remove": {
     "message": "Remove"
   },
-  "h_saved_file": {
-    "message": "File saved"
-  },
   "h_loop_done": {
     "message": "Loop done"
   },
@@ -1822,5 +1766,86 @@
   },
   "sp_open": {
     "message": "Open"
+  },
+  "sp_limits": {
+    "message": "Known limit: Safari pauses videos when you switch to another app. Tap Picture in Picture first to keep watching; locking the screen keeps playing."
+  },
+  "b_confirm": {
+    "message": "Confirm"
+  },
+  "b_recommended": {
+    "message": "Use recommended"
+  },
+  "gd_playback": {
+    "message": "Speed, seeking, captions and resume"
+  },
+  "gd_quality": {
+    "message": "Resolution, frame rate and audio-only mode"
+  },
+  "gd_appearance": {
+    "message": "Related videos, comments, chat and end screens"
+  },
+  "gd_shorts": {
+    "message": "Hide Shorts or play them as normal videos"
+  },
+  "gd_cleanup": {
+    "message": "Hide the parts of the page you don’t use"
+  },
+  "gd_feeds": {
+    "message": "Home page, watched videos and blocked channels"
+  },
+  "gd_ads": {
+    "message": "Promoted videos, video ads and sponsor segments"
+  },
+  "gd_player": {
+    "message": "Mini player, theater mode and screenshots"
+  },
+  "gd_toolbar": {
+    "message": "Which buttons appear and where"
+  },
+  "gd_autoplay": {
+    "message": "Autoplay and one tab playing at a time"
+  },
+  "gd_volume": {
+    "message": "Default volume and scroll control"
+  },
+  "gd_page": {
+    "message": "Description, comments and links"
+  },
+  "gd_theme": {
+    "message": "Colours, dimming and custom CSS"
+  },
+  "gd_power": {
+    "message": "Extra tools for comments, chat and Watch Later"
+  },
+  "gd_creator": {
+    "message": "Video facts, chapters and thumbnail tests"
+  },
+  "gd_access": {
+    "message": "Caption size, colour and position"
+  },
+  "gd_shortcuts": {
+    "message": "Keyboard keys for every action"
+  },
+  "gd_advanced": {
+    "message": "Recommended settings, backup and reset"
+  },
+  "lb_save": {
+    "message": "Save image",
+    "description": "Button under the full-size thumbnail; shares on iPhone and iPad, downloads on Mac"
+  },
+  "k_hint_toolbar": {
+    "message": "Add the $ACTIONS$ button under Toolbar › Buttons in the toolbar to use this.",
+    "description": "Shown under a setting whose action has no shortcut",
+    "placeholders": {
+      "actions": {
+        "content": "$1",
+        "example": "Open thumbnail"
+      }
+    }
+  },
+  "ph_channelSkips": {
+    "message": "@LinusTechTips 13 17\n@mkbhd 0:20\nChannel Name 10 30",
+    "description": "Example lines in the per-channel skip box: handle or name, seconds to skip at the start, seconds to cut from the end"
   }
 }

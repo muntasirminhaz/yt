@@ -12,7 +12,6 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
-  const pageTitle = () => document.title.replace(/ - YouTube$/, "");
   const when = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : t("fp_none"));
   const mountBelow = (node) => {
     const below = ytx.ctx.q("below");
@@ -20,15 +19,6 @@
     const bar = below.querySelector(".ytx-bar:not(.in-player)");
     bar ? bar.after(node) : below.prepend(node);
     return true;
-  };
-
-  // note: Safari only allows a download or clipboard write right after a click, so the first press opens the transcript panel and the second press saves
-  ytx.actions.saveTranscript = () => {
-    const lines = ytx.transcript();
-    if (!lines.length) return;
-    const srt = ytx.ctx.settings.transcriptFormat === "srt";
-    download(`${pageTitle()}.${srt ? "srt" : "txt"}`, srt ? ytx.srt(lines) : lines.map((l) => `${ytx.formatTime(l.t)} ${l.text}`).join("\n"));
-    ytx.hud(t("h_saved_file"));
   };
 
   const copyBtn = (text, value) => btn(text, () => navigator.clipboard.writeText(value).then(() => ytx.hud(t("h_copied"))));

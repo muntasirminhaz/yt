@@ -103,14 +103,13 @@ test("AI words match whole words and hashtags", () => {
 });
 
 test("storyboard tiles, heat map peaks, SRT, counts and channel skips parse", () => {
-  const { storyboardTile, heatPath, heatPeaks, srt, parseCount, parseSkips } = globalThis.ytx;
+  const { storyboardTile, heatPath, heatPeaks, parseCount, parseSkips } = globalThis.ytx;
   const spec = "https://i.ytimg.com/sb/x/storyboard3_L$L/$N.jpg?sqp=Q|48#27#100#10#10#0#default#rs$A0|80#45#108#10#10#2000#M$M#rs$A1|160#90#108#5#5#2000#M$M#rs$A2";
   assert.deepEqual(storyboardTile(spec, 75, 213), { url: "https://i.ytimg.com/sb/x/storyboard3_L2/M1.jpg?sqp=Q&sigh=rs$A2", x: 320, y: 180, w: 160, h: 90 });
   assert.equal(storyboardTile(spec, 5, 213, 0).url, "https://i.ytimg.com/sb/x/storyboard3_L0/default.jpg?sqp=Q&sigh=rs$A0");
   assert.equal(storyboardTile("", 1, 10), null);
   const peaks = heatPeaks(heatPath("M 0,100 C 100,100 200,20 300,20 C 400,20 500,80 600,80 C 700,80 800,5 900,5 C 950,5 1000,100 1000,100", 1000));
   assert.deepEqual(peaks.map((p) => [Math.round(p.t), p.v]), [[800, 95], [200, 80]]);
-  assert.equal(srt([{ t: 0, text: "Hi" }, { t: 61.5, text: "There" }]), "1\n00:00:00,000 --> 00:01:01,500\nHi\n\n2\n00:01:01,500 --> 00:01:05,500\nThere\n");
   assert.equal(parseCount("525M subscribers"), 525e6);
   assert.equal(parseCount("1,234 videos"), 1234);
   assert.deepEqual(parseSkips("@mkbhd 15 30\nLinus Tech Tips 0:12, 1:00\nnothing"), [{ match: "@mkbhd", start: 15, end: 30 }, { match: "linus tech tips", start: 12, end: 60 }]);

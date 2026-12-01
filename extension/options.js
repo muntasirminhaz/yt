@@ -1,7 +1,6 @@
 const { SCHEMA, DEFAULTS, RELOAD, ACTIONS, NEEDS, t, el, button, renderRow, reveal, load, watch, save, PRESETS, device } = globalThis.ytx;
 const NS = "http://www.w3.org/2000/svg";
 const ICONS = {
-  home: ["#007aff", "M3 11l9-7 9 7", "M5 10v10h14V10", "M10 20v-6h4v6"],
   support: ["#34c759", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5", "M12 17h.01"],
   playback: ["#0a84ff", "M7 4l12 8-12 8z"],
   quality: ["#af52de", "M3 5h18v12H3z", "M8 21h8", "M8 9h3v4H8zM13 9h3v4h-3z"],
@@ -20,8 +19,7 @@ const ICONS = {
   access: ["#30d158", "M12 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z", "M4 9l8 1.5L20 9", "M12 10.5V15l-3 6M12 15l3 6"],
   theme: ["#ffcc00", "M12 3a9 9 0 0 0 0 18c1 0 1.5-.7 1.5-1.5 0-1-.5-1.5-.5-2.5 0-1 .8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.5-4-8.5-9-8.5z", "M7.5 10.5h.01M10.5 7h.01M15 7h.01"],
   shortcuts: ["#636366", "M3 7h18v10H3z", "M6 10h1M9 10h1M12 10h1M15 10h1M18 10h1M7 14h10"],
-  privacy: ["#5ac8fa", "M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z", "M9.5 12l2 2 4-4"],
-  advanced: ["#8e8e93", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"],
+  advanced: ["#8e8e93", "M19.3 13.0L21.5 14.4L20.4 17.1L17.9 16.5L16.5 17.9L17.1 20.4L14.4 21.5L13.0 19.3L11.0 19.3L9.6 21.5L6.9 20.4L7.5 17.9L6.1 16.5L3.6 17.1L2.5 14.4L4.7 13.0L4.7 11.0L2.5 9.6L3.6 6.9L6.1 7.5L7.5 6.1L6.9 3.6L9.6 2.5L11.0 4.7L13.0 4.7L14.4 2.5L17.1 3.6L16.5 6.1L17.9 7.5L20.4 6.9L21.5 9.6L19.3 11.0z", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"],
 };
 const tile = (id) => {
   const [color, ...paths] = ICONS[id] ?? ["#8e8e93"];
@@ -44,16 +42,27 @@ document.documentElement.dataset.device = device;
 
 const groups = SCHEMA.map((g) => ({ ...g, rows: g.rows.filter((row) => !row.not?.includes(device)) })).filter((g) => g.rows.length);
 const nav = document.getElementById("nav");
-const list = document.getElementById("list");
 const main = document.getElementById("main");
-const results = document.getElementById("results");
-const pages = { home: document.getElementById("home"), support: document.getElementById("support") };
+const pages = { support: document.getElementById("support") };
 const sections = {};
-const listGroup = el("div", { className: "group" });
-list.append(el("input", { className: "search", type: "search", placeholder: t("o_search"), autocomplete: "off" }), listGroup);
+const blocks = {};
+const narrow = matchMedia("(max-width: 700px)");
+const sideSearch = document.getElementById("search");
+const phoneSearch = el("input", { id: "msearch", type: "search", placeholder: t("o_search"), autocomplete: "off" });
+const clearable = (input, box = el("div", { className: "searchbox" })) => {
+  const x = el("button", { type: "button", className: "clear", textContent: "×", ariaLabel: t("ab_clear") });
+  x.addEventListener("click", () => { input.value = ""; input.dispatchEvent(new Event("input")); input.focus(); });
+  input.replaceWith(box);
+  box.append(input, x);
+  return box;
+};
+clearable(sideSearch);
+const phoneBox = clearable(phoneSearch, el("div", { className: "searchbox", id: "mbox" }));
+const openBlock = (id, open = !blocks[id].classList.contains("open")) => {
+  blocks[id].classList.toggle("open", open);
+  blocks[id].querySelector(".head").setAttribute("aria-expanded", String(open));
+};
 const entry = (id) => el("a", { href: "#" + id }, [tile(id), el("span", { textContent: t("g_" + id) })]);
-nav.append(entry("home"));
-listGroup.append(entry("home"));
 const neutral = (row) => (row.type === "switch" ? false : row.type === "set" ? [] : row.type === "shortcuts" ? {} : row.type === "text" || row.type === "textarea" ? "" : DEFAULTS[row.key]);
 const apply = async (g, pick) => { await save(Object.fromEntries(g.rows.map((row) => [row.key, pick(row)]))); saved(g.rows.some((row) => RELOAD.has(row.key))); };
 const actions = (g) => el("div", { className: "row stack" }, [
@@ -63,12 +72,14 @@ const actions = (g) => el("div", { className: "row stack" }, [
 const render = (g, s) => [...g.rows.map((row) => renderRow(row, s)), ...(g.id === "advanced" ? [] : [actions(g)])];
 for (const g of groups) {
   nav.append(entry(g.id));
-  listGroup.append(entry(g.id));
-  sections[g.id] = el("section", { className: "group", hidden: true }, render(g, settings));
-  main.append(sections[g.id]);
+  sections[g.id] = el("section", { className: "group" }, render(g, settings));
+  const head = el("button", { type: "button", className: "head" }, [tile(g.id), el("span", { className: "name" }, [el("span", { textContent: t("g_" + g.id) }), el("small", { textContent: t("gd_" + g.id) })])]);
+  head.setAttribute("aria-expanded", "false");
+  head.addEventListener("click", () => { if (narrow.matches) openBlock(g.id); });
+  blocks[g.id] = el("div", { className: "block" }, [el("h2", {}, [head]), sections[g.id]]);
+  main.append(blocks[g.id]);
 }
 nav.append(entry("support"));
-listGroup.append(entry("support"));
 reveal(main, settings);
 watch((next) => {
   const full = { ...DEFAULTS, ...next };
@@ -76,6 +87,7 @@ watch((next) => {
   for (const g of groups) if (g.rows.some((row) => JSON.stringify(settings[row.key]) !== JSON.stringify(full[row.key]) || (row.actions && JSON.stringify(settings.shortcuts) !== JSON.stringify(full.shortcuts)) || (gated && (row.type === "shortcuts" || row.options === ACTIONS)))) sections[g.id].replaceChildren(...render(g, full));
   Object.assign(settings, full);
   reveal(main, full);
+  filter();
 });
 
 const toast = document.getElementById("toast");
@@ -83,29 +95,30 @@ let toastTimer;
 const reloadBtn = button(t("t_reload"), () => { browser.runtime.sendMessage({ type: "reloadYouTube" }).catch(() => null); toast.classList.remove("show"); });
 const notify = (text, reload = false) => { toast.replaceChildren(text, ...(reload ? [reloadBtn] : [])); toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), reload ? 6000 : 1400); };
 const saved = (reload) => notify(reload ? t("t_saved_reload") : t("t_saved"), reload);
-for (const area of [main, results]) area.addEventListener("change", (e) => saved(RELOAD.has(e.target.closest(".row")?.dataset.key)));
+main.addEventListener("change", (e) => saved(RELOAD.has(e.target.closest(".row")?.dataset.key)));
 
 const manifest = browser.runtime.getManifest();
 const supportEmail = t("support_email");
-const stats = el("p", { className: "note" });
+const stats = el("p", { className: "note more" });
 browser.storage.local.get("watchStats").then(({ watchStats = {} }) => {
   const day = new Date().toISOString().slice(0, 10);
   const week = Object.entries(watchStats).filter(([d]) => Date.now() - new Date(d).getTime() < 7 * 86400000).reduce((a, [, v]) => a + v, 0);
   const fmt = (sec) => `${Math.floor(sec / 3600)}h ${Math.floor((sec % 3600) / 60)}m`;
   if (week > 60) stats.textContent = `${t("h_watched_today")} ${fmt(watchStats[day] ?? 0)} · ${fmt(week)} ${t("h_watched_week")}`;
 });
-pages.home.append(
-  el("img", { src: "images/icon-128.png", alt: "" }),
-  el("h2", { textContent: t("h_title") }),
-  el("p", { textContent: t("h_intro") }),
+const header = document.getElementById("top");
+header.querySelector("div").append(
+  el("p", { className: "lead", textContent: t("h_title") }),
+  el("p", { className: "more", textContent: t("h_intro") }),
   el("p", { textContent: t("h_private") }),
   stats,
-  el("p", { className: "note" }, [t("h_feedback") + " ", el("a", { href: "#support", textContent: t("g_support") })]),
+  el("p", { className: "note more" }, [t("h_feedback") + " ", el("a", { href: "#support", textContent: t("g_support") })]),
 );
 const copyMail = el("button", { type: "button", className: "plain", textContent: t("sp_copy") });
 copyMail.addEventListener("click", () => navigator.clipboard.writeText(supportEmail).then(() => notify(t("h_copied"))));
 pages.support.append(
   el("p", { textContent: t("sp_intro") }),
+  ...(device === "mac" ? [] : [el("p", { textContent: t("sp_limits") })]),
   el("section", { className: "group" }, [
     el("div", { className: "row" }, [el("span", { className: "text" }, [el("span", { className: "label", textContent: t("sp_email") }), el("span", { className: "note", textContent: supportEmail })]), el("a", { className: "button", href: `mailto:${supportEmail}?subject=${encodeURIComponent(name + " " + manifest.version)}`, textContent: t("sp_write") }), copyMail]),
     el("div", { className: "row" }, [el("span", { className: "text" }, [el("span", { className: "label", textContent: t("sp_version") })]), el("span", { className: "note", textContent: manifest.version })]),
@@ -123,48 +136,71 @@ exportLink.addEventListener("click", async (e) => {
 foot.append(el("a", { href: "#support", textContent: t("f_support") }), exportLink, el("span", { textContent: `${name} ${manifest.version}` }));
 
 
-const narrow = matchMedia("(max-width: 700px)");
+const bar = document.getElementById("bar");
 const title = document.getElementById("title");
 const back = document.getElementById("back");
 const scroll = document.getElementById("scroll");
+const mark = (id) => { for (const a of nav.children) { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); } };
+const jump = (id) => blocks[id].scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 const show = (id) => {
   const page = pages[id] ? id : null;
-  const known = sections[id] ? id : null;
-  const current = known ?? page ?? (narrow.matches ? "" : "home");
-  const root = narrow.matches && !current;
-  list.hidden = !root;
-  for (const [k, p] of Object.entries(pages)) p.hidden = current !== k;
-  main.hidden = !known;
-  results.hidden = true;
-  for (const [k, s] of Object.entries(sections)) s.hidden = k !== known;
-  for (const a of nav.children) { if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
-  title.textContent = root ? t("o_settings") : t("g_" + current);
-  back.hidden = !(narrow.matches && current);
+  if (narrow.matches) scroll.prepend(header, phoneBox); else document.getElementById("window").prepend(header);
+  for (const [k, p] of Object.entries(pages)) p.hidden = k !== page;
+  main.hidden = Boolean(page);
+  phoneBox.hidden = Boolean(page);
+  bar.hidden = !page;
+  title.textContent = page ? t("g_" + page) : "";
+  back.hidden = !(page && narrow.matches);
+  mark(page ?? (sections[id] ? id : ""));
+  if (sections[id]) {
+    if (narrow.matches) openBlock(id, true);
+    requestAnimationFrame(() => jump(id));
+    return;
+  }
   scroll.scrollTop = 0;
   scroll.classList.remove("enter");
   void scroll.offsetWidth;
   scroll.classList.add("enter");
 };
+nav.addEventListener("click", (e) => {
+  const id = e.target.closest("a")?.getAttribute("href").slice(1);
+  if (!sections[id]) return;
+  e.preventDefault();
+  history.replaceState(null, "", "#" + id);
+  show(id);
+});
+const visible = new Set();
+const spy = new IntersectionObserver((entries) => {
+  for (const entry of entries) entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target);
+  if (narrow.matches || main.hidden || query) return;
+  const top = Object.entries(blocks).find(([, b]) => visible.has(b));
+  if (top) mark(top[0]);
+}, { root: scroll, rootMargin: "0px 0px -60% 0px" });
+for (const b of Object.values(blocks)) spy.observe(b);
 const route = () => show(location.hash.slice(1));
 window.addEventListener("hashchange", route);
 narrow.addEventListener("change", route);
-back.addEventListener("click", () => { for (const input of document.querySelectorAll("input[type=search]")) input.value = ""; location.hash = ""; route(); });
-route();
+back.addEventListener("click", () => { location.hash = ""; route(); });
 
-const search = (q) => {
-  q = q.trim().toLowerCase();
-  results.replaceChildren();
-  if (!q) return show(location.hash.slice(1));
+let query = "";
+function filter() {
+  document.documentElement.classList.toggle("searching", Boolean(query));
   for (const g of groups) {
-    const hits = g.rows.filter((row) => { const node = sections[g.id].querySelector(`.row[data-key="${row.key}"]`); return node && !node.hidden && node.querySelector(".text").textContent.toLowerCase().includes(q); });
-    if (!hits.length) continue;
-    results.append(el("h2", { textContent: t("g_" + g.id) }), el("section", { className: "group" }, hits.map((row) => renderRow(row, settings))));
+    const whole = !query || t("g_" + g.id).toLowerCase().includes(query);
+    let any = whole;
+    for (const node of sections[g.id].children) {
+      const hit = whole || (node.querySelector(".text") ?? node).textContent.toLowerCase().includes(query);
+      node.classList.toggle("miss", !hit);
+      any ||= hit;
+    }
+    blocks[g.id].classList.toggle("miss", !any);
   }
-  list.hidden = main.hidden = true;
-  for (const p of Object.values(pages)) p.hidden = true;
-  results.hidden = false;
-  back.hidden = !narrow.matches;
-  title.textContent = t("o_search");
-};
-
-for (const input of [document.getElementById("search"), list.querySelector(".search")]) input.addEventListener("input", (e) => search(e.target.value));
+}
+for (const input of [sideSearch, phoneSearch]) input.addEventListener("input", () => {
+  for (const other of [sideSearch, phoneSearch]) if (other !== input) other.value = input.value;
+  query = input.value.trim().toLowerCase();
+  if (query && main.hidden) { history.replaceState(null, "", location.pathname); show(""); }
+  filter();
+  scroll.scrollTop = 0;
+});
+route();
