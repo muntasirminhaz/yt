@@ -665,12 +665,6 @@
   "n_timeRemaining": {
     "message": "Adds the remaining time next to the duration, at the current speed."
   },
-  "s_pauseOnBlur": {
-    "message": "Pause when you leave the window"
-  },
-  "n_pauseOnBlur": {
-    "message": "Pauses when Safari loses focus and resumes when it comes back."
-  },
   "s_resumePositions": {
     "message": "Resume where you left off"
   },
@@ -1737,18 +1731,6 @@
   "h_loop_done": {
     "message": "Loop done"
   },
-  "s_audioOnBlur": {
-    "message": "Audio only while the tab is hidden"
-  },
-  "n_audioOnBlur": {
-    "message": "When you switch to another tab, minimise the window or cover it completely, the picture is hidden and only the sound plays on; the picture returns when the tab is visible again. Nothing is reloaded, so the sound never jumps. A window that is merely unfocused keeps its picture."
-  },
-  "s_audioOnBlurQuality": {
-    "message": "Also drop to 144p while away"
-  },
-  "n_audioOnBlurQuality": {
-    "message": "Saves data after five seconds away. YouTube reloads the stream at every quality change, so expect a short hiccup when it drops and again when you return."
-  },
   "h_transcript_opening": {
     "message": "Transcript opening, press again"
   },
@@ -1762,7 +1744,7 @@
     "message": "Open"
   },
   "sp_limits": {
-    "message": "Known limit: closing the tab, or swiping Safari away, stops playback. Background play and Audio mode cover locking the screen and switching apps."
+    "message": "Known limit: closing the tab, or swiping Safari away, stops playback. Playback › Background play covers locking the screen and switching apps."
   },
   "b_confirm": {
     "message": "Confirm"
@@ -1859,10 +1841,43 @@
   "wl_none_started": {
     "message": "Nothing started here"
   },
-  "s_backgroundPlay": {
-    "message": "Keep playing in the background"
+  "s_startUnmuted": {
+    "message": "Play with sound"
   },
-  "n_backgroundPlay": {
-    "message": "Keeps playing when you lock the screen or switch apps. The picture comes back a moment after you return to Safari. Closing the tab or Safari stops playback."
+  "n_startUnmuted": {
+    "message": "Turns the sound on when YouTube starts a video muted. If Safari blocks it, your first tap anywhere on the page turns it on."
+  },
+  "fp_quality": {
+    "message": "Playing at",
+    "description": "Video facts row: the current playback quality, refreshed every two seconds while the panel is open"
+  },
+  "fp_qualityLog": {
+    "message": "Quality log",
+    "description": "Debug-only Video facts row: recent quality changes with the time and the reason"
+  },
+  "s_whenAway": {
+    "message": "Background play"
+  },
+  "n_whenAway": {
+    "message": "What a playing video does when you switch tabs or apps or lock the screen. Keep playing carries on with the sound; on iPhone and iPad the picture is switched off until you return. On a Mac, Picture off does the same and Data saver also drops to 144p after five seconds away. Pause stops the video until you return. Closing the tab or Safari always stops playback."
+  },
+  "wa_play": {
+    "message": "Keep playing"
+  },
+  "wa_audio": {
+    "message": "Picture off"
+  },
+  "wa_saver": {
+    "message": "Data saver"
+  },
+  "wa_pause": {
+    "message": "Pause"
+  },
+  "wai_audio": {
+    "message": "Keep playing",
+    "description": "iPhone and iPad: keep the sound playing in the background without lowering the quality"
+  },
+  "wai_pause": {
+    "message": "Pause"
   }
 }

@@ -16,4 +16,6 @@ Internal tracking only; nothing in the shipped UI marks these. Delete a row once
 | `setIntro` | unverified (typed skips pass; the button is untested) |
 | `chapters` | unverified |
 | open-preferences button (iOS container app) | added 2026-12-01, unverified |
-| `backgroundPlay` | Passed on iPhone 2026-12-01; iPad untested; 0.5 s gap on return with the picture on |
+| `whenAway` (Background play picker) | iPhone Keep playing passed 2026-12-01; Pause on iPhone, all four Mac options and iPad untested |
+| `startUnmuted` | iPhone: first tap unmutes, passed 2026-12-01; iPad untested |
+| `factsPanel`, `adBreakMarks`, `chapterMaker` on iPhone | facts panel passed 2026-12-01; ad marks and chapter maker untested |

@@ -39,7 +39,17 @@
   const buildFacts = (ctx, d) => {
     const box = el("details", { className: "ytx-panel ytx-facts" }, [el("summary", { textContent: t("fp_title") })]);
     const replayed = factRow(t("fp_replayed"), peaks(ctx, d));
+    const quality = el("span", { textContent: "…" });
+    const log = el("div", { className: "ytx-fact-body" });
+    const label = (q) => ytx.QUALITY_LABELS[q] ?? q;
+    const showQuality = () => ctx.call("quality").then((q) => {
+      quality.textContent = label(q) ?? t("fp_none");
+      if (ctx.settings.debug) log.replaceChildren(...(ytx.qualityLog ?? []).slice(-10).reverse().map((x) => el("div", { textContent: `${new Date(x.at).toLocaleTimeString()} ${label(x.q)} · ${x.why}` })));
+    });
+    let timer = 0;
     box.append(
+      factRow(t("fp_quality"), [quality]),
+      ...(ctx.settings.debug ? [el("div", { className: "ytx-frow ytx-fact" }, [el("span", { textContent: t("fp_qualityLog") }), log])] : []),
       factRow(t("fp_tags"), d.keywords.length ? [el("span", { textContent: d.keywords.join(", ") }), copyBtn(t("fp_copyTags"), d.keywords.join(", "))] : none()),
       factRow(t("fp_category"), [el("span", { textContent: d.category ?? t("fp_none") })]),
       factRow(t("fp_videoId"), [el("span", { textContent: d.id }), copyBtn(t("f_copy"), d.id)]),
@@ -53,11 +63,17 @@
       factRow(t("fp_cards"), d.cards.length ? d.cards.map((c) => el("div", {}, [seekBtn(c.t), el("span", { textContent: ` ${c.text}` })])) : none()),
       copyBtn(t("fp_copyAll"), factsText(d)),
     );
-    box.addEventListener("toggle", () => { if (box.open) replayed.querySelector(".ytx-fact-body").replaceChildren(...peaks(ctx, d)); });
+    box.addEventListener("toggle", () => {
+      clearInterval(timer);
+      if (!box.open) return;
+      replayed.querySelector(".ytx-fact-body").replaceChildren(...peaks(ctx, d));
+      showQuality();
+      timer = setInterval(() => (box.isConnected && box.open ? showQuality() : clearInterval(timer)), 2000);
+    });
     return box;
   };
   const facts = async (ctx) => {
-    const on = ctx.settings.enabled && ctx.settings.factsPanel && ctx.watch && !ctx.mobile;
+    const on = ctx.settings.enabled && ctx.settings.factsPanel && ctx.watch;
     if (!on) { document.querySelector(".ytx-facts")?.remove(); state.factsFor = null; return; }
     const id = ctx.videoId;
     if (state.factsFor === id) return;
@@ -97,13 +113,14 @@
   const adMarks = async (ctx) => {
     state.adBar?.remove();
     state.adBar = null;
-    if (!ctx.settings.enabled || !ctx.settings.adBreakMarks || !ctx.watch || ctx.mobile) return;
+    if (!ctx.settings.enabled || !ctx.settings.adBreakMarks || !ctx.watch) return;
     const id = ctx.videoId;
     const d = await ytx.details(ctx);
     const v = ctx.video;
     if (!d?.adBreaks.length || ctx.videoId !== id || !v || !Number.isFinite(v.duration)) return;
-    await ytx.retry(() => document.querySelector(".ytp-progress-bar"), 10);
-    const host = document.querySelector(".ytp-progress-bar");
+    const BAR = ".ytp-progress-bar, .ytm-progress-bar, ytm-progress-bar";
+    await ytx.retry(() => document.querySelector(BAR), 10);
+    const host = document.querySelector(BAR);
     if (!host || ctx.videoId !== id) return;
     const bar = el("div", { className: "ytx-sb-bar ytx-ad-marks" });
     for (const s of d.adBreaks) bar.append(el("div", { style: `left:${(s / v.duration) * 100}%;width:0.4%;background:#ffd60a`, title: t("fp_adBreaks") }));
@@ -126,7 +143,7 @@
   const seedFromComments = () => {
     const re = /^\s*((?:\d{1,2}:)?\d{1,2}:\d{2})\s*[-–—:|]?\s*(.+?)\s*$/;
     let best = [];
-    for (const c of document.querySelectorAll("ytd-comment-thread-renderer #content-text, ytd-comment-view-model #content-text")) {
+    for (const c of document.querySelectorAll("ytd-comment-thread-renderer #content-text, ytd-comment-view-model #content-text, ytm-comment-renderer .comment-text")) {
       const found = c.innerText.split("\n").map((l) => l.match(re)).filter(Boolean).map((m) => ({ t: ytx.parseDuration(m[1]), title: m[2] }));
       if (found.length > best.length) best = found;
     }

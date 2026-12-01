@@ -29,6 +29,7 @@
     };
     const onVisibility = () => {
       if (!away()) return;
+      document.dispatchEvent(new CustomEvent("ytx:visibility", { detail: hidden() ? "hidden" : "visible" }));
       if (!hidden()) { restore(); return; }
       hiddenAt = performance.now();
       drop();
@@ -36,7 +37,8 @@
     };
     window.addEventListener("visibilitychange", onVisibility, true);
     document.addEventListener("visibilitychange", onVisibility, true);
-    window.addEventListener("blur", (e) => { if (e.target !== window) return; blurAt = performance.now(); if (away()) drop(); }, true);
+    window.addEventListener("blur", (e) => { if (e.target !== window) return; blurAt = performance.now(); if (!away()) return; drop(); setTimeout(() => { if (!hidden()) restore(); }, 1000); }, true);
+    document.addEventListener("touchend", () => { if (!hidden()) restore(); }, true);
     window.addEventListener("focus", (e) => { if (e.target === window && !hidden()) restore(); }, true);
     document.addEventListener("pause", (e) => {
       if (!away() || !(e.target instanceof HTMLVideoElement)) return;
@@ -71,6 +73,7 @@
     if (p.dataset.ytxHooked) return;
     p.dataset.ytxHooked = "1";
     p.addEventListener?.("onPlaybackQualityChange", (q) => {
+      document.dispatchEvent(new CustomEvent("ytx:quality", { detail: String(q) }));
       if (quality.desired && q !== quality.desired && quality.retries++ < 3) p.setPlaybackQualityRange?.(quality.desired, quality.desired);
     });
   };
@@ -79,7 +82,7 @@
     ping: () => "pong",
     codecs: (next) => Object.assign(flags, next),
     volume: (level) => { if (level != null) { player()?.unMute?.(); player()?.setVolume?.(level); } return player()?.getVolume?.(); },
-    quality: () => player()?.getPlaybackQuality?.(),
+    quality: () => { const p = player(); if (p) hook(p); return p?.getPlaybackQuality?.(); },
     keepQuality: (level) => {
       const p = player();
       if (!p) return null;
@@ -114,6 +117,7 @@
         return true;
       } catch (err) { return String(err); }
     },
+    unmute: () => { const p = player(); p?.unMute?.(); return p?.isMuted ? !p.isMuted() : null; },
     previewSound: () => { const p = document.getElementById("inline-preview-player"); if (typeof p?.unMute !== "function") return null; p.unMute(); p.syncVolume?.(); return !p.isMuted?.(); },
     theme: (mode) => {
       const app = document.querySelector("ytd-app");

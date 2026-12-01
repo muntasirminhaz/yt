@@ -4,6 +4,8 @@ Passed on iPhone: Open App prompts hidden, sponsor skip and marks, dislike count
 
 ## Mac: all checks passed 2026-12-01 (Remove started included). iPad: no device; relies on Mac and iPhone results.
 
-## iPhone background play (passed 2026-12-01)
+## iPhone background play (2026-12-01)
 
-Playback › Keep playing in the background (on by default): plays on through Home, app switcher and lock; user pauses stay paused; leaving has no gap; returning has a 0.4–0.7 s gap while the picture comes back (measured from screen-recording audio). Closing the tab or Safari stops it.
+Playback › Background play → Keep playing (default on iPhone and iPad): sound plays on through Home, app switcher and lock with the picture off; user pauses stay paused; returning has a 0.3–1.2 s gap while the picture comes back. Pause option pauses on leaving. Closing the tab or Safari stops playback. Data saver (144p while away) is Mac only: on iPhone a forced quality change stalled the sound in 3 of 6 tries and YouTube ignored a smaller player size.
+
+Also passed on iPhone: Play with sound (first tap unmutes), Video facts panel with Playing at and the debug Quality log. Untested on iPhone: ad break marks, chapter maker. Untested on Mac since the rework: Background play picker (Keep playing, Picture off, Data saver, Pause).

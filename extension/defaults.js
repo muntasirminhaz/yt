@@ -46,9 +46,8 @@
       sw("captionsAuto"),
       row("captionsLang", "dropdown", "auto", { parent: "captionsAuto", options: ["auto", ...LANGS.sort((a, b) => (LANG_NAMES[a] ?? a).localeCompare(LANG_NAMES[b] ?? b))], labels: LANG_NAMES }),
       sw("timeRemaining", false, { ...NO_PHONE }),
-      sw("pauseOnBlur"),
+      row("whenAway", "select", device === "mac" ? "play" : "audio", { options: device === "mac" ? ["play", "audio", "saver", "pause"] : ["audio", "pause"], prefix: device === "mac" ? "wa_" : "wai_" }),
       sw("resumePositions", true),
-      sw("backgroundPlay", true, { not: ["mac"] }),
     ] },
     { id: "quality", rows: [
       sw("qualityAuto"),
@@ -61,8 +60,6 @@
       sw("codecStandardFps"),
       sw("codecAvc"),
       sw("audioMode", false, { actions: ["audio"] }),
-      sw("audioOnBlur", false, { ...NO_PHONE }),
-      sw("audioOnBlurQuality", false, { parent: "audioOnBlur", ...NO_PHONE }),
     ] },
     { id: "appearance", rows: [
       sw("hideRelated"), sw("hideComments"), sw("hideChat"),
@@ -131,6 +128,7 @@
       sw("pauseOtherTabs", true),
     ] },
     { id: "volume", rows: [
+      sw("startUnmuted", device !== "mac", { not: ["mac"] }),
       sw("volumeDefaultOn", false, { ...NO_PHONE }),
       row("volumeDefault", "range", 50, { min: 0, max: 100, step: 1, parent: "volumeDefaultOn", ...NO_PHONE }),
       sw("volumeWheel", false, { ...NO_PHONE }),
@@ -178,10 +176,10 @@
       row("aiKeywords", "textarea", AI_WORDS, { parent: "hideAiVideos" }),
     ] },
     { id: "creator", rows: [
-      sw("factsPanel", false, { ...NO_PHONE }),
+      sw("factsPanel"),
       sw("velocityBadge", false, { ...NO_PHONE }),
-      sw("adBreakMarks", false, { ...NO_PHONE }),
-      sw("chapterMaker", false, { ...NO_PHONE, actions: ["chapters"] }),
+      sw("adBreakMarks"),
+      sw("chapterMaker", false, { actions: ["chapters"] }),
       sw("commentTriage", false, { ...NO_PHONE }),
       row("savedReplies", "textarea", "", { ...NO_PHONE }),
       sw("channelTracker", false, { ...NO_PHONE }),
@@ -274,7 +272,10 @@
     for (const p of peaks) { if (out.length >= n) break; if (out.every((o) => Math.abs(o.t - p.t) > span * 0.03)) out.push(p); }
     return out.sort((a, b) => b.v - a.v);
   };
-  const merge = (stored) => ({ ...DEFAULTS, ...stored });
+  const awayFlags = (w) => ({ pauseOnBlur: w === "pause", backgroundPlay: device !== "mac" && w !== "pause", audioOnBlur: w === "audio" || w === "saver", audioOnBlurQuality: w === "saver" });
+  Object.assign(DEFAULTS, awayFlags(DEFAULTS.whenAway));
+  // note: Data saver is Mac only. On iPhone and iPad a forced quality change stalls the sound in the background, and YouTube ignores a smaller player size there (device tests 2026-12-01); revisit if either changes
+  const merge = (stored) => { const s = { ...DEFAULTS, ...stored }; if (device !== "mac" && s.whenAway === "saver") s.whenAway = "audio"; return { ...s, ...awayFlags(s.whenAway) }; };
   const load = async () => merge((await browser.storage.local.get("settings")).settings);
   const linked = (old, next) => {
     for (const [id, key] of Object.entries(NEEDS)) {
