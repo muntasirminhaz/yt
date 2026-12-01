@@ -33,13 +33,14 @@
     state.speed = ytx.clampSpeed(speed);
     if (ctx.video) ctx.video.playbackRate = state.speed;
     if (show) ytx.hud(`${state.speed}×`);
+    ytx.refreshUi?.();
   };
 
   const onRateChange = (ctx) => {
     const rate = ctx.video.playbackRate;
     if (rate === state.speed || ytx.adActive) return;
     if (performance.now() - state.loadedAt < 2000) { ytx.log("speed: re-applying", state.speed, "over", rate); setSpeed(ctx, state.speed, false); }
-    else state.speed = rate;
+    else { state.speed = rate; ytx.refreshUi?.(); }
   };
 
   const captionsOn = (ctx, tries = 0) => {
@@ -142,7 +143,7 @@
         window.addEventListener("focus", () => { if (state.pausedByBlur && ctx.video?.paused) ctx.video.play().catch(() => {}); state.pausedByBlur = false; });
       }
     },
-    state: () => ({ sleepTimer: Boolean(state.sleep) }),
+    state: () => ({ sleepTimer: Boolean(state.sleep), speed: state.speed }),
   });
 
   Object.assign(ytx.actions, {

@@ -36,7 +36,7 @@ Enable the extension in macOS Safari: Settings > Advanced > "Show features for w
 
 ## Conventions
 
-- Minimum OS: iOS 17.0 and macOS 14.0 for app and extension alike; `manifest.json` declares `strict_min_version` 17.0.
+- Minimum OS: iOS 18.0 and macOS 14.0 for app and extension alike; `manifest.json` declares `strict_min_version` 18.0 (Safari 18, which macOS 14 can install).
 - Host access is limited to `*://*.youtube.com/*`; no other permissions until a feature needs them.
 - Work through the scripts, not raw `xcodebuild`; logs land in `.atlas/tmp/build/`.
 - Edit the project file with `xcrun xcodeproj` where possible and run `xcrun xcprojformatter --update Commander.xcodeproj` after hand edits; new subfolders under `extension/` must be listed in `opaque-folders`.

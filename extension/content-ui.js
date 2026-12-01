@@ -2,21 +2,18 @@
   const ytx = globalThis.ytx;
   const t = (k) => browser.i18n.getMessage(k);
   const NS = "http://www.w3.org/2000/svg";
-  const GAUGE = "M4 14a8 8 0 1 1 16 0";
+  const SHORT = { speedDown: "−", speedUp: "+" };
   const GLYPHS = {
-    speedDown: [GAUGE, "M12 14l-4-4", "M9 19h6"],
-    speedUp: [GAUGE, "M12 14l4-4", "M9 19h6M12 16v6"],
-    speedReset: [GAUGE, "M12 14V8", "M10 19h4"],
     audio: ["M9 18V6l12-2v12", "M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z", "M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"],
     seekBack: ["M12 5a8 8 0 1 1-7 4", "M5 4v5h5", "M10 10v5l4-2.5z"],
     seekForward: ["M12 5a8 8 0 1 0 7 4", "M19 4v5h-5", "M10 10v5l4-2.5z"],
-    frameBack: ["M18 5v14", "M14 12l-8-7v14z"],
-    frameForward: ["M6 5v14", "M10 12l8-7v14z"],
+    frameBack: ["M5 5v14", "M9 5v14", "M20 5l-7 7 7 7z"],
+    frameForward: ["M19 5v14", "M15 5v14", "M4 5l7 7-7 7z"],
     undoSkip: ["M9 14L4 9l5-5", "M4 9h10a6 6 0 0 1 0 12h-3"],
     sleepTimer: ["M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"],
     rotate: ["M4 12a8 8 0 1 0 3-6.2", "M4 4v5h5", "M9 9h6v6H9z"],
-    fillCrop: ["M3 5h18v14H3z", "M8 9h8v6H8z", "M3 12h5M16 12h5"],
-    loopAB: ["M4 17V7l5 5-5 5z", "M20 7v10l-5-5 5-5z", "M9 12h6"],
+    fillCrop: ["M6 2v16h16", "M2 6h16v16"],
+    loopAB: ["M7 5H4v14h3", "M17 5h3v14h-3", "M10 9v6l5-3z"],
     chapterPrev: ["M6 5v14", "M18 5l-9 7 9 7z"],
     chapterNext: ["M18 5v14", "M6 5l9 7-9 7z"],
     copyLink: ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5", "M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"],
@@ -24,8 +21,8 @@
     loop: ["M17 2l4 4-4 4", "M3 11V9a4 4 0 0 1 4-4h14", "M7 22l-4-4 4-4", "M21 13v2a4 4 0 0 1-4 4H3"],
     stop: ["M6 6h12v12H6z"],
     cinema: ["M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z", "M4 9L3 5l15-3 1 4", "M8 8l2-4M13 7l2-4"],
-    miniPlayer: ["M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z", "M13 12h6v5h-6z"],
-    pip: ["M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z", "M13 12h6v5h-6z", "M7 8l3.5 3.5M7 11.5h3.5V8"],
+    miniPlayer: ["M3 4h9v7H3z", "M15 5h6M15 9h6M3 15h18M3 19h18"],
+    pip: ["M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z", "M13 12h6v5h-6z"],
     flip: ["M12 3v18", "M9 7H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h4", "M15 7h4a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-4"],
     filters: ["M4 6h9M17 6h3", "M4 12h2M10 12h10", "M4 18h11M19 18h1", "M15 4v4M8 10v4M17 16v4"],
     cards: ["M3 3l18 18", "M10.6 10.6a2 2 0 0 0 2.8 2.8", "M9.9 5.2A10 10 0 0 1 12 5c5 0 9 4 10 7a11 11 0 0 1-2.2 3.4", "M6.6 6.6A11 11 0 0 0 2 12c1 3 5 7 10 7a10 10 0 0 0 4.5-1"],
@@ -49,15 +46,19 @@
     }
     return svg;
   };
-  const button = (id, label, onClick, withLabel = false) => {
+  const SPEED = ["speedDown", "speedReset", "speedUp"];
+  const short = (id) => SHORT[id] ?? (t("as_" + id) || t("a_" + id));
+  const ordered = (ids) => { const at = ids.findIndex((id) => SPEED.includes(id)); return at < 0 ? ids : [...ids.slice(0, at).filter((id) => !SPEED.includes(id)), ...SPEED.filter((id) => ids.includes(id)), ...ids.slice(at).filter((id) => !SPEED.includes(id))]; };
+  const button = (id, label, onClick, mode = "icon") => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "ytx-btn";
     b.dataset.action = id;
     b.title = label;
     b.setAttribute("aria-label", label);
-    b.append(glyph(id));
-    if (withLabel) b.append(Object.assign(document.createElement("span"), { className: "ytx-label", textContent: label }));
+    const face = SPEED.includes(id) || mode === "text";
+    if (face) b.classList.add("ytx-face"); else b.append(glyph(id));
+    if (face || mode === "both") b.append(Object.assign(document.createElement("span"), { className: "ytx-label", textContent: face ? short(id) : label }));
     b.addEventListener("click", (e) => { e.stopPropagation(); onClick(e); });
     return b;
   };
@@ -107,6 +108,7 @@
     for (const b of document.querySelectorAll(".ytx-btn[data-action]")) {
       const id = b.dataset.action;
       if (TOGGLES.includes(id)) b.setAttribute("aria-pressed", String(Boolean(st[id])));
+      if (id === "speedReset") b.lastChild.textContent = `${Math.round((st.speed ?? 1) * 100) / 100}×`;
     }
   };
   const closeAll = () => { for (const bar of bars) for (const el of [bar.panel, bar.ab]) el.hidden = true; };
@@ -150,11 +152,12 @@
     const bar = document.createElement("div");
     bar.className = "ytx-bar" + (inPlayer ? " in-player" : "");
     bar.setAttribute("role", "toolbar");
-    const labels = !inPlayer && ctx.settings.toolbarLabels;
+    const mode = ctx.mobile ? "text" : !inPlayer && ctx.settings.toolbarLabels ? "both" : "icon";
+    bar.classList.toggle("ytx-text", mode === "text");
     bar.panel = buildPanel(ctx, bar);
     bar.ab = buildAB(ctx);
     const allowed = ytx.actionsFor(ctx.settings);
-    for (const id of ids) if (allowed.includes(id) && !(id === "settings" && ctx.mobile)) bar.append(button(id, t("a_" + id), () => (id === "filters" ? toggle(bar, bar.panel, ctx) : id === "loopAB" ? toggle(bar, bar.ab, ctx) : run(id)), labels));
+    for (const id of ordered(ids)) if (allowed.includes(id) && !(id === "settings" && ctx.mobile)) bar.append(button(id, t("a_" + id), () => (id === "filters" ? toggle(bar, bar.panel, ctx) : id === "loopAB" ? toggle(bar, bar.ab, ctx) : run(id)), mode));
     for (const type of ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup", "keydown", "keyup", "keypress"]) bar.addEventListener(type, (e) => e.stopPropagation());
     bar.append(bar.panel, bar.ab);
     return bar;

@@ -108,3 +108,16 @@ iPhone retest needed at the end: Background play, Audio mode, toolbar, feed layo
 1. OS floor: A, B or C.
 2. Speed stepper replaces the three speed buttons: yes or keep icons.
 3. New feed layouts opt-in (recommended) or on by default on phone.
+
+## Outcome (2026-12-01)
+
+| Phase | Result |
+| --- | --- |
+| 0 Measure | Done: `tests/live/perf.mjs`, report `.atlas/reports/2026-12-01-perf-baseline.md`. The extension ran 0 page scans in 30 s of playback; findings F1, F3, F4, F5 did not show up in the numbers |
+| 1 Less work | Kept 1.2 (card stamping: feed scroll scan time down 60–70%) and the hidden-tab part of 1.1. Dropped 1.3–1.8 as unmeasurable |
+| 2 Minimum OS | iOS 18.0, `strict_min_version` 18.0, macOS deployment target stays 14.0 |
+| 3 Defaults | Toolbar per device (`TOOLBAR` in `defaults.js`); below the player on iPad; mini player on by default on Mac only; "Use recommended" on iPhone adds Compact list and Loop a section |
+| 4 Toolbar | Speed stepper `− 1× +` everywhere; text chips on one scrolling line on the mobile site; redrawn Loop a section, Fill the frame, Mini player, Picture in Picture; frame-step icons were pointing the wrong way and are fixed |
+| 5 Layouts | `feedLayout` on iPhone (Standard, Compact list, Grid), CSS only. iPad and Mac already had "Videos per row" (`gridColumns`); a desktop compact list was not added |
+
+Checks: JS tests and lint pass; live suites `run.mjs` 18/18 and `background.mjs` 10/10 on the Mac; toolbar and both layouts rendered on `m.youtube.com` at phone width in Mac Safari. Not checked: the same on a real iPhone, and anything on iPad.

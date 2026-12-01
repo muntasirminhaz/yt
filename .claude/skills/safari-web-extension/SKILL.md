@@ -1,6 +1,6 @@
 ---
 name: safari-web-extension
-description: Safari Web Extension workflow for anything under extension/ (manifest, content scripts, background, options page, storage, permissions, i18n, API support, debugging) on iOS 17+/macOS 14+; use before adding a feature, editing the manifest, picking an API, or debugging code that does not run in Safari.
+description: Safari Web Extension workflow for anything under extension/ (manifest, content scripts, background, options page, storage, permissions, i18n, API support, debugging) on iOS 18+/macOS 14+ (Safari 18+); use before adding a feature, editing the manifest, picking an API, or debugging code that does not run in Safari.
 ---
 
 # Safari Web Extension (`extension/`)
@@ -34,9 +34,9 @@ description: Safari Web Extension workflow for anything under extension/ (manife
 
 | Floor | Safari versions users will have | Rule |
 | --- | --- | --- |
-| iOS 17.0 (`IPHONEOS_DEPLOYMENT_TARGET`) | 17.x only: on iOS the Safari version equals the iOS version | APIs marked 17 or lower in `api-support.md`: use directly |
-| macOS 14.0 (`MACOSX_DEPLOYMENT_TARGET`) | 17.0 through 26.x (Sonoma does not receive Safari 27) | APIs marked 18, 18.4, 26 or 27: `typeof browser.x?.y === "function"` guard plus a fallback, or leave out |
-| `strict_min_version` | `"17.0"` in `manifest.json`, pinned by `tests/manifest.test.js` | Change together with both deployment targets, never below them |
+| iOS 18.0 (`IPHONEOS_DEPLOYMENT_TARGET`) | 18.x and later: on iOS the Safari version equals the iOS version | APIs marked 18 or lower in `api-support.md`: use directly |
+| macOS 14.0 (`MACOSX_DEPLOYMENT_TARGET`) | 18.0 through 26.x on Sonoma (Safari 17 is refused by `strict_min_version`) | APIs marked 18.4, 26 or 27: `typeof browser.x?.y === "function"` guard plus a fallback, or leave out |
+| `strict_min_version` | `"18.0"` in `manifest.json`, pinned by `tests/manifest.test.js` | Change together with both deployment targets, never below them |
 
 Prefer, in order: web platform inside the content script; `browser.storage.local`; `browser.alarms`; `declarativeNetRequest` with YouTube-only host access; native messaging last.
 

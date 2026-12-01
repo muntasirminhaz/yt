@@ -873,7 +873,7 @@
     "message": "The Ask button and panel on the watch page."
   },
   "s_gridColumns": {
-    "message": "Videos per row on the home page"
+    "message": "Videos per row"
   },
   "n_gridColumns": {
     "message": "Auto lets YouTube decide from the window width."
@@ -1879,5 +1879,86 @@
   },
   "wai_pause": {
     "message": "Pause"
+  },
+  "s_feedLayout": {
+    "message": "Video list layout"
+  },
+  "n_feedLayout": {
+    "message": "Compact list puts the picture on the left and the title beside it, so more videos fit on screen. Grid shows two videos side by side."
+  },
+  "fl_standard": {
+    "message": "Standard"
+  },
+  "fl_list": {
+    "message": "Compact list"
+  },
+  "fl_grid": {
+    "message": "Grid"
+  },
+  "as_audio": {
+    "message": "Audio"
+  },
+  "as_loopAB": {
+    "message": "A–B"
+  },
+  "as_sleepTimer": {
+    "message": "Sleep"
+  },
+  "as_pip": {
+    "message": "PiP"
+  },
+  "as_chapterPrev": {
+    "message": "‹ Chapter"
+  },
+  "as_chapterNext": {
+    "message": "Chapter ›"
+  },
+  "as_seekBack": {
+    "message": "‹‹"
+  },
+  "as_seekForward": {
+    "message": "››"
+  },
+  "as_frameBack": {
+    "message": "‹ Frame"
+  },
+  "as_frameForward": {
+    "message": "Frame ›"
+  },
+  "as_undoSkip": {
+    "message": "Undo skip"
+  },
+  "as_copyLink": {
+    "message": "Copy link"
+  },
+  "as_copyTranscript": {
+    "message": "Transcript"
+  },
+  "as_reversePlaylist": {
+    "message": "Reverse"
+  },
+  "as_filters": {
+    "message": "Filters"
+  },
+  "as_cards": {
+    "message": "Cards"
+  },
+  "as_fillCrop": {
+    "message": "Fill"
+  },
+  "as_cinema": {
+    "message": "Cinema"
+  },
+  "as_flip": {
+    "message": "Flip"
+  },
+  "as_rotate": {
+    "message": "Rotate"
+  },
+  "as_setIntro": {
+    "message": "Set intro"
+  },
+  "as_thumbnail": {
+    "message": "Thumbnail"
   }
 }

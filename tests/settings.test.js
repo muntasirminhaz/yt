@@ -114,3 +114,23 @@ test("storyboard tiles, heat map peaks, SRT, counts and channel skips parse", ()
   assert.equal(parseCount("1,234 videos"), 1234);
   assert.deepEqual(parseSkips("@mkbhd 15 30\nLinus Tech Tips 0:12, 1:00\nnothing"), [{ match: "@mkbhd", start: 15, end: 30 }, { match: "linus tech tips", start: 12, end: 60 }]);
 });
+
+test("defaults differ per device", async () => {
+  const mac = globalThis.ytx;
+  const saved = globalThis.navigator;
+  const defaultsFor = async (platform, maxTouchPoints) => {
+    Object.defineProperty(globalThis, "navigator", { value: { platform, maxTouchPoints }, configurable: true });
+    await import(`../extension/defaults.js?${platform}${maxTouchPoints}`);
+    return globalThis.ytx;
+  };
+  const iphone = await defaultsFor("iPhone", 5);
+  const ipad = await defaultsFor("MacIntel", 5);
+  Object.defineProperty(globalThis, "navigator", { value: saved, configurable: true });
+  globalThis.ytx = mac;
+  assert.deepEqual(iphone.DEFAULTS.controls, ["speedDown", "speedReset", "speedUp", "audio", "loop", "sleepTimer"]);
+  assert.ok(ipad.DEFAULTS.controls.includes("audio") && ipad.DEFAULTS.controls.includes("settings"));
+  assert.ok(!mac.DEFAULTS.controls.includes("audio"));
+  assert.deepEqual([mac.DEFAULTS.controlsPlacement, ipad.DEFAULTS.controlsPlacement, mac.DEFAULTS.miniPlayer, ipad.DEFAULTS.miniPlayer], ["player", "below", true, false]);
+  assert.equal(iphone.DEFAULTS.feedLayout, "standard");
+  assert.ok(iphone.SCHEMA.flatMap((g) => g.rows).find((r) => r.key === "feedLayout").not.includes("mac"));
+});

@@ -69,7 +69,7 @@
     ],
     "browser_specific_settings": {
         "safari": {
-            "strict_min_version": "17.0"
+            "strict_min_version": "18.0"
         }
     },
     "options_ui": {

@@ -7,7 +7,7 @@ paths:
 # Rules for the WebExtension (`extension/`)
 
 - Everything inside `extension/` ships inside the `.appex`; tests, tooling, notes and fixtures stay outside it. Any new subfolder must be added to `opaque-folders` on the `extension` entry in `Commander.xcodeproj/project.xcproj`, or Xcode flattens it into the bundle's `Resources/`.
-- Use the `browser.*` namespace with Promises; feature-detect anything newer than iOS 17 / macOS 14 (`storage.session`, `registerContentScripts`, `content_scripts.world`, `runtime.getDocumentId`).
+- Use the `browser.*` namespace with Promises; the floor is Safari 18 (iOS 18, and Safari 18 on macOS 14); feature-detect anything newer (`runtime.getDocumentId`, anything marked 18.4, 26 or 27).
 - Content scripts do not run until the user grants site access, and `run_at` is honoured only on later loads: every content script must work when injected mid-page.
 - YouTube is a single-page app and Safari lacks `webNavigation.onHistoryStateUpdated`: detect navigation in the content script (MutationObserver on the player/title, `popstate`, or YouTube's `yt-navigate-finish` event, which is community lore, so keep a fallback).
 - Background on iOS is non-persistent: register listeners at top level, keep state in `browser.storage.local`, use `browser.alarms` instead of long timers. `storage.sync` does not sync in Safari; `storage.local` is 5 MB unless `unlimitedStorage`.

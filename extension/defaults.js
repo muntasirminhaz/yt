@@ -25,6 +25,11 @@
 
   const ACTIONS = ["speedDown", "speedUp", "speedReset", "seekBack", "seekForward", "frameBack", "frameForward", "audio", "loop", "loopAB", "chapterPrev", "chapterNext", "undoSkip", "sleepTimer", "stop", "cinema", "miniPlayer", "pip", "flip", "rotate", "fillCrop", "filters", "cards", "screenshot", "copyLink", "copyTranscript", "reversePlaylist", "setIntro", "thumbnail", "chapters", "settings"];
   const NEEDS = { setIntro: "channelSkips", thumbnail: "thumbViewer", chapters: "chapterMaker" };
+  const TOOLBAR = {
+    iphone: ["speedDown", "speedReset", "speedUp", "audio", "loop", "sleepTimer"],
+    ipad: ["speedDown", "speedReset", "speedUp", "audio", "loop", "pip", "screenshot", "settings"],
+    mac: ["speedDown", "speedReset", "speedUp", "loop", "pip", "screenshot", "settings"],
+  };
   const actionsFor = (s) => ACTIONS.filter((id) => !NEEDS[id] || s[NEEDS[id]]);
   const CAP_COLORS = { white: "#fff", yellow: "#ff0", green: "#0f0", cyan: "#0ff", blue: "#00f", magenta: "#f0f", red: "#f00", black: "#080808" };
   const CAP_EDGES = { none: 0, shadow: 4, raised: 1, depressed: 2, outline: 3 };
@@ -73,7 +78,8 @@
       sw("hideHomeFeed"), sw("hideThumbnails"), sw("hideViews"), sw("hideChips"),
       sw("hideGuide"), sw("hideNavExplore"), sw("hideNavYou"), sw("hideNavMore"),
       sw("hideCreate"), sw("hideVoiceSearch"), sw("hidePlayables"), sw("hideAi"), sw("hideAppPromo", true, { not: ["mac"] }),
-      row("gridColumns", "select", "auto", { options: ["auto", 3, 4, 5, 6], labels: { 3: "3", 4: "4", 5: "5", 6: "6" } }),
+      row("gridColumns", "select", "auto", { options: ["auto", 3, 4, 5, 6], labels: { 3: "3", 4: "4", 5: "5", 6: "6" }, ...NO_PHONE }),
+      row("feedLayout", "select", "standard", { options: ["standard", "list", "grid"], prefix: "fl_", not: ["mac", "ipad"] }),
     ] },
     { id: "feeds", rows: [
       row("homeRedirect", "select", "none", { options: ["none", "subscriptions", "watchlater", "history"] }),
@@ -102,7 +108,7 @@
       row("sbWhitelist", "textarea", "", { parent: "sbEnabled" }),
     ] },
     { id: "player", rows: [
-      sw("miniPlayer", true, { ...NO_PHONE, actions: ["miniPlayer"] }),
+      sw("miniPlayer", device === "mac", { ...NO_PHONE, actions: ["miniPlayer"] }),
       row("miniSize", "choice", "480x270", { options: SIZES, prefix: "z_", custom: { min: 200, max: 1200, step: 10, from: (v) => Number(v.split("x")[0]), to: (w) => `${w}x${Math.round(w * 9 / 16)}` }, parent: "miniPlayer", ...NO_PHONE }),
       row("miniPosition", "select", "tl", { options: ["tl", "tr", "bl", "br"], parent: "miniPlayer", ...NO_PHONE }),
       sw("autoTheater", false, { ...NO_PHONE }),
@@ -114,10 +120,10 @@
     ] },
     { id: "toolbar", rows: [
       sw("showToolbar", true),
-      row("controlsPlacement", "select", "player", { options: ["player", "below", "both"], parent: "showToolbar", ...NO_PHONE }),
+      row("controlsPlacement", "select", device === "mac" ? "player" : "below", { options: ["player", "below", "both"], parent: "showToolbar", ...NO_PHONE }),
       sw("toolbarLabels", true, { parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
-      row("controls", "set", ["speedDown", "speedUp", "speedReset", ...(device === "mac" ? [] : ["audio"]), "loop", "pip", "screenshot", "settings"], { options: ACTIONS, prefix: "a_", parent: "showToolbar", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
-      row("controlsBelow", "set", ["speedDown", "speedUp", "speedReset", "loop", "audio", "sleepTimer", "pip", "screenshot"], { options: ACTIONS, prefix: "a_", parent: "controlsPlacement", when: "both", ...NO_PHONE }),
+      row("controls", "set", TOOLBAR[device], { options: ACTIONS, prefix: "a_", parent: "showToolbar", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
+      row("controlsBelow", "set", ["speedDown", "speedReset", "speedUp", "loop", "audio", "sleepTimer", "pip", "screenshot"], { options: ACTIONS, prefix: "a_", parent: "controlsPlacement", when: "both", ...NO_PHONE }),
       row("menuSide", "select", "auto", { options: ["auto", "above", "below"], prefix: "ms_", parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
     ] },
     { id: "autoplay", rows: [
@@ -209,7 +215,7 @@
   });
 
   const PRESETS = {
-    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedUp", "speedReset", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"] },
+    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedReset", "speedUp", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"], ...(device === "iphone" ? { feedLayout: "list", controls: [...TOOLBAR.iphone, "loopAB"] } : {}) },
   };
   const recommended = () => ({ ...DEFAULTS, ...Object.fromEntries(SCHEMA.flatMap((g) => g.rows).filter((r) => r.key in DEFAULTS).map((r) => [r.key, r.recommended ?? PRESETS.recommended[r.key] ?? DEFAULTS[r.key]])) });
   const formatTime = (sec) => {

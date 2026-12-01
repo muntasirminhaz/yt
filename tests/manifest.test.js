@@ -10,7 +10,7 @@ const manifest = JSON.parse(readFileSync(join(ext, "manifest.json"), "utf8"));
 
 test("manifest is MV3 and declares a Safari minimum version", () => {
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.browser_specific_settings?.safari?.strict_min_version, "17.0");
+  assert.equal(manifest.browser_specific_settings?.safari?.strict_min_version, "18.0");
 });
 
 test("content script targets youtube.com and its subdomains only", () => {

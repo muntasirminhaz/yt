@@ -44,6 +44,7 @@
     apply(ctx, reason) {
       const s = ctx.settings;
       for (const key of [...HIDE, "fullTitles", "grayscale", "controlsAlwaysVisible"]) html.classList.toggle("ytx-" + key.toLowerCase(), s.enabled && Boolean(s[key]));
+      for (const layout of ["list", "grid"]) html.classList.toggle("ytx-feed-" + layout, s.enabled && s.feedLayout === layout);
       if (document.body) watchViews(s.enabled && s.hideViews);
       if (s.enabled && s.hideAppPromo) document.querySelector(APP_META)?.remove();
       try { localStorage.setItem("ytxAppPromo", s.enabled && s.hideAppPromo ? "1" : "0"); } catch { /* storage blocked */ }

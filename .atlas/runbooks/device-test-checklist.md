@@ -31,3 +31,14 @@ Mac: nothing left to test by hand. iPad: no device.
 - Not rechecked on iPhone, by decision: Pause, Show the toolbar off, Play with sound off, loop Apply. Each is the same code that passed on the Mac and does not touch the iPhone page layout.
 - Mark ad breaks passed on iPhone 2026-12-01 (owner check). One iPhone check left, off by default: Chapter maker (toolbar Chapters, mark three moments, Copy).
 - Carried as unverified, off by default: Intro ends here button, Hide Playables on iPhone, everything on iPad.
+
+## Round after the toolbar and layout change (2026-12-01, iPhone, owner)
+
+Existing installs keep a stored toolbar: use Settings › Reset (or tick the buttons by hand) to see the new default.
+
+1. Toolbar under the video shows text chips on one line: `−  1×  +  Audio  Loop  Sleep`; it scrolls sideways when more buttons are ticked.
+2. `+` raises the speed and the middle chip shows it; tapping the middle chip returns to normal speed.
+3. Audio and Loop chips turn blue while on.
+4. Appearance › Video list layout › Compact list: search results and the list under the video show the picture on the left, title on the right.
+5. Same setting › Grid: two videos side by side; Shorts shelves and playlists keep full width.
+6. Background play and Audio mode still work as in the earlier rounds (one leave-and-return each).
