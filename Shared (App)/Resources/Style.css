@@ -210,6 +210,22 @@ body.platform-ios .demo.browser {
     justify-content: flex-start;
 }
 
+.demo .line.pick {
+    gap: 8px;
+    margin: 0 -4px;
+    padding: 6px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 2px var(--accent);
+    font-weight: 600;
+}
+
+.demo .line svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+}
+
 .demo .switch {
     position: relative;
     flex: none;
