@@ -1,6 +1,6 @@
 # Signing, archive, export and upload
 
-State on this Mac (2026-11-30): `DEVELOPMENT_TEAM = NRZ49VJVL5` on all four targets (`CODE_SIGN_STYLE = Automatic`), the paid Apple Developer Program team "Rizvi Ahmed", valid through 2027-11-24; its Apple Development identity is in the keychain, no Apple Distribution certificate yet. Sections 1 and 2 work and `SIGN=auto scripts/build.sh macos` is verified team-signed and so is the iPhone device build (one-year profiles). Archive export and upload in the later sections need an Apple Distribution certificate; the sections below were written before the team existed, so re-verify each step on first use.
+State on this Mac (2026-11-30): `DEVELOPMENT_TEAM = NRZ49VJVL5` on all four targets (`CODE_SIGN_STYLE = Automatic`), the paid Apple Developer Program team "Rizvi Ahmed", valid through 2027-11-24; its Apple Development identity is in the keychain; Apple Distribution and "3rd Party Mac Developer Installer" identities were added 2026-12-03. Sections 1 and 2 work and `SIGN=auto scripts/build.sh macos` is verified team-signed and so is the iPhone device build (one-year profiles). Verified 2026-12-03: `xcodebuild archive` for both schemes into `~/Library/Developer/Xcode/Archives/<date>/` (so Organizer lists them) and `-exportArchive` with `method = app-store-connect`, `destination = export`, automatic signing, producing `Commander.ipa` and `Commander.pkg`. Upload itself is not yet verified.
 
 ## 1. Unsigned builds (today)
 
