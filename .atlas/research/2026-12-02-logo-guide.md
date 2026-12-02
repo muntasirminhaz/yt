@@ -17,11 +17,14 @@ Status: shipped (owner, 2026-12-03), commits `a19b6bf` and later. Files, colours
 
 | Item | Status |
 | --- | --- |
-| Icon Composer `.icon` file | Not made. Layers ready in the kit (`svg/layer-*.svg`); needs Icon Composer by hand. Mac shows the icon correctly without it today |
+| Icon Composer `.icon` file | Done 2026-12-03: `Shared (App)/AppIcon.icon`, written by hand and checked with `ictool`; compiled into both apps. Owner to look at it on the iPhone and Mac |
+| Toolbar icon | Done 2026-12-03: 32 px and up use the full mark with the gap around the handle; 48 and 72 added so the iPhone menu is not upscaled |
 | iPad | Same asset files; not installed on a physical iPad |
-| Support site favicon | Committed; live after the next push |
-| Acceptance check 3 (side by side with six competitors) | Not done |
-| Store screenshots (release checklist C6) | Not taken; will show the new icon | Raw research with every source: `.atlas/research/2026-12-02-logo-sources.md`.
+| Support site favicon | Pushed 2026-12-03 |
+| Acceptance check 3 (side by side with six competitors) | Passed 2026-12-03 against SponsorBlock, yPlayer, FocusTube, Unwatched, Vinegar and YubePiP, in colour and greyscale: the only navy, gold or letter mark; four of the six centre on a play triangle in a box or shield, ours is the only one inside a ring |
+| Store screenshots (release checklist C6) | Not taken; will show the new icon |
+
+Raw research with every source: `.atlas/research/2026-12-02-logo-sources.md`.
 
 ## 1. What is wrong with the current logo
 
@@ -96,6 +99,3 @@ The full mark has three details in 16 px (stroke, opening, gap), which is too ma
 - Claims that icon colour lifts store conversion by 2 to 30% come from vendor blogs only.
 - YouTube's exact red hex values could not be confirmed from its brand site.
 
-## Next step (when the owner picks this up)
-
-Three variants of the mark as SVG (thicker or thinner ring, triangle inside or bridging the opening) on a contact sheet, for the owner to pick one.

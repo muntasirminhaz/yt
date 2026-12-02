@@ -104,7 +104,7 @@ Rules that shape them:
 
 ## 5. Icon
 
-See `.atlas/research/2026-12-02-logo-guide.md`. The store icon is the same 1024 x 1024 master.
+Shipped 2026-12-03. The store icon is `.atlas/knowledge/brand/commander-logo/png/ios-1024.png`; reasoning in `.atlas/research/2026-12-02-logo-guide.md`.
 
 ## 6. Preview video
 
@@ -166,7 +166,7 @@ The text to paste is kept in one place: `.atlas/runbooks/review-notes.md` (updat
 | --- | --- |
 | Subtitle | Decided: "Playback controls for Safari" |
 | Price | Decided: free |
-| Logo | Pending; the owner will come back to it. The current icon stays until then |
+| Logo | Decided and shipped 2026-12-03: Dial B, navy and gold. Kit: `.atlas/knowledge/brand/commander-logo/README.md` |
 | Video shown in the screenshots | Open. This means the YouTube video visible in the player inside each still screenshot, not a screen recording. It must be the owner's own upload or an openly licensed video |
 | What the two optional services receive | Checked in code 2026-12-02: SponsorBlock gets a 4-character hash prefix of the video ID, Return YouTube Dislike gets the video ID. The privacy policy and review notes say the same |
 | Ad skip, Hide promoted videos and background play on by default | Decided 2026-12-02: they stay on. The review notes disclose them |

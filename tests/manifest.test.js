@@ -28,7 +28,7 @@ test("background entry file exists", () => {
 test("icons, options page and default locale exist; the toolbar button opens settings", () => {
   for (const file of Object.values(manifest.icons)) assert.ok(existsSync(join(ext, file)), `${file} exists`);
   assert.ok(!manifest.action.default_popup, "no popup: the action opens the options page");
-  assert.ok(existsSync(join(ext, manifest.action.default_icon)));
+  for (const icon of Object.values(manifest.action.default_icon)) assert.ok(existsSync(join(ext, icon)), icon);
   assert.ok(existsSync(join(ext, manifest.options_ui.page)));
   const messages = JSON.parse(readFileSync(join(ext, "_locales", manifest.default_locale, "messages.json"), "utf8"));
   assert.ok(messages.extension_name?.message);

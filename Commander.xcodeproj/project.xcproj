@@ -19,6 +19,7 @@
           "target": "Commander (iOS)",
           "inclusions": [
             "/Localized: Resources/Main.html",
+            "AppIcon.icon",
             "Assets.xcassets",
             "PrivacyInfo.xcprivacy",
             "Resources/Icon.png",
@@ -30,6 +31,7 @@
           "target": "Commander (macOS)",
           "inclusions": [
             "/Localized: Resources/Main.html",
+            "AppIcon.icon",
             "Assets.xcassets",
             "PrivacyInfo.xcprivacy",
             "Resources/Icon.png",

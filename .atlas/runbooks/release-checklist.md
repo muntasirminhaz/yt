@@ -24,7 +24,7 @@ State: code and documents are ready for a first submission. What remains is the 
 | B6 | Description bullets true per device | Mini player bullet corrected to "Mac and iPad". Screenshot on iPhone not verified on the device |
 | B7 | Release build | Built for Mac and iPhone; Mac live suite 18 of 18 against it; installed on the iPhone, owner check pending |
 | B8 | "ai" live check | Passed on this run (it depends on what YouTube's search returns); the check now lists the titles it leaves visible |
-| B9 | Toolbar icon as PNG | Done 2026-12-03: PNG 16, 19, 32, 38 |
+| B9 | Toolbar icon as PNG | Done 2026-12-03: PNG 16, 19, 32, 38, 48, 72 |
 | B10 | Temporary features | Only one exists: Troubleshooting mode (Copy page info button and console logging). Off by default, behind a switch in Advanced |
 
 ## C. Apple account steps (owner)

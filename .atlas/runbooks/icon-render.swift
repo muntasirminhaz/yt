@@ -8,7 +8,7 @@ let gold = CGColor(srgbRed: 0xE9 / 255, green: 0xBE / 255, blue: 0x5E / 255, alp
 let white = CGColor(gray: 1, alpha: 1)
 let black = CGColor(gray: 0, alpha: 1)
 
-enum Style { case flat, rounded(inset: CGFloat, radius: CGFloat), foreground(CGColor), toolbar }
+enum Style { case flat, rounded(inset: CGFloat, radius: CGFloat), foreground(CGColor, inset: CGFloat), toolbar }
 
 func ring(_ ctx: CGContext, center c: CGFloat, radius r: CGFloat) {
     for i in 0...280 {
@@ -66,7 +66,8 @@ func render(_ px: Int, style: Style, name: String) {
         ctx.addPath(CGPath(roundedRect: r, cornerWidth: radius, cornerHeight: radius, transform: nil))
         ctx.setFillColor(navy)
         ctx.fillPath()
-    case .foreground(let c):
+    case .foreground(let c, let i):
+        inset = i
         mark = c
         ground = nil
     case .toolbar:
@@ -100,10 +101,11 @@ func save(_ ctx: CGContext, _ name: String) {
 }
 
 render(1024, style: .flat, name: "ios-1024.png")
-render(1024, style: .foreground(gold), name: "ios-1024-dark.png")
-render(1024, style: .foreground(white), name: "ios-1024-tinted.png")
+render(1024, style: .foreground(gold, inset: 0), name: "ios-1024-dark.png")
+render(1024, style: .foreground(white, inset: 0), name: "ios-1024-tinted.png")
 for px in [16, 32, 64, 128, 256, 512, 1024] { render(px, style: .rounded(inset: 10, radius: 18), name: "mac-\(px).png") }
 for px in [48, 64, 96, 128, 256, 512] { render(px, style: .rounded(inset: 0, radius: 18), name: "icon-\(px).png") }
 for px in [128, 256, 384] { render(px, style: .rounded(inset: 0, radius: 18), name: "large-\(px).png") }
-for px in [16, 19, 32, 38] { render(px, style: .toolbar, name: "toolbar-\(px).png") }
+for px in [16, 19] { render(px, style: .toolbar, name: "toolbar-\(px).png") }
+for px in [32, 38, 48, 72] { render(px, style: .foreground(black, inset: -20), name: "toolbar-\(px).png") }
 print("ok")

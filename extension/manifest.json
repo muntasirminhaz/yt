@@ -66,7 +66,9 @@
             "16": "images/toolbar-16.png",
             "19": "images/toolbar-19.png",
             "32": "images/toolbar-32.png",
-            "38": "images/toolbar-38.png"
+            "38": "images/toolbar-38.png",
+            "48": "images/toolbar-48.png",
+            "72": "images/toolbar-72.png"
         }
     },
     "permissions": [
