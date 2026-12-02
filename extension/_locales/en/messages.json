@@ -4,7 +4,7 @@
     "description": "Display name placeholder; the final name must not contain YouTube or YT."
   },
   "extension_description": {
-    "message": "Playback and interface controls for YouTube in Safari.",
+    "message": "Playback and interface controls for YouTube in Safari. No tracking, no data collected.",
     "description": "Store description."
   },
   "o_search": {
