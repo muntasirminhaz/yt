@@ -118,7 +118,7 @@ segmented-like-dislike-button-view-model { position: relative; }
 .ytx-btn.ytx-face { width: auto; min-width: 32px; padding: 0 6px; }
 .ytx-btn.ytx-face .ytx-label { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ytx-btn[data-action="speedReset"] { min-width: 46px; }
-.ytx-bar.ytx-text { display: block; margin: 0; padding: 18px 0 6px; background: none; border-radius: 0; }
+.ytx-bar.ytx-text { display: block; margin: 0; padding: 12px 0 6px; background: none; border-radius: 0; }
 .ytx-scroll { display: flex; gap: 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
 .ytx-scroll::-webkit-scrollbar { display: none; }
 .ytx-bar.ytx-text .ytx-btn { flex: none; width: auto; min-width: 40px; height: 36px; padding: 0 12px; border-radius: 18px; background: rgba(128, 128, 128, 0.16); }
@@ -221,3 +221,4 @@ html.ytx-hidecomments ytm-item-section-renderer:has(> lazy-list > yt-video-metad
 html.ytx-hidevoicesearch .ytSearchboxComponentVoiceSearchWrapper, html.ytx-hidevoicesearch .mobile-topbar-header-voice-search-button, html.ytx-hidevoicesearch ytm-button-renderer.icon-microphone_on { display: none !important; }
 html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupMetadataViewModelMenuButton { margin-right: 0 !important; }
 html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelContentImage :has(yt-thumbnail-view-model), html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelContentImage yt-thumbnail-view-model { box-sizing: border-box; width: 100% !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }
+.watch-below-the-player:has(> .ytx-bar)::before, .watch-below-the-player:has(> .ytx-bar)::after { display: none !important; }
