@@ -2,16 +2,14 @@ const { SCHEMA, DEFAULTS, RELOAD, ACTIONS, NEEDS, t, el, button, renderRow, reve
 const NS = "http://www.w3.org/2000/svg";
 const ICONS = {
   support: ["#34c759", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5", "M12 17h.01"],
+  quick: ["#ff2d55", "M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"],
   playback: ["#0a84ff", "M7 4l12 8-12 8z"],
-  quality: ["#af52de", "M3 5h18v12H3z", "M8 21h8", "M8 9h3v4H8zM13 9h3v4h-3z"],
   cleanup: ["#ff9500", "M4 20l5-5", "M14 4l6 6-8 8-6-6z", "M10 8l6 6"],
   feeds: ["#30b0c7", "M4 5h16M4 10h16M4 15h10", "M17 14l2 2 4-4"],
   shorts: ["#ff9500", "M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "M10 9l5 3-5 3z"],
   ads: ["#ff3b30", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M5.6 5.6l12.8 12.8"],
   player: ["#5856d6", "M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z", "M10 9l5 3-5 3z"],
   toolbar: ["#32ade6", "M3 5h18v4H3z", "M7 13h10M7 17h6"],
-  autoplay: ["#34c759", "M12 3a9 9 0 1 1-9 9", "M3 3v5h5", "M10 9l5 3-5 3z"],
-  volume: ["#ff3b30", "M11 5L6 9H2v6h4l5 4z", "M15 9.5a3.5 3.5 0 0 1 0 5", "M18 6.5a7.5 7.5 0 0 1 0 11"],
   page: ["#8e8e93", "M5 3h10l4 4v14H5z", "M15 3v4h4", "M8 12h8M8 16h8"],
   power: ["#ff9f0a", "M13 2L4 14h7l-1 8 9-12h-7z"],
   creator: ["#bf5af2", "M4 9h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z", "M4 9l-1-4 15-3 1 4", "M8 8l2-4M13 7l2-4", "M10 13l5 3-5 3z"],
@@ -68,8 +66,8 @@ for (const g of groups) {
   sections[g.id] = el("section", { className: "group" }, render(g, settings));
   const head = el("button", { type: "button", className: "head" }, [tile(g.id), el("span", { className: "name" }, [el("span", { textContent: t("g_" + g.id) }), el("small", { textContent: t("gd_" + g.id) })])]);
   head.setAttribute("aria-expanded", "false");
-  head.addEventListener("click", () => { if (narrow.matches) openBlock(g.id); });
-  blocks[g.id] = el("div", { className: "block" }, [el("h2", {}, [head]), sections[g.id]]);
+  head.addEventListener("click", () => { if (narrow.matches && g.id !== "quick") openBlock(g.id); });
+  blocks[g.id] = el("div", { className: g.id === "quick" ? "block open pinned" : "block" }, [el("h2", {}, [head]), sections[g.id]]);
   main.append(blocks[g.id]);
 }
 reveal(main, settings);

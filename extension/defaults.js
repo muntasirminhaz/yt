@@ -42,18 +42,21 @@
 
   const SCHEMA = [
     { id: "playback", rows: [
-      row("speedDefault", "choice", 1, { options: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3], labels: Object.fromEntries([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3].map((n) => [n, `${n}×`])), custom: { min: 0.07, max: 16, step: 0.05, from: (v) => v, to: (n) => clampSpeed(n) } }),
+      row("speedDefault", "choice", 1, { head: "ph_speed", options: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3], labels: Object.fromEntries([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3].map((n) => [n, `${n}×`])), custom: { min: 0.07, max: 16, step: 0.05, from: (v) => v, to: (n) => clampSpeed(n) } }),
       sw("speedOverride"),
       row("speedStep", "select", 0.1, { options: [0.05, 0.1, 0.25, 0.5], actions: ["speedDown", "speedUp", "speedReset"] }),
       sw("speedWheel", false, { ...NO_PHONE }),
       sw("wheelReverse", false, { ...NO_PHONE }),
       row("seekStep", "select", 10, { options: [5, 10, 15, 30, 60], labels: { 5: "5 s", 10: "10 s", 15: "15 s", 30: "30 s", 60: "60 s" }, actions: ["seekBack", "seekForward", "frameBack", "frameForward"] }),
       sw("timeRemaining", false, { ...NO_PHONE }),
-      row("whenAway", "select", device === "mac" ? "play" : "audio", { options: device === "mac" ? ["play", "audio", "saver", "pause"] : ["audio", "pause"], prefix: device === "mac" ? "wa_" : "wai_", youtube: device === "mac" ? "play" : "pause" }),
       sw("resumePositions", true),
-    ] },
-    { id: "quality", rows: [
-      sw("qualityAuto"),
+      row("whenAway", "select", device === "mac" ? "play" : "audio", { options: device === "mac" ? ["play", "audio", "saver", "pause"] : ["audio", "pause"], prefix: device === "mac" ? "wa_" : "wai_", youtube: device === "mac" ? "play" : "pause", head: "ph_auto" }),
+      sw("autoplayOff", true),
+      sw("autoplayBlockBackground", true),
+      sw("autoplayBlockForeground", false, { parent: "autoplayBlockBackground" }),
+      sw("autoplayAllowPlaylists", true, { parent: "autoplayBlockBackground" }),
+      sw("pauseOtherTabs", true),
+      sw("qualityAuto", false, { head: "g_quality" }),
       quality("qualityVideo", "hd1080", { parent: "qualityAuto" }),
       quality("qualityPlaylist", "hd720", { parent: "qualityAuto" }),
       sw("qualityFullscreen", false, { parent: "qualityAuto", ...NO_PHONE }),
@@ -63,6 +66,11 @@
       sw("codecStandardFps"),
       sw("codecAvc"),
       sw("audioMode", false, { actions: ["audio"] }),
+      sw("startUnmuted", device !== "mac", { head: "g_volume", not: ["mac"] }),
+      sw("volumeDefaultOn", false, { ...NO_PHONE, ...(device === "mac" && { head: "g_volume" }) }),
+      row("volumeDefault", "range", 50, { min: 0, max: 100, step: 1, parent: "volumeDefaultOn", ...NO_PHONE }),
+      sw("volumeWheel", false, { ...NO_PHONE }),
+      row("volumeStep", "select", 5, { options: [1, 2, 5, 10], parent: "volumeWheel", ...NO_PHONE }),
     ] },
     { id: "shorts", rows: [
       sw("hideShorts"), sw("shortsAsVideos"), sw("shortsNoLoop", true), sw("shortsHideSound"), sw("shortsAutoNext", false, { ...NO_PHONE }), sw("shortsComments", false, { ...NO_PHONE }), sw("shortsCaptions", false, { ...NO_PHONE }),
@@ -120,20 +128,6 @@
       row("controls", "set", TOOLBAR[device], { options: ACTIONS, prefix: "a_", parent: "showToolbar", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
       row("controlsBelow", "set", ["speedDown", "speedReset", "speedUp", "loop", "audio", "sleepTimer", "pip", "screenshot"], { options: ACTIONS, prefix: "a_", parent: "controlsPlacement", when: "both", ...NO_PHONE }),
       row("menuSide", "select", "auto", { options: ["auto", "above", "below"], prefix: "ms_", parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
-    ] },
-    { id: "autoplay", rows: [
-      sw("autoplayOff", true),
-      sw("autoplayBlockBackground", true),
-      sw("autoplayBlockForeground", false, { parent: "autoplayBlockBackground" }),
-      sw("autoplayAllowPlaylists", true, { parent: "autoplayBlockBackground" }),
-      sw("pauseOtherTabs", true),
-    ] },
-    { id: "volume", rows: [
-      sw("startUnmuted", device !== "mac", { not: ["mac"] }),
-      sw("volumeDefaultOn", false, { ...NO_PHONE }),
-      row("volumeDefault", "range", 50, { min: 0, max: 100, step: 1, parent: "volumeDefaultOn", ...NO_PHONE }),
-      sw("volumeWheel", false, { ...NO_PHONE }),
-      row("volumeStep", "select", 5, { options: [1, 2, 5, 10], parent: "volumeWheel", ...NO_PHONE }),
     ] },
     { id: "page", rows: [
       sw("autoDescription", false, { ...NO_PHONE }),
@@ -200,9 +194,10 @@
       row("captionPosition", "select", "default", { options: ["default", "raised", "center"], prefix: "cp_", parent: "captionStyle" }),
     ] },
     { id: "shortcuts", rows: [row("shortcuts", "shortcuts", {}, { ...NO_PHONE, recommended: { speedDown: "Alt+Minus", speedUp: "Alt+Equal", speedReset: "Alt+Digit0", seekBack: "Alt+ArrowLeft", seekForward: "Alt+ArrowRight", frameBack: "Alt+Comma", frameForward: "Alt+Period", loop: "Alt+KeyL", loopAB: "Alt+KeyB", chapterPrev: "Alt+BracketLeft", chapterNext: "Alt+BracketRight", cinema: "Alt+KeyC", miniPlayer: "Alt+KeyM", pip: "Alt+KeyP", audio: "Alt+KeyA", screenshot: "Alt+KeyS", sleepTimer: "Alt+KeyZ", copyLink: "Alt+Shift+KeyC", undoSkip: "Alt+Backspace" } })] },
-    { id: "advanced", rows: [row("presets", "presets", null, { head: "ah_presets" }), row("backup", "backup", null, { head: "ah_backup" }), row("resetAll", "reset", null, { head: "ah_reset" }), row("help", "help", null, { head: "ah_help" }), sw("debug")] },
+    { id: "quick", rows: [row("presets", "presets", null)] },
+    { id: "advanced", rows: [row("backup", "backup", null, { head: "ah_backup" }), row("resetAll", "reset", null, { head: "ah_reset" }), row("help", "help", null, { head: "ah_help" }), sw("debug")] },
   ];
-  const ORDER = ["toolbar", "playback", "page", "autoplay", "cleanup", "shorts", "feeds", "player", "access", "volume", "theme", "quality", "shortcuts", "ads", "power", "creator", "advanced"];
+  const ORDER = ["quick", "toolbar", "playback", "ads", "shorts", "cleanup", "feeds", "page", "player", "access", "theme", "shortcuts", "power", "creator", "advanced"];
   SCHEMA.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
   const DEFAULTS = Object.fromEntries(SCHEMA.flatMap((g) => g.rows).map((r) => [r.key, r.def]));

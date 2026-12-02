@@ -22,9 +22,6 @@
   "g_quality": {
     "message": "Quality"
   },
-  "g_autoplay": {
-    "message": "Autoplay"
-  },
   "g_player": {
     "message": "Player"
   },
@@ -1713,10 +1710,7 @@
     "message": "Confirm"
   },
   "gd_playback": {
-    "message": "Speed, seeking and resume"
-  },
-  "gd_quality": {
-    "message": "Resolution, frame rate and audio-only mode"
+    "message": "Speed, background play, autoplay, quality and volume"
   },
   "gd_shorts": {
     "message": "Hide Shorts or play them as normal videos"
@@ -1735,12 +1729,6 @@
   },
   "gd_toolbar": {
     "message": "Which buttons appear and where"
-  },
-  "gd_autoplay": {
-    "message": "Autoplay and one tab playing at a time"
-  },
-  "gd_volume": {
-    "message": "Default volume and scroll control"
   },
   "gd_page": {
     "message": "Description, comments and links"
@@ -1761,7 +1749,7 @@
     "message": "Keyboard keys for every action"
   },
   "gd_advanced": {
-    "message": "Presets, backup, reset and support"
+    "message": "Backup, reset and support"
   },
   "lb_save": {
     "message": "Save image",
@@ -1942,9 +1930,6 @@
   "ch_lists": {
     "message": "Lists and layout"
   },
-  "ah_presets": {
-    "message": "Presets"
-  },
   "ah_backup": {
     "message": "Backup"
   },
@@ -1995,5 +1980,17 @@
   },
   "h_week": {
     "message": "This week"
+  },
+  "g_quick": {
+    "message": "Quick setup"
+  },
+  "gd_quick": {
+    "message": "One tap sets everything up; change details below"
+  },
+  "ph_speed": {
+    "message": "Speed and seeking"
+  },
+  "ph_auto": {
+    "message": "Background and autoplay"
   }
 }

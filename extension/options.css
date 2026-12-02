@@ -83,6 +83,8 @@ button:active, .seg button:active { transform: scale(0.97); }
   .head .tile svg { width: 18px; height: 18px; }
   .head::after { content: "›"; color: var(--muted); font-size: 22px; transition: transform 0.2s; }
   .block.open .head::after, .searching .head::after { transform: rotate(90deg); }
+  .pinned .head { cursor: default; }
+  .pinned .head::after { content: none; }
   .block > section { display: none; margin-top: 8px; }
   .block.open > section, .searching .block > section { display: block; }
   .group { box-shadow: none; }

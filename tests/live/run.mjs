@@ -26,7 +26,7 @@ try {
     const yt = await openOptions();
     const nav = await q(`return [...document.querySelectorAll('#nav a')].map((a) => a.getAttribute('href')).join(' ')`);
     const gate = await execAsync(s, `const done = arguments[0]; ytx.load().then((a) => ytx.save({ chapterMaker: true }).then((b) => ytx.save({ chapterMaker: false, controls: a.controls }).then(() => done({ before: a.controls.includes('chapters'), after: b.controls.includes('chapters') }))));`);
-    check("options", /#ads #power #creator #advanced/.test(nav) && !gate.before && gate.after, { nav: nav.split(" ").length, gate });
+    check("options", /^#quick #toolbar #playback #ads .*#power #creator #advanced$/.test(nav) && !gate.before && gate.after, { nav: nav.split(" ").length, gate });
     await closeWindow(s); await switchTo(s, yt);
   }
   await set({ exactStats: true, velocityBadge: true, factsPanel: true, findPanels: true, commentTriage: true, loopExtras: true, thumbViewer: true, chapterMaker: true, commentsBeside: true, hideRelated: true, controlsPlacement: "both", hideAiVideos: true, channelVideosTab: true, channelTracker: true, trackedChannels: "@mrbeast", chatTidy: ["avatars", "badges", "emojiOnly", "liveMode"], chatFilter: "all", timestampPreview: true, thumbTest: true, whenAway: "saver", resumePositions: false });
