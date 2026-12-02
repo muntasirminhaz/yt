@@ -65,7 +65,7 @@ header p, .private {
     counter-reset: step;
 }
 
-.steps li {
+.steps > li {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -75,14 +75,14 @@ header p, .private {
     background: var(--card);
 }
 
-.steps b {
+.steps > li > b {
     display: flex;
     align-items: center;
     gap: 10px;
     font: -apple-system-headline;
 }
 
-.steps b::before {
+.steps > li > b::before {
     counter-increment: step;
     content: counter(step);
     display: grid;
@@ -114,6 +114,93 @@ header p, .private {
     background: var(--accent);
     color: #fff;
     font: -apple-system-body;
+    font-weight: 600;
+}
+
+.steps strong {
+    color: CanvasText;
+}
+
+.steps ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding-left: 54px;
+    color: var(--muted);
+}
+
+.demo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: stretch;
+    margin: 4px 0 4px 36px;
+    padding: 12px;
+    border-radius: 12px;
+    background: Canvas;
+    box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+    font: -apple-system-footnote;
+}
+
+body.platform-ios .demo {
+    flex-direction: column-reverse;
+}
+
+.demo .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: var(--card);
+}
+
+.demo .address {
+    flex: 1;
+    text-align: center;
+    color: var(--muted);
+}
+
+.demo .key {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.demo .key svg {
+    width: 16px;
+    height: 16px;
+}
+
+.demo .pop {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.demo .ask {
+    font-weight: 600;
+}
+
+.demo .choice {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--card);
+    text-align: center;
+}
+
+.demo .choice.yes {
+    background: var(--accent);
+    color: #fff;
     font-weight: 600;
 }
 
