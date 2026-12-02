@@ -9,7 +9,7 @@ State: code and documents are ready for a first submission. What remains is the 
 | A1 | Skip video ads and Hide promoted videos on by default | Decided: stay on. Disclosed in the review notes. Remains the likeliest review question | `.atlas/research/2026-12-02-app-store-page.md` section 9 |
 | A2 | Background play on by default on iPhone and iPad | Decided: stays on. Disclosed in the review notes | Same |
 | A3 | Transcript | Decided and done: only "Open the transcript" ships; Copy transcript removed. Privacy mode and the cookies permission no longer exist | `.atlas/runbooks/review-notes.md` |
-| A4 | Logo | Done 2026-12-03: Dial B, navy and gold, on every target. Icon Composer document `Shared (App)/AppIcon.icon` built into both apps; competitor side-by-side passed; favicon live. Left: owner look at the glass rendering on iPhone and Mac | `.atlas/knowledge/brand/commander-logo/README.md` |
+| A4 | Logo | Done 2026-12-03: Dial B, navy and gold, on every target. Icon Composer document `Shared (App)/AppIcon.icon` built into both apps; competitor side-by-side passed; favicon live. Owner approved the look on iPhone and Mac | `.atlas/knowledge/brand/commander-logo/README.md` |
 | A5 | iPad | Ships on the strength of the iPhone and Mac tests; no iPad pass. Welcome screen has its own iPad variant since 2026-12-03, unseen on a device | `.atlas/runbooks/device-test-checklist.md` |
 
 ## B. Fixes
@@ -22,7 +22,7 @@ State: code and documents are ready for a first submission. What remains is the 
 | B4 | Notes for App Review | Rewritten for today's defaults and settings groups: `.atlas/runbooks/review-notes.md` |
 | B5 | Old listing runbook | Deleted; the store page document is the single source |
 | B6 | Description bullets true per device | Mini player bullet corrected to "Mac and iPad". Screenshot on iPhone not verified on the device |
-| B7 | Release build | Rebuilt 2026-12-03 with the new icon for Mac and iPhone; installed on the iPhone, owner check pending. The Mac live suite last ran against the 2026-12-02 build (18 of 18) |
+| B7 | Release build | Rebuilt 2026-12-03 with the new icon for Mac and iPhone; installed on the iPhone. Owner check passed 2026-12-03 from screenshots: icon, Safari menu icon, settings page and welcome screen, light and dark, iPhone and Mac. The Mac live suite last ran against the 2026-12-02 build (18 of 18) |
 | B8 | "ai" live check | Passed on this run (it depends on what YouTube's search returns); the check now lists the titles it leaves visible |
 | B9 | Toolbar icon as PNG | Done 2026-12-03: PNG 16, 19, 32, 38, 48, 72 |
 | B10 | Temporary features | Only one exists: Troubleshooting mode (Copy page info button and console logging). Off by default, behind a switch in Advanced |
@@ -43,7 +43,7 @@ State: code and documents are ready for a first submission. What remains is the 
 
 ## Order
 
-1. Owner: quick check of the Release build on the iPhone.
+1. Done: owner check of the Release build.
 2. C1 and C2 (can start now).
 3. C6 screenshots, then C3 to C5.
 4. C7 to C9.
