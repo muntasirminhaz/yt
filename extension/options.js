@@ -32,7 +32,7 @@ const tile = (id) => {
 const settings = await load();
 const name = t("extension_name");
 document.title = name;
-document.getElementById("brand").textContent = name;
+document.getElementById("brand").textContent = t("h_brand");
 document.getElementById("search").placeholder = t("o_search");
 document.getElementById("back").querySelector("span").textContent = t("o_back");
 document.documentElement.dataset.device = device;

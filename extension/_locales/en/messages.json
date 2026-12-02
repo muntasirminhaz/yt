@@ -584,7 +584,7 @@
     "message": "Support"
   },
   "h_title": {
-    "message": "Controls for YouTube"
+    "message": "Over 100 controls for playback, ads, Shorts and a cleaner page"
   },
   "h_private": {
     "message": "Private: nothing you watch or do leaves this device."
@@ -1992,5 +1992,8 @@
   },
   "ph_auto": {
     "message": "Background and autoplay"
+  },
+  "h_brand": {
+    "message": "Commander for YouTube"
   }
 }
