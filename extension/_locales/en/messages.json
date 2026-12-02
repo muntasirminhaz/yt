@@ -885,7 +885,7 @@
     "message": "Keep original titles"
   },
   "n_noTranslate": {
-    "message": "Undoes YouTube's automatic title translation on the watch page."
+    "message": "Undoes YouTube’s automatic title translation on the watch page."
   },
   "s_hideMixes": {
     "message": "Hide Mixes"
@@ -1960,5 +1960,17 @@
   },
   "as_thumbnail": {
     "message": "Thumbnail"
+  },
+  "s_shortsNoLoop": {
+    "message": "Stop Shorts from repeating"
+  },
+  "n_shortsNoLoop": {
+    "message": "A Short plays once and then pauses. Tap it to play it again."
+  },
+  "s_shortsHideSound": {
+    "message": "Hide the sound button on Shorts"
+  },
+  "n_shortsHideSound": {
+    "message": "The small square picture under Share that opens other videos using the same sound."
   }
 }

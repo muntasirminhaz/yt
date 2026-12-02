@@ -62,9 +62,26 @@
     advance(ctx, v.ended ? "ended" : "wrap");
   };
 
+  // note: stopping a Short works on the playing video element itself, so it needs no page markup; a Short under 1.5 seconds is left alone because the pause would land before anything is seen
+  let held = null;
+  const noLoop = () => { const s = ytx.ctx.settings; return s.enabled && s.shortsNoLoop && !(s.shortsAutoNext && !ytx.ctx.mobile) && location.pathname.startsWith("/shorts/"); };
+  const onShortTime = (e) => {
+    const v = e.target;
+    if (!noLoop() || !(v instanceof HTMLVideoElement) || v.paused || !(v.duration > 1.5)) return;
+    if (v.loop) v.loop = false;
+    if (v.duration - v.currentTime < 0.35) { held = v; v.pause(); }
+  };
+  const onShortPlay = (e) => {
+    if (e.target !== held) return;
+    held = null;
+    if (noLoop() && e.target.duration - e.target.currentTime < 0.6) e.target.currentTime = 0;
+  };
+
   ytx.register({
     id: "shorts",
-    apply(ctx) {
+    apply(ctx, reason) {
+      if (reason === "boot") { document.addEventListener("timeupdate", onShortTime, true); document.addEventListener("play", onShortPlay, true); }
+      document.documentElement.classList.toggle("ytx-shortshidesound", Boolean(ctx.settings.enabled && ctx.settings.shortsHideSound));
       const on = ctx.settings.enabled && ctx.shorts && !ctx.mobile;
       if (on && !state.timer) { state.timer = setInterval(() => tick(ctx), 250); ytx.log("shorts: watching"); }
       if (!on && state.timer) { clearInterval(state.timer); Object.assign(state, { timer: 0, id: null, nearEnd: false, last: 0, commentsFor: null, captionsFor: null }); }

@@ -89,11 +89,12 @@
 
   const untranslate = async (ctx) => {
     const id = ctx.videoId;
-    if (!id || ctx.mobile || !ctx.settings.noTranslate) return;
+    if (!id || !ctx.settings.noTranslate) return;
     const data = await ctx.call("videoData");
     if (!data?.title || ctx.videoId !== id) return;
-    for (let i = 0; i < 10 && !document.querySelector("ytd-watch-metadata h1"); i++) await new Promise((r) => setTimeout(r, 400));
-    const el = document.querySelector("ytd-watch-metadata h1 yt-formatted-string, ytd-watch-metadata h1");
+    const TITLE = ctx.mobile ? ".ytVideoMetadataViewModelTitle" : "ytd-watch-metadata h1";
+    for (let i = 0; i < 10 && !document.querySelector(TITLE); i++) await new Promise((r) => setTimeout(r, 400));
+    const el = document.querySelector(ctx.mobile ? `${TITLE} span, ${TITLE}` : `${TITLE} yt-formatted-string, ${TITLE}`);
     if (el && el.textContent.trim() !== data.title.trim()) { ytx.log("title restored", { shown: el.textContent.trim(), original: data.title }); el.textContent = data.title; }
   };
 

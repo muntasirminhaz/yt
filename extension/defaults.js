@@ -71,7 +71,7 @@
       sw("hideEndScreens"), sw("hideEndWall"), sw("hideCards"), sw("hideMoreVideos"), sw("hideNotifications"),
     ] },
     { id: "shorts", rows: [
-      sw("hideShorts"), sw("shortsAsVideos"), sw("shortsAutoNext", false, { ...NO_PHONE }), sw("shortsComments", false, { ...NO_PHONE }), sw("shortsCaptions", false, { ...NO_PHONE }),
+      sw("hideShorts"), sw("shortsAsVideos"), sw("shortsNoLoop", true), sw("shortsHideSound"), sw("shortsAutoNext", false, { ...NO_PHONE }), sw("shortsComments", false, { ...NO_PHONE }), sw("shortsCaptions", false, { ...NO_PHONE }),
       row("shortsSpeed", "select", "same", { options: ["same", "1", "1.25", "1.5", "1.75", "2"], labels: { 1: "1×", 1.25: "1.25×", 1.5: "1.5×", 1.75: "1.75×", 2: "2×" } }),
     ] },
     { id: "cleanup", rows: [
@@ -146,7 +146,7 @@
       sw("autoAsk", false, { ...NO_PHONE }),
       sw("emailCopy", false, { ...NO_PHONE }),
       sw("linksNewTab"),
-      sw("noTranslate", false, { ...NO_PHONE }),
+      sw("noTranslate"),
       sw("stripTracking", true),
       sw("rydEnabled", false, { origins: ["https://returnyoutubedislikeapi.com/*"], link: "https://returnyoutubedislike.com/" }),
       sw("rydBar", true, { parent: "rydEnabled" }),
@@ -215,7 +215,7 @@
   });
 
   const PRESETS = {
-    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedReset", "speedUp", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"], ...(device === "iphone" ? { feedLayout: "list", controls: [...TOOLBAR.iphone, "loopAB"] } : {}) },
+    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, shortsHideSound: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedReset", "speedUp", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"], ...(device === "iphone" ? { feedLayout: "list", controls: [...TOOLBAR.iphone, "loopAB"] } : {}) },
   };
   const recommended = () => ({ ...DEFAULTS, ...Object.fromEntries(SCHEMA.flatMap((g) => g.rows).filter((r) => r.key in DEFAULTS).map((r) => [r.key, r.recommended ?? PRESETS.recommended[r.key] ?? DEFAULTS[r.key]])) });
   const formatTime = (sec) => {

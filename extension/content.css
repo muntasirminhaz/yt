@@ -222,3 +222,4 @@ html.ytx-hidevoicesearch .ytSearchboxComponentVoiceSearchWrapper, html.ytx-hidev
 html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupMetadataViewModelMenuButton { margin-right: 0 !important; }
 html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelContentImage :has(yt-thumbnail-view-model), html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelContentImage yt-thumbnail-view-model { box-sizing: border-box; width: 100% !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }
 .watch-below-the-player:has(> .ytx-bar)::before, .watch-below-the-player:has(> .ytx-bar)::after { display: none !important; }
+html.ytx-shortshidesound pivot-button-view-model, html.ytx-shortshidesound [class*="PivotButton"] { display: none !important; }
