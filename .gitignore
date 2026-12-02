@@ -57,3 +57,5 @@ AuthKey_*.p8
 
 # Store screenshots gathered by research agents (hundreds of MB); kept on disk only
 .atlas/research/store-images/
+
+.atlas/knowledge/store/screenshots/*/raw/
