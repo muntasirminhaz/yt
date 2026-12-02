@@ -97,7 +97,7 @@ browser.storage.local.get("watchStats").then(({ watchStats = {} }) => {
   if (week > 60) stats.append(el("span", { className: "pill", textContent: `${t("h_today")} ${fmt(watchStats[day] ?? 0)}` }), el("span", { className: "pill", textContent: `${t("h_week")} ${fmt(week)}` }));
 });
 const header = document.getElementById("top");
-header.querySelector("div").append(el("p", { className: "lead", textContent: t("h_title") }), el("p", { textContent: t("h_private") }));
+header.querySelector("div").append(el("p", { className: "lead", textContent: t("h_title") }));
 header.append(stats);
 const copyMail = el("button", { type: "button", className: "plain", textContent: t("sp_copy") });
 copyMail.addEventListener("click", () => navigator.clipboard.writeText(supportEmail).then(() => notify(t("h_copied"))));
