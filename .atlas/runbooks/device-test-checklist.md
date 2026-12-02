@@ -44,3 +44,5 @@ Existing installs keep a stored toolbar: use Settings › Reset (or tick the but
 6. Background play and Audio mode still work as in the earlier rounds (one leave-and-return each).
 
 Owner results 2026-12-02 (iPhone): speed chips pass, Background play pass. Failed and changed: Compact list sat against the left edge on the watch page (padding moved to the card); Loop a section panel opened behind the list (the chip row scrolls inside the bar now, the panel is outside it); Audio mode kept buffering until Safari was closed (picture is now switched off only after 144p is playing, with a six second hand-back). All three need a retest on the phone.
+
+Owner results 2026-12-02 (iPhone, later builds): Audio mode passed on three videos; Loop a section panel passed; Compact list and Grid passed on Home after rules for the Home card type; Appearance hide switches, Hide comments, Hide player overlays and Hide Share/Clip passed. Changed and awaiting a look: Hide voice search on the mobile site, Mix card alignment, narrower three-dot button, previews off by default, Hide Community posts on mobile. Untested on iPhone: Hide AI features.
