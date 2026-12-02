@@ -76,8 +76,8 @@
     ] },
     { id: "cleanup", rows: [
       sw("hideHomeFeed"), sw("hideThumbnails"), sw("hideViews"), sw("hideChips"),
-      sw("hideGuide"), sw("hideNavExplore"), sw("hideNavYou"), sw("hideNavMore"),
-      sw("hideCreate"), sw("hideVoiceSearch"), sw("hidePlayables"), sw("hideAi"), sw("hideAppPromo", true, { not: ["mac"] }),
+      sw("hideGuide"), sw("hideNavExplore", false, { ...NO_PHONE }), sw("hideNavYou", false, { ...NO_PHONE }), sw("hideNavMore", false, { ...NO_PHONE }),
+      sw("hideCreate", false, { ...NO_PHONE }), sw("hideVoiceSearch"), sw("hidePlayables"), sw("hideAi"), sw("hideAppPromo", true, { not: ["mac"] }),
       row("gridColumns", "select", "auto", { options: ["auto", 3, 4, 5, 6], labels: { 3: "3", 4: "4", 5: "5", 6: "6" }, ...NO_PHONE }),
       row("feedLayout", "select", "standard", { options: ["standard", "list", "grid"], prefix: "fl_", not: ["mac", "ipad"] }),
     ] },
@@ -96,7 +96,7 @@
       sw("hidePosts"),
       sw("hideSearchShelves"),
       row("feedPreviews", "select", "off", { options: ["allow", "sound", "muted", "off"], prefix: "pv_" }),
-      sw("previewCaptionsOff"),
+      sw("previewCaptionsOff", false, { ...NO_PHONE }),
     ] },
     { id: "ads", rows: [
       sw("hidePromoted"),
@@ -115,7 +115,7 @@
       sw("controlsAlwaysVisible", false, { ...NO_PHONE }),
       sw("tabFullscreen", false, { ...NO_PHONE }),
       sw("hideOverlays"),
-      sw("hideAmbient"),
+      sw("hideAmbient", false, { ...NO_PHONE }),
       row("screenshotTo", "select", "file", { options: ["file", "clipboard"], actions: ["screenshot"] }),
     ] },
     { id: "toolbar", rows: [
