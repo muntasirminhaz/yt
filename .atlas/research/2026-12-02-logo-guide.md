@@ -1,6 +1,6 @@
 # Logo guide: Commander for YouTube (2026-12-02)
 
-Status: proposal. Nothing is drawn yet. Raw research with every source: `.atlas/research/2026-12-02-logo-sources.md`.
+Status: pending (owner, 2026-12-02). Proposal only; nothing is drawn and the current icon stays until the owner returns to this. Raw research with every source: `.atlas/research/2026-12-02-logo-sources.md`.
 
 ## 1. What is wrong with the current logo
 
@@ -75,6 +75,6 @@ The full mark has three details in 16 px (stroke, opening, gap), which is too ma
 - Claims that icon colour lifts store conversion by 2 to 30% come from vendor blogs only.
 - YouTube's exact red hex values could not be confirmed from its brand site.
 
-## Next step
+## Next step (when the owner picks this up)
 
-I draw three variants of this mark as SVG (thicker or thinner ring, triangle inside or bridging the opening), put them on a contact sheet, and you pick one.
+Three variants of the mark as SVG (thicker or thinner ring, triangle inside or bridging the opening) on a contact sheet, for the owner to pick one.

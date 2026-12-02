@@ -7,7 +7,8 @@ Status: proposal for the owner to approve or edit. Facts were read from Apple an
 | Item | Recommendation |
 | --- | --- |
 | Name | Commander for YouTube (21 of 30 characters) |
-| Subtitle | "Playback controls for Safari" (28 of 30) |
+| Subtitle | "Playback controls for Safari" (28 of 30); decided 2026-12-02 |
+| Price | Free; decided 2026-12-02 |
 | Category | Utilities, secondary Productivity |
 | Age rating | 4+ |
 | Privacy label | Data Not Collected (one open point, section 8) |
@@ -21,7 +22,7 @@ Status: proposal for the owner to approve or edit. Facts were read from Apple an
 | --- | --- | --- |
 | Name | 30 | Commander for YouTube |
 | Subtitle | 30 | Playback controls for Safari |
-| Subtitle, bolder alternative | 30 | Speed, background play, tidy (28). More search pull, more review risk: background play is a paid YouTube Premium benefit |
+| Subtitle, rejected alternative | 30 | Speed, background play, tidy. Dropped: background play is a paid YouTube Premium benefit, so it carries more review risk |
 | Promotional text | 170 | Speed stepper, background listening, loop, sleep timer and a cleaner page for YouTube in Safari. No account, no tracking, nothing leaves your device. (149) |
 | Keywords | 100 bytes | `speed,shorts,background,audio,sponsor,skip,ads,dislike,loop,pip,sleep,timer,captions,hide,extension` (99) |
 | Copyright | | 2026 followed by the seller name on the developer account |
@@ -125,7 +126,7 @@ If added later: 15 to 30 seconds, 886 x 1920 (iPhone), 1200 x 1600 (iPad), 1920 
 | Secondary | Productivity | 1 of 4 uses it; Photo & Video does not describe playback control |
 | Safari Extensions category | Check in App Store Connect | Apple shows an Extensions section; whether we select it or Apple assigns it is unverified |
 | Age rating | 4+ | The app itself has no browser, chat or ads; all four comparable extensions are 4+ |
-| Price | Owner decision | Comparable extensions: free, $0.99, $1.99, $2.99. The extension itself may not contain purchases or marketing |
+| Price | Free (decided 2026-12-02) | No purchases anywhere; the extension itself may not contain purchases or marketing |
 
 ## 8. Privacy and required links
 
@@ -161,9 +162,12 @@ If added later: 15 to 30 seconds, 886 x 1920 (iPhone), 1200 x 1600 (iPad), 1920 
 | Creative assets (iOS 27 and later) | Optional image or video for the search result and page header, submitted without a new version |
 | Ratings prompt | At most 3 prompts a year; the average rating shows in search |
 
-## 12. Decisions needed from the owner
+## 12. Decisions
 
-1. Subtitle: safe ("Playback controls for Safari") or bolder ("Speed, background play, tidy").
-2. Price.
-3. Which video plays in the screenshots (own upload or an openly licensed one).
-4. Confirm that SponsorBlock and dislike counts send only the video ID before the review notes say so.
+| Item | State |
+| --- | --- |
+| Subtitle | Decided: "Playback controls for Safari" |
+| Price | Decided: free |
+| Logo | Pending; the owner will come back to it. The current icon stays until then |
+| Video shown in the screenshots | Open. This means the YouTube video visible in the player inside each still screenshot, not a screen recording. It must be the owner's own upload or an openly licensed video |
+| SponsorBlock and dislike counts send only the video ID | Open: confirm in the code before the review notes say so |
