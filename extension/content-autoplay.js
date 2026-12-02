@@ -18,7 +18,7 @@
     if (shouldBlock(ctx)) {
       state.blockedFor = location.href;
       ytx.log("autoplay blocked", { hidden: document.hidden });
-      ctx.video.pause();
+      ytx.pause(ctx.video);
       ctx.call("cue");
       return;
     }
@@ -33,7 +33,7 @@
   ytx.register({
     id: "autoplay",
     apply(ctx, reason) {
-      if (reason === "boot") browser.runtime.onMessage.addListener((msg) => { if (msg.type === "pauseOthers" && ctx.video && !ctx.video.paused) ctx.video.pause(); });
+      if (reason === "boot") browser.runtime.onMessage.addListener((msg) => { if (msg.type === "pauseOthers" && ctx.video && !ctx.video.paused) ytx.pause(ctx.video); });
       if (!ctx.settings.enabled) return;
       if (ctx.settings.autoplayOff && ctx.watch) setTimeout(() => autonavOff(ctx), 500);
       const video = ctx.video;

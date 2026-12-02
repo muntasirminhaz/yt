@@ -52,6 +52,8 @@
       if (fn) fn();
     },
   };
+  // note: on iPhone and iPad the page script restarts a video that pauses in the background unless told the pause is meant; every pause Commander makes goes through here
+  ytx.pause = (video) => { document.dispatchEvent(new CustomEvent("ytx:hold")); video?.pause(); };
   const log = (...args) => { if (ctx.settings.debug) console.debug("[ytx]", ...args); };
   ytx.saveFile = (file) => {
     if (ytx.device !== "mac" && navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file] }).catch((err) => console.warn("[ytx] share", err)); return; }

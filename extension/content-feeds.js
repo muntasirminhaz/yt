@@ -45,7 +45,11 @@
   let previews = "allow";
   let previewStart = 0;
   const holdPreview = (v, type) => {
-    if (previews === "off" && !v.paused) v.pause();
+    if (previews === "off" && !v.paused) {
+      // note: the phone's Home preview is the main player borrowed for a moment; pausing at once also paused the video being opened, so the pause waits and only lands if the video is still a preview
+      if (!v.matches("ytm-video-preview video")) v.pause();
+      else setTimeout(() => { if (previews === "off" && v.isConnected && v.matches("ytm-video-preview video") && !v.paused && location.pathname !== "/watch") ytx.pause(v); }, 500);
+    }
     else if (previews === "muted" && !v.muted) v.muted = true;
     else if (previews === "sound") {
       if (type === "play" || type === "playing") previewStart = performance.now();

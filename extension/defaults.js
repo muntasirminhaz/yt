@@ -215,7 +215,7 @@
   });
 
   const PRESETS = {
-    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, shortsHideSound: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedReset", "speedUp", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"], ...(device === "iphone" ? { feedLayout: "list" } : {}) },
+    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, shortsHideSound: true, ...(device === "iphone" ? { feedLayout: "list" } : {}) },
     focus: { hideShorts: true, hideHomeFeed: true, hideRelated: true, hideComments: true, hideEndScreens: true, hideEndWall: true, hideMoreVideos: true, hideChips: true, hideNotifications: true },
     saver: { feedPreviews: "off", qualityAuto: true, qualityVideo: "large", qualityPlaylist: "large", autoplayOff: true, autoplayBlockBackground: true, ...(device === "mac" ? { whenAway: "saver" } : {}) },
   };

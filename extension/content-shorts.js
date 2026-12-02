@@ -69,7 +69,7 @@
     const v = e.target;
     if (!noLoop() || !(v instanceof HTMLVideoElement) || v.paused || !(v.duration > 1.5)) return;
     if (v.loop) v.loop = false;
-    if (v.duration - v.currentTime < 0.35) { held = v; v.pause(); }
+    if (v.duration - v.currentTime < 0.35) { held = v; ytx.pause(v); }
   };
   const onShortPlay = (e) => {
     if (e.target !== held) return;

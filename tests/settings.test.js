@@ -61,7 +61,7 @@ test("shortcut combos need a modifier or F-key and render as Mac glyphs", () => 
 
 test("presets only touch known settings", () => {
   for (const [name, preset] of Object.entries(globalThis.ytx.PRESETS)) for (const key of Object.keys(preset)) assert.ok(key in DEFAULTS, `${name}.${key}`);
-  for (const a of globalThis.ytx.PRESETS.recommended.controlsBelow) assert.ok(ACTIONS.includes(a), `recommended ${a}`);
+  assert.equal(globalThis.ytx.PRESETS.recommended.controlsPlacement, undefined);
 });
 
 test("reload entries name real settings or actions", () => {

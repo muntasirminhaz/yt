@@ -11,7 +11,7 @@
     clearTimeout(state.sleepTimer);
     if (!next) { state.sleep = null; ytx.hud(t("h_sleep_off")); return; }
     state.sleep = { minutes: next, at: Date.now() + next * 60000 };
-    state.sleepTimer = setTimeout(() => { ctx.video?.pause(); state.sleep = null; ytx.hud(t("h_sleep_done")); ytx.refreshUi?.(); }, next * 60000);
+    state.sleepTimer = setTimeout(() => { ytx.pause(ctx.video); state.sleep = null; ytx.hud(t("h_sleep_done")); ytx.refreshUi?.(); }, next * 60000);
     ytx.hud(`${t("h_sleep_in")} ${next} min`);
   };
   const trackStats = (v) => {
@@ -139,7 +139,7 @@
       if (reason === "settings" && ctx.changed.has("speedDefault")) setSpeed(ctx, ctx.settings.speedDefault);
       if (reason === "settings" && ctx.changed.has("timeRemaining")) onTime(ctx);
       if (reason === "boot") {
-        window.addEventListener("blur", () => { if (ctx.settings.enabled && ctx.settings.pauseOnBlur && ctx.video && !ctx.video.paused) { ctx.video.pause(); state.pausedByBlur = true; } });
+        window.addEventListener("blur", () => { if (ctx.settings.enabled && ctx.settings.pauseOnBlur && ctx.video && !ctx.video.paused) { ytx.pause(ctx.video); state.pausedByBlur = true; } });
         window.addEventListener("focus", () => { if (state.pausedByBlur && ctx.video?.paused) ctx.video.play().catch(() => {}); state.pausedByBlur = false; });
       }
     },
