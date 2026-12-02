@@ -50,3 +50,13 @@ Owner results 2026-12-02 (iPhone, later builds): Audio mode passed on three vide
 Owner results 2026-12-02 (iPhone, final toolbar and layout round): passed: Hide voice search, previews off, Hide Community posts, narrower three-dot button, toolbar gap, straight edge under the player. Hide AI features passed. Still failing: Mix card sits inset from the other cards in Compact list and Grid (two guessed fixes did not match; needs the card's markup from the phone). iPad untested (no device).
 
 Owner results 2026-12-02 (iPhone, Shorts): Stop Shorts from repeating passed; Hide the sound button on Shorts passed; Mix card margin fix installed, not yet confirmed. Open: Sort comments by newest on iPhone (needs the comments panel markup from the phone); Keep original titles on iPhone (needs a video with a translated title to observe). The phone currently runs a build with the temporary Copy page info button.
+
+## Round after the settings page restructure (2026-12-02, iPhone, owner)
+
+1. Settings: no footer; header shows the name, two short lines and two watch-time pills; groups run Toolbar, Playback, Watch page, Autoplay, Clean up ... Advanced.
+2. Clean up holds the old Appearance switches under four subheadings; Captions holds Captions on, language and styling.
+3. Advanced: Presets (Recommended, Focus, Data saver, Plain YouTube), each showing "Changes N settings. Tap again" before it applies; Backup; Reset; Support and Troubleshooting mode.
+4. Plain YouTube removes the toolbar and every change; Recommended brings them back.
+5. Toolbar under the video: `−  1×  +` as text, Audio, Loop and Sleep as round icons; Toolbar › Show names on the buttons switches to words.
+6. Troubleshooting mode on: a blue Copy page info button appears on YouTube pages and says Copied when tapped.
+7. Playables are hidden by default.

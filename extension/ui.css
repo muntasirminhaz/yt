@@ -78,7 +78,7 @@ button.plain { background: transparent; color: var(--tint); padding: 8px 0; }
 .key { min-width: 64px; padding: 4px 10px; border-radius: 7px; background: var(--seg); color: var(--text); font: inherit; font-family: ui-monospace, -apple-system, monospace; }
 .key.empty { color: var(--muted); font-family: inherit; }
 .key.recording { background: var(--tint); color: #fff; }
-.backup { display: flex; flex-wrap: wrap; gap: 8px; }
+.backup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .backup button { background: var(--seg); color: var(--text); }
 .backup button.danger { color: #ff3b30; }
 .backup button.armed { background: #ff3b30; color: #fff; }

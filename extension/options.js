@@ -1,10 +1,9 @@
-const { SCHEMA, DEFAULTS, RELOAD, ACTIONS, NEEDS, t, el, button, renderRow, reveal, load, watch, save, PRESETS, device } = globalThis.ytx;
+const { SCHEMA, DEFAULTS, RELOAD, ACTIONS, NEEDS, t, el, button, renderRow, reveal, load, watch, save, PRESETS, device, neutral } = globalThis.ytx;
 const NS = "http://www.w3.org/2000/svg";
 const ICONS = {
   support: ["#34c759", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5", "M12 17h.01"],
   playback: ["#0a84ff", "M7 4l12 8-12 8z"],
   quality: ["#af52de", "M3 5h18v12H3z", "M8 21h8", "M8 9h3v4H8zM13 9h3v4h-3z"],
-  appearance: ["#ff2d55", "M3 3l18 18", "M10.6 10.6a2 2 0 0 0 2.8 2.8", "M9.9 5.2A10 10 0 0 1 12 5c5 0 9 4 10 7a11 11 0 0 1-2.2 3.4", "M6.6 6.6A11 11 0 0 0 2 12c1 3 5 7 10 7a10 10 0 0 0 4.5-1"],
   cleanup: ["#ff9500", "M4 20l5-5", "M14 4l6 6-8 8-6-6z", "M10 8l6 6"],
   feeds: ["#30b0c7", "M4 5h16M4 10h16M4 15h10", "M17 14l2 2 4-4"],
   shorts: ["#ff9500", "M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "M10 9l5 3-5 3z"],
@@ -63,13 +62,12 @@ const openBlock = (id, open = !blocks[id].classList.contains("open")) => {
   blocks[id].querySelector(".head").setAttribute("aria-expanded", String(open));
 };
 const entry = (id) => el("a", { href: "#" + id }, [tile(id), el("span", { textContent: t("g_" + id) })]);
-const neutral = (row) => (row.type === "switch" ? false : row.type === "set" ? [] : row.type === "shortcuts" ? {} : row.type === "text" || row.type === "textarea" ? "" : DEFAULTS[row.key]);
 const apply = async (g, pick) => { await save(Object.fromEntries(g.rows.map((row) => [row.key, pick(row)]))); saved(g.rows.some((row) => RELOAD.has(row.key))); };
 const actions = (g) => el("div", { className: "row stack" }, [
   el("span", { className: "text" }, [el("span", { className: "label", textContent: t("d_label") }), el("span", { className: "note", textContent: t("d_note") })]),
   el("div", { className: "backup" }, [button(t("d_youtube"), () => apply(g, neutral)), button(t("d_recommended"), () => apply(g, (row) => row.recommended ?? PRESETS.recommended[row.key] ?? DEFAULTS[row.key]))]),
 ]);
-const render = (g, s) => [...g.rows.map((row) => renderRow(row, s)), ...(g.id === "advanced" ? [] : [actions(g)])];
+const render = (g, s) => [...g.rows.flatMap((row) => [...(row.head ? [el("h3", { className: "sub", textContent: t(row.head) })] : []), renderRow(row, s)]), ...(g.id === "advanced" ? [] : [actions(g)])];
 for (const g of groups) {
   nav.append(entry(g.id));
   sections[g.id] = el("section", { className: "group" }, render(g, settings));
@@ -79,7 +77,6 @@ for (const g of groups) {
   blocks[g.id] = el("div", { className: "block" }, [el("h2", {}, [head]), sections[g.id]]);
   main.append(blocks[g.id]);
 }
-nav.append(entry("support"));
 reveal(main, settings);
 watch((next) => {
   const full = { ...DEFAULTS, ...next };
@@ -99,21 +96,16 @@ main.addEventListener("change", (e) => saved(RELOAD.has(e.target.closest(".row")
 
 const manifest = browser.runtime.getManifest();
 const supportEmail = t("support_email");
-const stats = el("p", { className: "note more" });
+const stats = el("p", { className: "pills" });
 browser.storage.local.get("watchStats").then(({ watchStats = {} }) => {
   const day = new Date().toISOString().slice(0, 10);
   const week = Object.entries(watchStats).filter(([d]) => Date.now() - new Date(d).getTime() < 7 * 86400000).reduce((a, [, v]) => a + v, 0);
-  const fmt = (sec) => `${Math.floor(sec / 3600)}h ${Math.floor((sec % 3600) / 60)}m`;
-  if (week > 60) stats.textContent = `${t("h_watched_today")} ${fmt(watchStats[day] ?? 0)} · ${fmt(week)} ${t("h_watched_week")}`;
+  const fmt = (sec) => (sec >= 3600 ? `${Math.floor(sec / 3600)}h ${Math.floor((sec % 3600) / 60)}m` : `${Math.floor(sec / 60)}m`);
+  if (week > 60) stats.append(el("span", { className: "pill", textContent: `${t("h_today")} ${fmt(watchStats[day] ?? 0)}` }), el("span", { className: "pill", textContent: `${t("h_week")} ${fmt(week)}` }));
 });
 const header = document.getElementById("top");
-header.querySelector("div").append(
-  el("p", { className: "lead", textContent: t("h_title") }),
-  el("p", { className: "more", textContent: t("h_intro") }),
-  el("p", { textContent: t("h_private") }),
-  stats,
-  el("p", { className: "note more" }, [t("h_feedback") + " ", el("a", { href: "#support", textContent: t("g_support") })]),
-);
+header.querySelector("div").append(el("p", { className: "lead", textContent: t("h_title") }), el("p", { textContent: t("h_private") }));
+header.append(stats);
 const copyMail = el("button", { type: "button", className: "plain", textContent: t("sp_copy") });
 copyMail.addEventListener("click", () => navigator.clipboard.writeText(supportEmail).then(() => notify(t("h_copied"))));
 pages.support.append(
@@ -126,16 +118,6 @@ pages.support.append(
     el("div", { className: "row" }, [el("span", { className: "text" }, [el("span", { className: "label", textContent: t("sp_privacy") }), el("span", { className: "note", textContent: t("sp_privacy_note") })]), el("a", { className: "button", href: "https://muntasirminhaz.github.io/yt/privacy", target: "_blank", rel: "noopener", textContent: t("sp_open") })]),
   ]),
 );
-const foot = document.getElementById("foot");
-const exportLink = el("a", { href: "#", textContent: t("f_export") });
-exportLink.addEventListener("click", async (e) => {
-  e.preventDefault();
-  const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(await load(), null, 2)], { type: "application/json" })), download: "commander-settings.json" });
-  document.body.append(a); a.click(); a.remove();
-});
-foot.append(el("a", { href: "#support", textContent: t("f_support") }), exportLink, el("span", { textContent: `${name} ${manifest.version}` }));
-
-
 const bar = document.getElementById("bar");
 const title = document.getElementById("title");
 const back = document.getElementById("back");
@@ -189,7 +171,7 @@ function filter() {
     const whole = !query || t("g_" + g.id).toLowerCase().includes(query);
     let any = whole;
     for (const node of sections[g.id].children) {
-      const hit = whole || (node.querySelector(".text") ?? node).textContent.toLowerCase().includes(query);
+      const hit = node.classList.contains("sub") ? !query : whole || (node.querySelector(".text") ?? node).textContent.toLowerCase().includes(query);
       node.classList.toggle("miss", !hit);
       any ||= hit;
     }

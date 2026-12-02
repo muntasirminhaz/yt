@@ -90,6 +90,20 @@
     return box;
   };
 
+  const confirmed = (label, run, cls, armedText = () => t("b_confirm")) => {
+    let armed = 0;
+    const b = button(label, async () => {
+      if (!armed) { armed = setTimeout(() => { armed = 0; b.textContent = label; b.classList.remove("armed"); }, 5000); b.textContent = await armedText(); b.classList.add("armed"); return; }
+      await run();
+      location.reload();
+    }, cls);
+    return b;
+  };
+  const presets = () => {
+    const ytx = globalThis.ytx;
+    return el("div", { className: "backup" }, ["recommended", "focus", "saver", "plain"].map((id) => confirmed(t("pr_" + id), () => ytx.applyPreset(id), "", async () => t("b_confirm_n").replace("{n}", ytx.presetChanges(id, await ytx.load())))));
+  };
+  const help = () => el("div", { className: "backup" }, [el("a", { className: "button", href: "#support", textContent: t("g_support") }), el("span", { className: "note", textContent: `${t("extension_name")} ${browser.runtime.getManifest().version}` })]);
   const backup = () => {
     const ytx = globalThis.ytx;
     const box = el("div", { className: "backup" });
@@ -117,22 +131,16 @@
     const importBtn = el("button", { type: "button", textContent: t("b_import") });
     importBtn.addEventListener("click", () => file.click());
     const copyBtn = button(t("b_copy"), async () => { await navigator.clipboard.writeText(JSON.stringify(await ytx.load(), null, 2)); copyBtn.textContent = t("h_copied"); setTimeout(() => (copyBtn.textContent = t("b_copy")), 1400); });
-    const confirmed = (label, run, cls) => {
-      let armed = 0;
-      const b = button(t(label), async () => {
-        if (!armed) { armed = setTimeout(() => { armed = 0; b.textContent = t(label); b.classList.remove("armed"); }, 4000); b.textContent = t("b_confirm"); b.classList.add("armed"); return; }
-        await run();
-        location.reload();
-      }, cls);
-      return b;
-    };
-    box.append(exportBtn, copyBtn, importBtn, confirmed("b_recommended", ytx.useRecommended), confirmed("b_reset", ytx.reset, "danger"), file);
+    box.append(exportBtn, copyBtn, importBtn, file);
     return box;
   };
 
   const control = (row, value, settings) => {
     if (row.type === "shortcuts") return shortcuts(row, value, settings);
     if (row.type === "backup") return backup();
+    if (row.type === "presets") return presets();
+    if (row.type === "help") return help();
+    if (row.type === "reset") return el("div", { className: "backup" }, [confirmed(t("b_reset"), globalThis.ytx.reset, "danger")]);
     if (row.type === "switch") {
       const input = el("input", { type: "checkbox", checked: value });
       input.setAttribute("switch", "");
@@ -161,7 +169,7 @@
 
   const renderRow = (row, settings) => {
     const node = control(row, settings[row.key], settings);
-    const stack = ["textarea", "set", "choice", "shortcuts", "backup"].includes(row.type) || (row.type === "select" && row.options.length > 2);
+    const stack = ["textarea", "set", "choice", "shortcuts", "backup", "presets", "reset", "help"].includes(row.type) || (row.type === "select" && row.options.length > 2);
     const labelled = ["switch", "range", "number", "textarea", "color", "dropdown"].includes(row.type);
     const hint = row.actions ? row.actions.map((id) => settings.shortcuts?.[id] && `${globalThis.ytx.comboLabel(settings.shortcuts[id])} ${t("a_" + id)}`).filter(Boolean).join(" · ") : "";
     const more = row.link ? el("a", { className: "note more", href: row.link, target: "_blank", rel: "noopener noreferrer", textContent: t("o_learn") }) : null;
@@ -171,7 +179,7 @@
     container.dataset.key = row.key;
     if (row.parent) Object.assign(container.dataset, { parent: row.parent, when: row.when ?? "" });
     if (row.type === "range") node.addEventListener("input", () => (container.querySelector("output").textContent = node.value));
-    if (row.type !== "backup") container.addEventListener("change", (e) => {
+    if (row.def !== null) container.addEventListener("change", (e) => {
       const value = read(row, node);
       if (row.origins && value === true && browser.permissions?.request && !e.granted) return ask(row, node, e);
       globalThis.ytx.save({ [row.key]: value });

@@ -223,3 +223,6 @@ html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupMetadata
 html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelContentImage :has(yt-thumbnail-view-model), html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelContentImage yt-thumbnail-view-model { box-sizing: border-box; width: 100% !important; max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }
 .watch-below-the-player:has(> .ytx-bar)::before, .watch-below-the-player:has(> .ytx-bar)::after { display: none !important; }
 html.ytx-shortshidesound pivot-button-view-model, html.ytx-shortshidesound [class*="PivotButton"] { display: none !important; }
+.ytx-bar.ytx-text .ytx-btn:not(.ytx-face) { width: 40px; min-width: 40px; padding: 0; border-radius: 50%; }
+.ytx-bar.ytx-text .ytx-btn:not(.ytx-face) svg { width: 20px; height: 20px; }
+#ytx-diag { position: fixed; left: 8px; bottom: 96px; z-index: 2147483647; padding: 8px 14px; border: 0; border-radius: 18px; background: #0a84ff; color: #fff; font: 600 13px -apple-system, system-ui, sans-serif; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); cursor: pointer; }

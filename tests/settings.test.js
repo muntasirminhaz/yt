@@ -134,3 +134,19 @@ test("defaults differ per device", async () => {
   assert.equal(iphone.DEFAULTS.feedLayout, "standard");
   assert.ok(iphone.SCHEMA.flatMap((g) => g.rows).find((r) => r.key === "feedLayout").not.includes("mac"));
 });
+
+test("presets: plain turns everything off, focus and saver only add to the current settings", () => {
+  const { presetFor, presetChanges, merge } = globalThis.ytx;
+  const plain = merge(presetFor("plain", DEFAULTS));
+  for (const r of rows.filter((x) => x.type === "switch")) assert.equal(plain[r.key], false, r.key);
+  assert.equal(plain.feedPreviews, "allow");
+  assert.equal(plain.showToolbar, false);
+  const focus = presetFor("focus", { ...DEFAULTS, speedDefault: 1.5 });
+  assert.equal(focus.speedDefault, 1.5);
+  assert.ok(focus.hideShorts && focus.hideComments);
+  assert.equal(presetFor("saver", DEFAULTS).qualityVideo, "large");
+  assert.equal(presetChanges("recommended", presetFor("recommended", DEFAULTS)), 0);
+  assert.ok(presetChanges("focus", DEFAULTS) > 5);
+  assert.equal(DEFAULTS.hidePlayables, true);
+  assert.equal(DEFAULTS.miniSize, "320x180");
+});

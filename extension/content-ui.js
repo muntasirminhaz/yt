@@ -152,12 +152,12 @@
     const bar = document.createElement("div");
     bar.className = "ytx-bar" + (inPlayer ? " in-player" : "");
     bar.setAttribute("role", "toolbar");
-    const mode = ctx.mobile ? "text" : !inPlayer && ctx.settings.toolbarLabels ? "both" : "icon";
-    bar.classList.toggle("ytx-text", mode === "text");
+    const mode = ctx.mobile ? (ctx.settings.toolbarLabels ? "text" : "icon") : !inPlayer && ctx.settings.toolbarLabels ? "both" : "icon";
+    bar.classList.toggle("ytx-text", ctx.mobile);
     bar.panel = buildPanel(ctx, bar);
     bar.ab = buildAB(ctx);
     const allowed = ytx.actionsFor(ctx.settings);
-    const row = mode === "text" ? Object.assign(document.createElement("div"), { className: "ytx-scroll" }) : bar;
+    const row = ctx.mobile ? Object.assign(document.createElement("div"), { className: "ytx-scroll" }) : bar;
     if (row !== bar) bar.append(row);
     for (const id of ordered(ids)) if (allowed.includes(id) && !(id === "settings" && ctx.mobile)) row.append(button(id, t("a_" + id), () => (id === "filters" ? toggle(bar, bar.panel, ctx) : id === "loopAB" ? toggle(bar, bar.ab, ctx) : run(id)), mode));
     for (const type of ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup", "keydown", "keyup", "keypress"]) bar.addEventListener(type, (e) => e.stopPropagation());

@@ -28,9 +28,6 @@
   "g_player": {
     "message": "Player"
   },
-  "g_appearance": {
-    "message": "Appearance"
-  },
   "s_speedDefault": {
     "message": "Default speed"
   },
@@ -266,10 +263,10 @@
     "message": "Advanced"
   },
   "s_debug": {
-    "message": "Developer logging"
+    "message": "Troubleshooting mode"
   },
   "n_debug": {
-    "message": "Prints what the extension does to the Web Inspector console on YouTube pages."
+    "message": "Adds a Copy page info button on YouTube pages and prints what Commander does to the Web Inspector console. The copied text is the page layout and address; it goes to your clipboard only."
   },
   "g_toolbar": {
     "message": "Toolbar"
@@ -554,7 +551,7 @@
     "message": "Backup"
   },
   "n_backup": {
-    "message": "Export writes a JSON file of every setting; Import reads one back. Use recommended applies our suggested settings everywhere; Reset all restores the defaults."
+    "message": "Export saves every setting to a file, Copy settings puts them on the clipboard, and Import reads a saved file back."
   },
   "b_export": {
     "message": "Export"
@@ -590,16 +587,10 @@
     "message": "Support"
   },
   "h_title": {
-    "message": "Playback and interface controls for YouTube"
-  },
-  "h_intro": {
-    "message": "Speed, quality, autoplay, a cleaner page and a small toolbar in the player. Everything is on YouTube itself; this page only sets preferences."
+    "message": "Controls for YouTube"
   },
   "h_private": {
-    "message": "No tracking. Nothing you watch or do is collected, and your settings stay on this device."
-  },
-  "h_feedback": {
-    "message": "Something missing or broken? Tell me on the Support page."
+    "message": "Private: nothing you watch or do leaves this device."
   },
   "sp_intro": {
     "message": "Questions, bugs and ideas are welcome. Say which device and Safari version you use and what you expected to happen."
@@ -621,12 +612,6 @@
   },
   "t_saved": {
     "message": "Saved"
-  },
-  "f_support": {
-    "message": "Support"
-  },
-  "f_export": {
-    "message": "Export settings"
   },
   "support_email": {
     "message": "xkmtrx@gmail.com",
@@ -1064,12 +1049,6 @@
   "h_nothing_to_undo": {
     "message": "Nothing to undo"
   },
-  "h_watched_today": {
-    "message": "Watched today"
-  },
-  "h_watched_week": {
-    "message": "this week"
-  },
   "pl_total": {
     "message": "total"
   },
@@ -1221,10 +1200,10 @@
     "message": "Both"
   },
   "s_toolbarLabels": {
-    "message": "Show names under the video"
+    "message": "Show names on the buttons"
   },
   "n_toolbarLabels": {
-    "message": "Button names next to the icons in the bar under the video. Off shows icons only."
+    "message": "Button names in the bar under the video. Off shows icons only; the speed buttons always show the speed."
   },
   "s_tabFullscreen": {
     "message": "Full screen stays in the tab"
@@ -1423,7 +1402,7 @@
     "message": "Adds a card at the top of the home feed and search results where you place your own image and title to see them next to real videos. Nothing is uploaded."
   },
   "g_access": {
-    "message": "Accessibility"
+    "message": "Captions"
   },
   "s_captionStyle": {
     "message": "Custom caption style"
@@ -1749,17 +1728,11 @@
   "b_confirm": {
     "message": "Confirm"
   },
-  "b_recommended": {
-    "message": "Use recommended"
-  },
   "gd_playback": {
-    "message": "Speed, seeking, captions and resume"
+    "message": "Speed, seeking and resume"
   },
   "gd_quality": {
     "message": "Resolution, frame rate and audio-only mode"
-  },
-  "gd_appearance": {
-    "message": "Related videos, comments, chat and end screens"
   },
   "gd_shorts": {
     "message": "Hide Shorts or play them as normal videos"
@@ -1798,13 +1771,13 @@
     "message": "Video facts, chapters and thumbnail tests"
   },
   "gd_access": {
-    "message": "Caption size, colour and position"
+    "message": "Captions on, language, size, colour and position"
   },
   "gd_shortcuts": {
     "message": "Keyboard keys for every action"
   },
   "gd_advanced": {
-    "message": "Recommended settings, backup and reset"
+    "message": "Presets, backup, reset and support"
   },
   "lb_save": {
     "message": "Save image",
@@ -1972,5 +1945,71 @@
   },
   "n_shortsHideSound": {
     "message": "The small square picture under Share that opens other videos using the same sound."
+  },
+  "ch_under": {
+    "message": "Under the video"
+  },
+  "ch_player": {
+    "message": "On the player"
+  },
+  "ch_bars": {
+    "message": "Top bar and sidebar"
+  },
+  "ch_lists": {
+    "message": "Lists and layout"
+  },
+  "ah_presets": {
+    "message": "Presets"
+  },
+  "ah_backup": {
+    "message": "Backup"
+  },
+  "ah_reset": {
+    "message": "Reset"
+  },
+  "ah_help": {
+    "message": "Help and troubleshooting"
+  },
+  "s_presets": {
+    "message": "Apply a preset"
+  },
+  "n_presets": {
+    "message": "Recommended: our suggested setup. Focus: hides Shorts, the home feed, related videos, comments and end screens. Data saver: no previews, 480p, no autoplay. Plain YouTube: turns everything off and hides the toolbar, as if Commander were not installed. Each asks you to tap twice."
+  },
+  "pr_recommended": {
+    "message": "Recommended"
+  },
+  "pr_focus": {
+    "message": "Focus"
+  },
+  "pr_saver": {
+    "message": "Data saver"
+  },
+  "pr_plain": {
+    "message": "Plain YouTube"
+  },
+  "b_confirm_n": {
+    "message": "Changes {n} settings. Tap again"
+  },
+  "s_resetAll": {
+    "message": "Reset all settings"
+  },
+  "n_resetAll": {
+    "message": "Puts every setting back to how Commander is first installed."
+  },
+  "s_help": {
+    "message": "Support"
+  },
+  "n_help": {
+    "message": "Contact, privacy and version details."
+  },
+  "dbg_copy": {
+    "message": "Copy page info"
+  },
+  "h_today": {
+    "message": "Today"
+  },
+  "h_week": {
+    "message": "This week"
   }
 }

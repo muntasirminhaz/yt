@@ -48,10 +48,8 @@
       sw("speedWheel", false, { ...NO_PHONE }),
       sw("wheelReverse", false, { ...NO_PHONE }),
       row("seekStep", "select", 10, { options: [5, 10, 15, 30, 60], labels: { 5: "5 s", 10: "10 s", 15: "15 s", 30: "30 s", 60: "60 s" }, actions: ["seekBack", "seekForward", "frameBack", "frameForward"] }),
-      sw("captionsAuto"),
-      row("captionsLang", "dropdown", "auto", { parent: "captionsAuto", options: ["auto", ...LANGS.sort((a, b) => (LANG_NAMES[a] ?? a).localeCompare(LANG_NAMES[b] ?? b))], labels: LANG_NAMES }),
       sw("timeRemaining", false, { ...NO_PHONE }),
-      row("whenAway", "select", device === "mac" ? "play" : "audio", { options: device === "mac" ? ["play", "audio", "saver", "pause"] : ["audio", "pause"], prefix: device === "mac" ? "wa_" : "wai_" }),
+      row("whenAway", "select", device === "mac" ? "play" : "audio", { options: device === "mac" ? ["play", "audio", "saver", "pause"] : ["audio", "pause"], prefix: device === "mac" ? "wa_" : "wai_", youtube: device === "mac" ? "play" : "pause" }),
       sw("resumePositions", true),
     ] },
     { id: "quality", rows: [
@@ -66,18 +64,16 @@
       sw("codecAvc"),
       sw("audioMode", false, { actions: ["audio"] }),
     ] },
-    { id: "appearance", rows: [
-      sw("hideRelated"), sw("hideComments"), sw("hideChat"),
-      sw("hideEndScreens"), sw("hideEndWall"), sw("hideCards"), sw("hideMoreVideos"), sw("hideNotifications"),
-    ] },
     { id: "shorts", rows: [
       sw("hideShorts"), sw("shortsAsVideos"), sw("shortsNoLoop", true), sw("shortsHideSound"), sw("shortsAutoNext", false, { ...NO_PHONE }), sw("shortsComments", false, { ...NO_PHONE }), sw("shortsCaptions", false, { ...NO_PHONE }),
       row("shortsSpeed", "select", "same", { options: ["same", "1", "1.25", "1.5", "1.75", "2"], labels: { 1: "1×", 1.25: "1.25×", 1.5: "1.5×", 1.75: "1.75×", 2: "2×" } }),
     ] },
     { id: "cleanup", rows: [
-      sw("hideHomeFeed"), sw("hideThumbnails"), sw("hideViews"), sw("hideChips"),
-      sw("hideGuide"), sw("hideNavExplore", false, { ...NO_PHONE }), sw("hideNavYou", false, { ...NO_PHONE }), sw("hideNavMore", false, { ...NO_PHONE }),
-      sw("hideCreate", false, { ...NO_PHONE }), sw("hideVoiceSearch"), sw("hidePlayables"), sw("hideAi"), sw("hideAppPromo", true, { not: ["mac"] }),
+      sw("hideRelated", false, { head: "ch_under" }), sw("hideComments"), sw("hideChat"),
+      sw("hideEndScreens", false, { head: "ch_player" }), sw("hideEndWall"), sw("hideCards"), sw("hideMoreVideos"),
+      sw("hideNotifications", false, { head: "ch_bars" }), sw("hideCreate", false, { ...NO_PHONE }), sw("hideVoiceSearch"), sw("hideGuide"),
+      sw("hideNavExplore", false, { ...NO_PHONE }), sw("hideNavYou", false, { ...NO_PHONE }), sw("hideNavMore", false, { ...NO_PHONE }), sw("hideAppPromo", true, { not: ["mac"] }),
+      sw("hideHomeFeed", false, { head: "ch_lists" }), sw("hideThumbnails"), sw("hideViews"), sw("hideChips"), sw("hidePlayables", true), sw("hideAi"),
       row("gridColumns", "select", "auto", { options: ["auto", 3, 4, 5, 6], labels: { 3: "3", 4: "4", 5: "5", 6: "6" }, ...NO_PHONE }),
       row("feedLayout", "select", "standard", { options: ["standard", "list", "grid"], prefix: "fl_", not: ["mac", "ipad"] }),
     ] },
@@ -95,8 +91,7 @@
       sw("thumbFrames", false, { ...NO_PHONE }),
       sw("hidePosts"),
       sw("hideSearchShelves"),
-      row("feedPreviews", "select", "off", { options: ["allow", "sound", "muted", "off"], prefix: "pv_" }),
-      sw("previewCaptionsOff", false, { ...NO_PHONE }),
+      row("feedPreviews", "select", "off", { options: ["allow", "sound", "muted", "off"], prefix: "pv_", youtube: "allow" }),
     ] },
     { id: "ads", rows: [
       sw("hidePromoted"),
@@ -109,7 +104,7 @@
     ] },
     { id: "player", rows: [
       sw("miniPlayer", device === "mac", { ...NO_PHONE, actions: ["miniPlayer"] }),
-      row("miniSize", "choice", "480x270", { options: SIZES, prefix: "z_", custom: { min: 200, max: 1200, step: 10, from: (v) => Number(v.split("x")[0]), to: (w) => `${w}x${Math.round(w * 9 / 16)}` }, parent: "miniPlayer", ...NO_PHONE }),
+      row("miniSize", "choice", "320x180", { options: SIZES, prefix: "z_", custom: { min: 200, max: 1200, step: 10, from: (v) => Number(v.split("x")[0]), to: (w) => `${w}x${Math.round(w * 9 / 16)}` }, parent: "miniPlayer", ...NO_PHONE }),
       row("miniPosition", "select", "tl", { options: ["tl", "tr", "bl", "br"], parent: "miniPlayer", ...NO_PHONE }),
       sw("autoTheater", false, { ...NO_PHONE }),
       sw("controlsAlwaysVisible", false, { ...NO_PHONE }),
@@ -121,7 +116,7 @@
     { id: "toolbar", rows: [
       sw("showToolbar", true),
       row("controlsPlacement", "select", device === "mac" ? "player" : "below", { options: ["player", "below", "both"], parent: "showToolbar", ...NO_PHONE }),
-      sw("toolbarLabels", true, { parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
+      sw("toolbarLabels", device !== "iphone", { parent: "controlsPlacement", when: "below,both" }),
       row("controls", "set", TOOLBAR[device], { options: ACTIONS, prefix: "a_", parent: "showToolbar", label: (s) => (s.controlsPlacement === "both" ? "s_controlsPlayer" : "s_controls") }),
       row("controlsBelow", "set", ["speedDown", "speedReset", "speedUp", "loop", "audio", "sleepTimer", "pip", "screenshot"], { options: ACTIONS, prefix: "a_", parent: "controlsPlacement", when: "both", ...NO_PHONE }),
       row("menuSide", "select", "auto", { options: ["auto", "above", "below"], prefix: "ms_", parent: "controlsPlacement", when: "below,both", ...NO_PHONE }),
@@ -193,6 +188,9 @@
       sw("thumbTest", false, { ...NO_PHONE }),
     ] },
     { id: "access", rows: [
+      sw("captionsAuto"),
+      row("captionsLang", "dropdown", "auto", { parent: "captionsAuto", options: ["auto", ...LANGS.sort((a, b) => (LANG_NAMES[a] ?? a).localeCompare(LANG_NAMES[b] ?? b))], labels: LANG_NAMES }),
+      sw("previewCaptionsOff", false, { ...NO_PHONE }),
       sw("captionStyle"),
       row("captionSize", "select", 0, { options: [-2, -1, 0, 1, 2, 3, 4], labels: { "-2": "50%", "-1": "75%", 0: "100%", 1: "150%", 2: "200%", 3: "300%", 4: "400%" }, parent: "captionStyle" }),
       row("captionColor", "select", "white", { options: Object.keys(CAP_COLORS), prefix: "cc_", parent: "captionStyle" }),
@@ -202,8 +200,10 @@
       row("captionPosition", "select", "default", { options: ["default", "raised", "center"], prefix: "cp_", parent: "captionStyle" }),
     ] },
     { id: "shortcuts", rows: [row("shortcuts", "shortcuts", {}, { ...NO_PHONE, recommended: { speedDown: "Alt+Minus", speedUp: "Alt+Equal", speedReset: "Alt+Digit0", seekBack: "Alt+ArrowLeft", seekForward: "Alt+ArrowRight", frameBack: "Alt+Comma", frameForward: "Alt+Period", loop: "Alt+KeyL", loopAB: "Alt+KeyB", chapterPrev: "Alt+BracketLeft", chapterNext: "Alt+BracketRight", cinema: "Alt+KeyC", miniPlayer: "Alt+KeyM", pip: "Alt+KeyP", audio: "Alt+KeyA", screenshot: "Alt+KeyS", sleepTimer: "Alt+KeyZ", copyLink: "Alt+Shift+KeyC", undoSkip: "Alt+Backspace" } })] },
-    { id: "advanced", rows: [sw("debug"), row("backup", "backup", null)] },
+    { id: "advanced", rows: [row("presets", "presets", null, { head: "ah_presets" }), row("backup", "backup", null, { head: "ah_backup" }), row("resetAll", "reset", null, { head: "ah_reset" }), row("help", "help", null, { head: "ah_help" }), sw("debug")] },
   ];
+  const ORDER = ["toolbar", "playback", "page", "autoplay", "cleanup", "shorts", "feeds", "player", "access", "volume", "theme", "quality", "shortcuts", "ads", "power", "creator", "advanced"];
+  SCHEMA.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
   const DEFAULTS = Object.fromEntries(SCHEMA.flatMap((g) => g.rows).map((r) => [r.key, r.def]));
   Object.assign(DEFAULTS, {
@@ -215,8 +215,16 @@
   });
 
   const PRESETS = {
-    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, shortsHideSound: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedReset", "speedUp", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"], ...(device === "iphone" ? { feedLayout: "list", controls: [...TOOLBAR.iphone, "loopAB"] } : {}) },
+    recommended: { hideShorts: true, hideChips: true, hideNotifications: true, hideEndWall: true, hideMoreVideos: true, shortsHideSound: true, controlsPlacement: "both", controlsBelow: ["speedDown", "speedReset", "speedUp", "loop", "loopAB", "audio", "sleepTimer", "pip", "screenshot", "copyLink"], ...(device === "iphone" ? { feedLayout: "list" } : {}) },
+    focus: { hideShorts: true, hideHomeFeed: true, hideRelated: true, hideComments: true, hideEndScreens: true, hideEndWall: true, hideMoreVideos: true, hideChips: true, hideNotifications: true },
+    saver: { feedPreviews: "off", qualityAuto: true, qualityVideo: "large", qualityPlaylist: "large", autoplayOff: true, autoplayBlockBackground: true, ...(device === "mac" ? { whenAway: "saver" } : {}) },
   };
+  const ROWS = SCHEMA.flatMap((g) => g.rows).filter((r) => r.def !== null);
+  const neutral = (r) => r.youtube ?? (r.type === "switch" ? false : r.type === "set" ? [] : r.type === "shortcuts" ? {} : r.type === "text" || r.type === "textarea" ? "" : r.def);
+  // note: a preset is a full settings object, so applying one is a single write; Focus and Data saver keep everything else as it is, Recommended and Plain start from the defaults
+  const presetFor = (id, current) => (id === "recommended" ? recommended() : id === "plain" ? { ...DEFAULTS, ...Object.fromEntries(ROWS.map((r) => [r.key, neutral(r)])), showToolbar: false } : { ...current, ...PRESETS[id] });
+  const presetChanges = (id, current) => { const next = merge(presetFor(id, current)); const now = merge(current); return ROWS.filter((r) => JSON.stringify(next[r.key]) !== JSON.stringify(now[r.key])).length; };
+  const applyPreset = async (id) => browser.storage.local.set({ settings: presetFor(id, await load()) });
   const recommended = () => ({ ...DEFAULTS, ...Object.fromEntries(SCHEMA.flatMap((g) => g.rows).filter((r) => r.key in DEFAULTS).map((r) => [r.key, r.recommended ?? PRESETS.recommended[r.key] ?? DEFAULTS[r.key]])) });
   const formatTime = (sec) => {
     sec = Math.max(0, Math.round(sec));
@@ -307,5 +315,5 @@
     return order.find((q) => available.includes(q)) ?? available.find((q) => q !== "auto") ?? wanted;
   };
 
-  globalThis.ytx = { SCHEMA, DEFAULTS, ACTIONS, QUALITY_LABELS, merge, load, save, watch, clampSpeed, pickQuality, device, comboOf, comboLabel, PRESETS, SB_CATEGORIES, RELOAD, formatTime, listOf, matchList, chapterStarts, sbPrefix, videoIdFrom, parseDuration, titleCase, mostlyCaps, NEEDS, actionsFor, CAP_COLORS, CAP_EDGES, aiPatterns, aiMatch, parseCount, parseSkips, storyboardTile, heatPath, heatPeaks, reset: () => browser.storage.local.set({ settings: {} }), useRecommended: () => browser.storage.local.set({ settings: recommended() }) };
+  globalThis.ytx = { neutral, presetFor, presetChanges, applyPreset, SCHEMA, DEFAULTS, ACTIONS, QUALITY_LABELS, merge, load, save, watch, clampSpeed, pickQuality, device, comboOf, comboLabel, PRESETS, SB_CATEGORIES, RELOAD, formatTime, listOf, matchList, chapterStarts, sbPrefix, videoIdFrom, parseDuration, titleCase, mostlyCaps, NEEDS, actionsFor, CAP_COLORS, CAP_EDGES, aiPatterns, aiMatch, parseCount, parseSkips, storyboardTile, heatPath, heatPeaks, reset: () => browser.storage.local.set({ settings: {} }), useRecommended: () => browser.storage.local.set({ settings: recommended() }) };
 })();
