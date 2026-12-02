@@ -28,12 +28,23 @@
             <p class="platform-mac state-off status">Commander is off in Safari.</p>
             <button class="platform-ios open-preferences">Open Extension Settings</button>
             <button class="platform-mac open-preferences">Quit and Open Safari Settings…</button>
+            <p>On the same screen, turn on <strong>Allow in Private Browsing</strong> too, so Commander also works in private tabs.</p>
+            <div class="demo" aria-hidden="true">
+                <div class="pop platform-ios">
+                    <span class="line">Allow Extension <i class="switch"></i></span>
+                    <span class="line">Allow in Private Browsing <i class="switch"></i></span>
+                </div>
+                <div class="pop platform-mac">
+                    <span class="line start"><i class="tick"></i> Commander</span>
+                    <span class="line start"><i class="tick"></i> Allow in Private Browsing</span>
+                </div>
+            </div>
         </li>
         <li>
             <b>Allow it on youtube.com</b>
             <p class="platform-ios">Open youtube.com in Safari, tap the button at the left of the address bar, tap Commander and choose Always Allow.</p>
             <p class="platform-mac">Open youtube.com in Safari, click the Commander button in the toolbar and choose Always Allow.</p>
-            <div class="demo" aria-hidden="true">
+            <div class="demo browser" aria-hidden="true">
                 <div class="bar">
                     <span class="key platform-ios"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
                     <span class="address">youtube.com</span>
@@ -60,6 +71,20 @@
                 <li>Skip video ads and sponsor segments</li>
                 <li>Quality, captions, autoplay and theme, set once</li>
             </ul>
+        </li>
+        <li>
+            <b>Bonus: tidy up</b>
+            <p class="platform-ios">This app only installs the extension, so it does not need a place on your Home Screen. Touch and hold its icon, tap Remove App, then <strong>Remove from Home Screen</strong>.</p>
+            <div class="demo platform-ios" aria-hidden="true">
+                <div class="pop">
+                    <span class="ask">Remove “Commander”?</span>
+                    <span class="choice yes">Remove from Home Screen</span>
+                    <span class="choice no">Delete App</span>
+                    <span class="choice">Cancel</span>
+                </div>
+            </div>
+            <p class="platform-ios">Do not choose Delete App: that removes the extension as well.</p>
+            <p class="platform-mac">This app only installs the extension, so you can close this window. Keep Commander in your Applications folder: deleting the app removes the extension as well.</p>
         </li>
     </ol>
 
