@@ -8,11 +8,33 @@
   const hudToggle = (key, on) => ytx.hud(`${t("a_" + key)} ${t(on ? "h_on" : "h_off")}`);
 
   const filterCss = (filters) => Object.entries(filters).map(([k, v]) => `${k === "hue" ? "hue-rotate" : k}(${v}${FILTER_UNITS[k]})`).join(" ");
+  let audioTimer = 0;
+  const setTracks = (v, picture) => { for (const track of v.videoTracks ?? []) if (track.selected !== picture) track.selected = picture; };
+  // note: on iPhone the picture is switched off only after the 144p stream is playing, because doing both at once left the player buffering (device test 2026-12-02); if the sound still stops for six seconds the picture and automatic quality are handed back for this video
+  const settleAudio = (ctx, v, tries = 0) => {
+    clearTimeout(audioTimer);
+    audioTimer = setTimeout(async () => {
+      if (!html.classList.contains("ytx-audio") || ctx.video !== v) return;
+      const ready = (await ctx.call("quality")) === "tiny" && v.readyState >= 3;
+      if (!ready && tries < 16) { settleAudio(ctx, v, tries + 1); return; }
+      setTracks(v, false);
+      const at = v.currentTime;
+      audioTimer = setTimeout(() => {
+        if (!html.classList.contains("ytx-audio") || ctx.video !== v || v.paused || v.currentTime > at + 0.5) return;
+        setTracks(v, true);
+        ctx.call("autoQuality");
+        ytx.log("audio mode: stalled, picture and automatic quality handed back");
+      }, 6000);
+    }, 500);
+  };
   const applyAudio = (ctx) => {
     const on = Boolean(ctx.settings.enabled && (ctx.settings.audioMode || (ctx.settings.audioOnBlur && ytx.audioAway)) && ctx.watch);
     html.classList.toggle("ytx-audio", on);
     html.classList.toggle("ytx-bg", Boolean(ctx.settings.enabled && ctx.settings.backgroundPlay && ytx.device !== "mac"));
-    if (ytx.device !== "mac") for (const track of ctx.video?.videoTracks ?? []) if (track.selected === on) track.selected = !on;
+    if (ytx.device !== "mac" && ctx.video) {
+      if (!on || !ctx.settings.audioMode) { clearTimeout(audioTimer); setTracks(ctx.video, !on); }
+      else if ([...(ctx.video.videoTracks ?? [])].some((track) => track.selected)) settleAudio(ctx, ctx.video);
+    }
     const player = ctx.q("player");
     const id = new URLSearchParams(location.search).get("v");
     if (player) player.style.setProperty("--ytx-thumb", on && id ? `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)` : "none");

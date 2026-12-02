@@ -157,7 +157,9 @@
     bar.panel = buildPanel(ctx, bar);
     bar.ab = buildAB(ctx);
     const allowed = ytx.actionsFor(ctx.settings);
-    for (const id of ordered(ids)) if (allowed.includes(id) && !(id === "settings" && ctx.mobile)) bar.append(button(id, t("a_" + id), () => (id === "filters" ? toggle(bar, bar.panel, ctx) : id === "loopAB" ? toggle(bar, bar.ab, ctx) : run(id)), mode));
+    const row = mode === "text" ? Object.assign(document.createElement("div"), { className: "ytx-scroll" }) : bar;
+    if (row !== bar) bar.append(row);
+    for (const id of ordered(ids)) if (allowed.includes(id) && !(id === "settings" && ctx.mobile)) row.append(button(id, t("a_" + id), () => (id === "filters" ? toggle(bar, bar.panel, ctx) : id === "loopAB" ? toggle(bar, bar.ab, ctx) : run(id)), mode));
     for (const type of ["click", "touchstart", "touchend", "pointerdown", "pointerup", "mousedown", "mouseup", "keydown", "keyup", "keypress"]) bar.addEventListener(type, (e) => e.stopPropagation());
     bar.append(bar.panel, bar.ab);
     return bar;

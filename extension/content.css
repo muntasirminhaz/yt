@@ -118,8 +118,9 @@ segmented-like-dislike-button-view-model { position: relative; }
 .ytx-btn.ytx-face { width: auto; min-width: 32px; padding: 0 6px; }
 .ytx-btn.ytx-face .ytx-label { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ytx-btn[data-action="speedReset"] { min-width: 46px; }
-.ytx-bar.ytx-text { display: flex; flex-wrap: nowrap; gap: 6px; margin: 8px 12px 4px; padding: 0; overflow-x: auto; background: none; border-radius: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.ytx-bar.ytx-text::-webkit-scrollbar { display: none; }
+.ytx-bar.ytx-text { display: block; margin: 8px 0 4px; padding: 0; background: none; border-radius: 0; }
+.ytx-scroll { display: flex; gap: 6px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+.ytx-scroll::-webkit-scrollbar { display: none; }
 .ytx-bar.ytx-text .ytx-btn { flex: none; width: auto; min-width: 40px; height: 36px; padding: 0 12px; border-radius: 18px; background: rgba(128, 128, 128, 0.16); }
 .ytx-bar.ytx-text .ytx-btn .ytx-label { font-size: 14px; font-weight: 500; }
 .ytx-bar.ytx-text .ytx-btn[aria-pressed="true"] { background: #0a84ff; color: #fff; }
@@ -182,8 +183,8 @@ html[data-ytx-cap="raised"] .caption-window.ytp-caption-window-bottom { bottom: 
 html[data-ytx-cap="center"] .caption-window.ytp-caption-window-bottom { top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important; }
 html.ytx-capstyle .ytp-caption-segment { color: var(--ytx-cap-color) !important; background-color: var(--ytx-cap-bg) !important; }
 html.ytx-hideapppromo ytm-app-promo-renderer, html.ytx-hideapppromo ytm-mobile-topbar-renderer :is([class*="open-app" i], [class*="upsell" i], [class*="app-promo" i], a[href*="apps.apple.com"], a[href*="itunes.apple.com"], a[href^="vnd.youtube"], a[href^="youtube:"]) { display: none !important; }
-html.ytx-feed-list ytm-video-with-context-renderer { margin-bottom: 12px !important; }
-html.ytx-feed-list ytm-video-with-context-renderer ytm-media-item { display: flex !important; align-items: flex-start; gap: 10px; margin: 0 !important; padding: 0 12px; }
+html.ytx-feed-list ytm-video-with-context-renderer { display: block; box-sizing: border-box; margin-bottom: 12px !important; padding: 0 12px !important; }
+html.ytx-feed-list ytm-video-with-context-renderer ytm-media-item { display: flex !important; align-items: flex-start; gap: 10px; margin: 0 !important; padding: 0 !important; }
 html.ytx-feed-list ytm-video-with-context-renderer .media-item-thumbnail-container { flex: 0 0 42%; padding: 0 !important; }
 html:is(.ytx-feed-list, .ytx-feed-grid) ytm-video-with-context-renderer ytm-thumbnail-cover { margin: 0 !important; padding: 0 0 56.25% !important; border-radius: 8px; overflow: hidden; }
 html:is(.ytx-feed-list, .ytx-feed-grid) ytm-video-with-context-renderer .media-item-details { flex: 1; min-width: 0; margin: 0 !important; padding: 0 !important; }

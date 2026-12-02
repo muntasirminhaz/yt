@@ -42,3 +42,5 @@ Existing installs keep a stored toolbar: use Settings › Reset (or tick the but
 4. Appearance › Video list layout › Compact list: search results and the list under the video show the picture on the left, title on the right.
 5. Same setting › Grid: two videos side by side; Shorts shelves and playlists keep full width.
 6. Background play and Audio mode still work as in the earlier rounds (one leave-and-return each).
+
+Owner results 2026-12-02 (iPhone): speed chips pass, Background play pass. Failed and changed: Compact list sat against the left edge on the watch page (padding moved to the card); Loop a section panel opened behind the list (the chip row scrolls inside the bar now, the panel is outside it); Audio mode kept buffering until Safari was closed (picture is now switched off only after 144p is playing, with a six second hand-back). All three need a retest on the phone.
