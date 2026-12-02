@@ -47,11 +47,11 @@ h1 {
     font-weight: 700;
 }
 
-header p, .private {
+header p {
     color: var(--muted);
 }
 
-.private b {
+header p b {
     color: CanvasText;
 }
 
