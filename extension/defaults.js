@@ -95,7 +95,7 @@
       sw("thumbFrames", false, { ...NO_PHONE }),
       sw("hidePosts"),
       sw("hideSearchShelves"),
-      row("feedPreviews", "select", "allow", { options: ["allow", "sound", "muted", "off"], prefix: "pv_" }),
+      row("feedPreviews", "select", "off", { options: ["allow", "sound", "muted", "off"], prefix: "pv_" }),
       sw("previewCaptionsOff"),
     ] },
     { id: "ads", rows: [

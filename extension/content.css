@@ -193,11 +193,24 @@ html:is(.ytx-feed-list, .ytx-feed-grid) ytm-media-item .media-channel { display:
 html:is(.ytx-feed-list, .ytx-feed-grid) ytm-media-item .media-item-info { margin-left: 0 !important; }
 html.ytx-feed-list ytm-media-item .media-item-metadata { margin-top: 0 !important; }
 html.ytx-feed-list ytm-media-item .media-item-headline { -webkit-line-clamp: 3 !important; max-height: none !important; }
-html.ytx-feed-grid lazy-list:has(> ytm-video-with-context-renderer), html.ytx-feed-grid .rich-grid-renderer-contents:has(ytm-media-item) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: dense; column-gap: 8px; padding: 0 8px; }
-html.ytx-feed-grid lazy-list:has(> ytm-video-with-context-renderer) > :not(ytm-video-with-context-renderer), html.ytx-feed-grid .rich-grid-renderer-contents:has(ytm-media-item) > :not(ytm-rich-item-renderer:has(ytm-media-item)) { grid-column: 1 / -1; margin-inline: -8px; }
-html:is(.ytx-feed-list, .ytx-feed-grid) .rich-grid-renderer-contents > ytm-rich-item-renderer:has(ytm-media-item) { width: auto !important; margin: 0 !important; }
-html.ytx-feed-list .rich-grid-renderer-contents > ytm-rich-item-renderer:has(ytm-media-item) { display: block !important; }
+html.ytx-feed-grid lazy-list:has(> ytm-video-with-context-renderer), html.ytx-feed-grid .rich-grid-renderer-contents:has(ytm-media-item, .ytLockupViewModelVertical) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: dense; column-gap: 8px; padding: 0 8px; }
+html.ytx-feed-grid lazy-list:has(> ytm-video-with-context-renderer) > :not(ytm-video-with-context-renderer), html.ytx-feed-grid .rich-grid-renderer-contents:has(ytm-media-item, .ytLockupViewModelVertical) > :not(ytm-rich-item-renderer:has(ytm-media-item, .ytLockupViewModelVertical)) { grid-column: 1 / -1; margin-inline: -8px; }
+html:is(.ytx-feed-list, .ytx-feed-grid) .rich-grid-renderer-contents > ytm-rich-item-renderer:has(ytm-media-item, .ytLockupViewModelVertical) { width: auto !important; margin: 0 !important; }
+html.ytx-feed-list .rich-grid-renderer-contents > ytm-rich-item-renderer:has(ytm-media-item, .ytLockupViewModelVertical) { display: block !important; }
 html.ytx-feed-grid ytm-media-item { margin: 0 0 14px !important; }
 html.ytx-feed-grid ytm-media-item .media-item-thumbnail-container { padding: 0 !important; }
 html.ytx-feed-grid ytm-media-item .media-item-details { margin-top: 6px !important; }
 html.ytx-feed-grid ytm-media-item .media-item-headline { font-size: 1.3rem !important; -webkit-line-clamp: 2 !important; }
+html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelVertical { position: relative; box-sizing: border-box; margin-bottom: 12px !important; }
+html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelVertical > .ytLockupViewModelContentImage { margin: 0 !important; padding: 0 !important; border-radius: 8px; overflow: hidden; }
+html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelVertical > .ytLockupViewModelMetadata { min-width: 0; margin: 0 !important; padding: 0 !important; }
+html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelVertical .ytLockupMetadataViewModelAvatar { display: none !important; }
+html:is(.ytx-feed-list, .ytx-feed-grid) ytm-rich-item-renderer .ytLockupViewModelVertical > #video-preview-portal { position: absolute; top: 0; left: 0; width: 100%; }
+html.ytx-feed-list ytm-rich-item-renderer .ytLockupViewModelVertical { flex-direction: row !important; align-items: flex-start; gap: 10px; padding: 0 12px !important; }
+html.ytx-feed-list ytm-rich-item-renderer .ytLockupViewModelVertical > .ytLockupViewModelContentImage { flex: 0 0 42%; width: 42%; }
+html.ytx-feed-list ytm-rich-item-renderer .ytLockupViewModelVertical > .ytLockupViewModelMetadata { flex: 1; }
+html.ytx-feed-list ytm-rich-item-renderer .ytLockupViewModelVertical > #video-preview-portal { left: 12px; width: calc((100% - 34px) * 0.42); }
+html.ytx-feed-grid ytm-rich-item-renderer .ytLockupViewModelVertical > .ytLockupViewModelMetadata { margin-top: 6px !important; }
+html.ytx-feed-grid ytm-rich-item-renderer .ytLockupViewModelVertical .ytLockupMetadataViewModelTitle { font-size: 1.3rem !important; -webkit-line-clamp: 2 !important; }
+html.ytx-previews-off ytm-video-preview, html.ytx-previews-off #video-preview-portal { display: none !important; }
+html.ytx-hideposts ytm-backstage-post-thread-renderer, html.ytx-hideposts ytm-rich-item-renderer:has(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer), html.ytx-hideposts ytm-rich-section-renderer:has(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer) { display: none !important; }

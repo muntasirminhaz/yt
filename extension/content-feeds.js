@@ -41,7 +41,7 @@
     if (lists.comments.length) for (const c of document.querySelectorAll(COMMENTS)) c.classList.toggle("ytx-blocked", ytx.matchList(c.querySelector("#content-text, .comment-text")?.textContent ?? "", lists.comments));
   };
 
-  const PREVIEW_VIDEO = "ytd-video-preview video, #video-preview video, #inline-preview-player video";
+  const PREVIEW_VIDEO = "ytd-video-preview video, #video-preview video, #inline-preview-player video, ytm-video-preview video";
   let previews = "allow";
   let previewStart = 0;
   const holdPreview = (v, type) => {
@@ -58,7 +58,7 @@
     id: "feeds",
     apply(ctx, reason) {
       const s = ctx.settings;
-      previews = s.enabled ? s.feedPreviews : "allow";
+      previews = !s.enabled ? "allow" : ctx.mobile && s.feedLayout !== "standard" ? "off" : s.feedPreviews;
       document.documentElement.classList.toggle("ytx-previews-off", previews === "off");
       document.documentElement.classList.toggle("ytx-previewcaptionsoff", s.enabled && s.previewCaptionsOff);
       if (reason === "boot") for (const type of ["play", "playing", "volumechange"]) document.addEventListener(type, onPreviewMedia, true);
