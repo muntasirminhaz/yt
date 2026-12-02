@@ -43,7 +43,7 @@ Rules behind these choices:
 > • Speed stepper from 0.07× to 16×, with your own default
 > • Keep listening when you switch tabs or leave Safari
 > • Audio mode, loop, loop a section, sleep timer
-> • Picture in Picture, mini player, screenshot
+> • Picture in Picture and screenshot; mini player on Mac and iPad
 > • Pick the quality once and keep it
 >
 > A CALMER PAGE
@@ -142,16 +142,14 @@ If added later: 15 to 30 seconds, 886 x 1920 (iPhone), 1200 x 1600 (iPad), 1920 
 | --- | --- |
 | Extension not disclosed (guideline 4.4) | First sentence of the description says "Safari extension"; "Good to know" explains how to turn it on |
 | Ad skipping and background play are YouTube Premium benefits (5.2.2) | Not in the name or subtitle; described as what the extension does on the web page, never as "free Premium" or "ad blocker". Three of four comparable listings state ad removal openly, so this is common but not guaranteed |
-| Downloading (5.2.3) | We do not download or convert video. Screenshot saves a single frame; do not use the word "download" on the page |
+| Downloading (5.2.3) | We do not download or convert video, audio or transcripts. Screenshot saves a single frame; do not use the word "download" on the page |
 | "YouTube" in the name (4.1c, 5.2.1) | "for YouTube" form only, as YouTube's own branding page allows; no logo in the icon |
 | Unverifiable claims (2.3.7) | No "best", "fastest", "#1" |
 | Site access (4.4.2) | Only youtube.com is requested; say so in the review notes |
 
-## 10. Notes for App Review (draft)
+## 10. Notes for App Review
 
-> Commander is a Safari Web Extension. To test: open the app, follow the steps to enable the extension in Safari, allow it on youtube.com, then open any video on youtube.com in Safari. The Commander toolbar appears under the video. Tap the Commander button in Safari's extension menu to open settings.
-> No account or sign-in is needed. The extension requests access to youtube.com only. It collects no data. Two optional features, both off by default, contact third-party services when the user enables them: SponsorBlock (sponsor.ajay.app) and Return YouTube Dislike (returnyoutubedislikeapi.com); only the video ID is sent.
-> The extension does not download or convert media.
+The text to paste is kept in one place: `.atlas/runbooks/review-notes.md` (updated 2026-12-02).
 
 ## 11. After launch
 
@@ -170,4 +168,6 @@ If added later: 15 to 30 seconds, 886 x 1920 (iPhone), 1200 x 1600 (iPad), 1920 
 | Price | Decided: free |
 | Logo | Pending; the owner will come back to it. The current icon stays until then |
 | Video shown in the screenshots | Open. This means the YouTube video visible in the player inside each still screenshot, not a screen recording. It must be the owner's own upload or an openly licensed video |
-| SponsorBlock and dislike counts send only the video ID | Open: confirm in the code before the review notes say so |
+| What the two optional services receive | Checked in code 2026-12-02: SponsorBlock gets a 4-character hash prefix of the video ID, Return YouTube Dislike gets the video ID. The privacy policy and review notes say the same |
+| Ad skip, Hide promoted videos and background play on by default | Decided 2026-12-02: they stay on. The review notes disclose them |
+| Transcript | Decided 2026-12-02: only "Open the transcript" ships; copying and exporting transcripts were removed |

@@ -182,40 +182,6 @@
     if (!id || !ctx.video) return;
     navigator.clipboard.writeText(`https://youtu.be/${id}?t=${Math.floor(ctx.video.currentTime)}`).then(() => ytx.hud(t("h_copied_link")));
   };
-  // note: the transcript markup changes between YouTube builds, so lines are found by their time stamps rather than by element names
-  const transcriptLines = () => {
-    const panel = document.querySelector("ytd-engagement-panel-section-list-renderer[target-id='engagement-panel-searchable-transcript']");
-    const lines = [];
-    for (const el of panel?.querySelectorAll("#content *") ?? []) {
-      if (el.children.length || el.closest(".ytx-find")) continue;
-      const stamp = el.textContent.trim();
-      if (!/^\d{1,2}:\d{2}(?::\d{2})?$/.test(stamp)) continue;
-      let seg = el.parentElement;
-      while (seg && seg.parentElement !== panel && seg.textContent.trim() === stamp) seg = seg.parentElement;
-      const text = seg.textContent.replace(stamp, "").replace(/\s+/g, " ").trim();
-      const t = ytx.parseDuration(stamp);
-      if (text && Number.isFinite(t) && lines.at(-1)?.t !== t) lines.push({ t, text });
-    }
-    return lines;
-  };
-  ytx.transcript = () => {
-    const lines = transcriptLines();
-    if (lines.length) return lines;
-    const panel = document.querySelector("ytd-engagement-panel-section-list-renderer[target-id='engagement-panel-searchable-transcript']");
-    const button = document.querySelector("ytd-video-description-transcript-section-renderer button, button[aria-label='Show transcript']");
-    if (!button) { ytx.hud(t("h_no_transcript")); return []; }
-    if (panel?.getAttribute("visibility") === "ENGAGEMENT_PANEL_VISIBILITY_EXPANDED") { ytx.hud(t("h_no_transcript")); return []; }
-    document.querySelector("#description-inline-expander #expand")?.click();
-    button.click();
-    ytx.hud(t("h_transcript_opening"));
-    return [];
-  };
-  const copyTranscript = async () => {
-    const lines = ytx.transcript();
-    if (!lines.length) return;
-    await navigator.clipboard.writeText(lines.map((l) => `${ytx.formatTime(l.t)} ${l.text}`).join("\n"));
-    ytx.hud(t("h_copied_transcript"));
-  };
   const autoTheater = (ctx) => {
     if (!ctx.settings.autoTheater || ctx.mobile || !ctx.watch || state.theaterFor === location.href) return;
     state.theaterFor = location.href;
@@ -280,7 +246,6 @@
     chapterPrev: () => jumpChapter(ytx.ctx, -1),
     chapterNext: () => jumpChapter(ytx.ctx, 1),
     copyLink: () => copyLink(ytx.ctx),
-    copyTranscript,
     setAB: ({ a, b, times }) => {
       state.ab = Number.isFinite(a) && Number.isFinite(b) && b > a ? { a, b, times: Number(times) || 0, done: 0 } : null;
       const v = ytx.ctx.video;

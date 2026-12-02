@@ -623,9 +623,6 @@
   "a_copyLink": {
     "message": "Copy link at current time"
   },
-  "a_copyTranscript": {
-    "message": "Copy transcript"
-  },
   "s_captionsAuto": {
     "message": "Turn on captions"
   },
@@ -808,12 +805,6 @@
   },
   "h_copied_link": {
     "message": "Link copied"
-  },
-  "h_copied_transcript": {
-    "message": "Transcript copied"
-  },
-  "h_no_transcript": {
-    "message": "No transcript on this video"
   },
   "h_saved_image": {
     "message": "Screenshot copied"
@@ -1688,9 +1679,6 @@
   "h_loop_done": {
     "message": "Loop done"
   },
-  "h_transcript_opening": {
-    "message": "Transcript opening, press again"
-  },
   "sp_privacy": {
     "message": "Privacy policy"
   },
@@ -1872,9 +1860,6 @@
   },
   "as_copyLink": {
     "message": "Copy link"
-  },
-  "as_copyTranscript": {
-    "message": "Transcript"
   },
   "as_reversePlaylist": {
     "message": "Reverse"
