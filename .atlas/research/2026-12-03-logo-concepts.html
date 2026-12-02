@@ -1,0 +1,255 @@
+<title>Commander Mark Concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one row per concept; master icon left, sizes and toolbar glyph right; palette switch drives every tile */
+:root {
+  --page: #F3F4F7; --card: #FFFFFF; --ink: #121A26; --muted: #5B6577; --line: #DCE0E8; --accent: #1B3A63;
+  --bar-light: #ECEDF1; --bar-dark: #2A2D33; --tint: #0A84FF;
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #0E131B; --card: #151C27; --ink: #E8ECF2; --muted: #8F9AAD; --line: #253041; --accent: #E9BE5E; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #0E131B; --card: #151C27; --ink: #E8ECF2; --muted: #8F9AAD; --line: #253041; --accent: #E9BE5E; color-scheme: dark; }
+
+.sheet { --bg: #1B3A63; --bg-top: #224675; --play: #E9BE5E; --ctl: #E9BE5E; --track: #345C90; --surface: #244B7E; }
+.sheet[data-palette="signal"] { --play: #FF5A43; }
+.sheet[data-palette="paper"] { --bg: #F6F1E6; --bg-top: #FBF8F1; --play: #F0442E; --ctl: #1B3A63; --track: #DED5C2; --surface: #EAE2D1; }
+.sheet.grey .tile { filter: grayscale(1); }
+
+body { background: var(--page); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+h1 { font: 700 2rem/1.15 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h2 { font: 600 1.25rem/1.2 var(--display); margin: 0; }
+p { margin: 0; max-width: 65ch; }
+.lede { color: var(--muted); }
+header { display: grid; gap: 10px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; background: var(--card); font-size: 14px; }
+.chip input { position: absolute; opacity: 0; }
+.chip:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.chip:has(input:focus-visible) { outline: 2px solid var(--tint); outline-offset: 2px; }
+.sw { width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; }
+.sw i { width: 8px; height: 8px; border-radius: 50%; }
+
+.group { display: grid; gap: 14px; }
+.concept { display: grid; grid-template-columns: 200px 1fr; gap: 28px; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.tile { aspect-ratio: 1; max-width: 100%; border-radius: 22.4%; background: linear-gradient(var(--bg-top), var(--bg)); display: grid; }
+.tile svg { width: 100%; height: 100%; }
+.master { width: 200px; }
+.info { display: grid; gap: 14px; align-content: start; }
+.info dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.info dt { color: var(--muted); font-size: 13px; padding-top: 1px; }
+.info dd { margin: 0; }
+.sizes { display: flex; flex-wrap: wrap; gap: 18px; align-items: end; }
+.size { display: grid; gap: 6px; justify-items: center; font: 11px var(--mono); color: var(--muted); }
+.bar { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-radius: 10px; }
+.bar.light { background: var(--bar-light); color: #1D1D1F; }
+.bar.dark { background: var(--bar-dark); color: #F2F2F7; }
+.bar .url { width: 90px; height: 22px; border-radius: 7px; background: currentColor; opacity: 0.1; }
+.bar .on { color: var(--tint); }
+.bar svg { display: block; }
+.bars { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.notes { display: grid; gap: 10px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 14px; }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+.decision { display: grid; grid-template-columns: auto 1fr; gap: 28px; padding: 24px; background: var(--card); border: 1px solid var(--accent); border-radius: 14px; }
+.pair { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; align-content: start; max-width: 300px; }
+.arrow { color: var(--muted); font-size: 20px; }
+.why { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+.why dt { font-weight: 600; }
+.why dd { margin: 0; color: var(--muted); max-width: 60ch; }
+@media (max-width: 760px) { .decision { grid-template-columns: 1fr; } .why { grid-template-columns: 1fr; gap: 2px; } .why dd { margin-bottom: 8px; } }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.option { display: grid; gap: 12px; align-content: start; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.option.pick { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.option .row { display: flex; gap: 14px; align-items: end; }
+.option h3 { font: 600 1rem/1.25 var(--display); margin: 0; }
+.option p { font-size: 14px; color: var(--muted); }
+.verdict { justify-self: start; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pick .verdict { border-color: var(--accent); color: var(--accent); }
+.ratio { font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .concept { grid-template-columns: 1fr; }
+  .master { width: 160px; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m-old" viewBox="0 0 100 100">
+    <path d="M24 44L50 22L76 44M24 64L50 42L76 64M24 84L50 62L76 84" fill="none" stroke="var(--ctl)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5) scale(0.9)"/>
+  </symbol>
+  <symbol id="m-dial-a" viewBox="0 0 100 100">
+    <path d="M69.92 66.71A26 26 0 1 1 69.92 33.29" fill="none" stroke="var(--track)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M69.92 66.71A26 26 0 1 1 41.11 25.57" fill="none" stroke="var(--ctl)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="41.11" cy="25.57" r="8" fill="var(--ctl)" stroke="var(--bg)" stroke-width="3"/>
+    <path d="M46 41L46 59L61 50Z" fill="var(--play)" stroke="var(--play)" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="m-dial-b" viewBox="0 0 100 100">
+    <path d="M69.92 66.71A26 26 0 1 1 69.92 33.29" fill="none" stroke="var(--ctl)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="69.92" cy="33.29" r="8.5" fill="var(--ctl)" stroke="var(--bg)" stroke-width="3"/>
+    <path d="M45 39L45 61L63 50Z" fill="var(--play)" stroke="var(--play)" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="m-seek-a" viewBox="0 0 100 100">
+    <path d="M39 24L39 58L68 41Z" fill="var(--play)" stroke="var(--play)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M25 75H75" stroke="var(--track)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M25 75H57" stroke="var(--ctl)" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="57" cy="75" r="8" fill="var(--ctl)" stroke="var(--bg)" stroke-width="3"/>
+  </symbol>
+  <symbol id="m-seek-b" viewBox="0 0 100 100">
+    <path d="M20 50H80" stroke="var(--track)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M20 50H44" stroke="var(--ctl)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M42 32L42 68L70 50Z" fill="var(--play)" stroke="var(--bg)" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/>
+    <path d="M42 32L42 68L70 50Z" fill="var(--play)" stroke="var(--play)" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="t-dial-a" viewBox="0 0 16 16">
+    <path d="M12.6 11.86A6 6 0 1 1 12.6 4.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="5.95" cy="2.36" r="2" fill="currentColor"/>
+    <path d="M6.5 5.5V10.5L10.5 8Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="t-dial-b" viewBox="0 0 16 16">
+    <path d="M12.6 11.86A6 6 0 1 1 12.6 4.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="12.6" cy="4.14" r="2" fill="currentColor"/>
+    <path d="M6.5 5.5V10.5L10.5 8Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="t-seek-a" viewBox="0 0 16 16">
+    <path d="M4 1.5V9.5L11 5.5Z" fill="currentColor"/>
+    <path d="M2 13.5H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="9" cy="13.5" r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="t-seek-b" viewBox="0 0 16 16">
+    <path d="M1.5 8H5M13 8H14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M6.5 3V13L13 8Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<main class="wrap sheet" id="sheet" data-palette="navy">
+  <header>
+    <span class="label">Commander for YouTube · logo decision · 2026-12-03</span>
+    <h1>Dial B in navy and gold</h1>
+    <p class="lede">A C you can drag, wrapped around a play button. It replaces the three gold chevrons and now ships as the app icon, the extension icons and the Safari toolbar button.</p>
+  </header>
+
+  <section class="decision" style="--bg:#1B3A63;--bg-top:#1B3A63;--ctl:#E9BE5E;--play:#E9BE5E">
+    <div class="pair">
+      <div class="size"><div class="tile" style="width:120px"><svg width="100%" height="100%" aria-hidden="true"><use href="#m-old"/></svg></div>before</div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="size"><div class="tile" style="width:120px"><svg width="100%" height="100%" aria-hidden="true"><use href="#m-dial-b"/></svg></div>after</div>
+      <div class="size"><div class="bars"><div class="bar light"><span class="url"></span><svg width="16" height="16" aria-hidden="true"><use href="#t-dial-b"/></svg><span class="on"><svg width="16" height="16" aria-hidden="true"><use href="#t-dial-b"/></svg></span></div><div class="bar dark"><span class="url"></span><svg width="16" height="16" aria-hidden="true"><use href="#t-dial-b"/></svg><span class="on"><svg width="16" height="16" aria-hidden="true"><use href="#t-dial-b"/></svg></span></div></div>toolbar</div>
+    </div>
+    <dl class="why">
+      <dt>Says video</dt><dd>The play triangle tells people at a glance that this is for video. The old chevrons read as a rank badge or "scroll to top".</dd>
+      <dt>Says control</dt><dd>The C has a handle on its tip, like a slider you can drag. Commander is about the viewer setting how YouTube behaves.</dd>
+      <dt>Says Commander</dt><dd>The ring is a C, so the name is in the mark without any text. No competitor in the 16 sampled uses a letter.</dd>
+      <dt>Small and plain</dt><dd>Three shapes only. It holds up as the 16 px toolbar button, in greyscale, and when Safari tints it blue.</dd>
+      <dt>Colour</dt><dd>Navy and gold kept: gold on navy is 6.7 : 1, sharpest of the options. 7 of 16 competitors are red, none are navy or gold, and it stays clear of YouTube's red and white.</dd>
+      <dt>Not chosen</dt><dd>Mixer looked like an audio app. Remote looked like a game controller. Dial A's two-tone ring faded in greyscale. Seek A and B worked but had no C and looked like any video player.</dd>
+    </dl>
+  </section>
+
+  <span class="label">Colour options weighed</span>
+
+  <section class="options" aria-label="Dial B colour options">
+    <article class="option pick" style="--bg:#1B3A63;--bg-top:#224675;--ctl:#E9BE5E;--play:#E9BE5E">
+      <span class="verdict">Recommended</span>
+      <div class="row"><div class="tile" style="width:120px">${dialB}</div><div class="tile" style="width:48px">${dialB}</div><div class="tile" style="width:29px">${dialB}</div></div>
+      <h3>Navy and gold (current)</h3>
+      <span class="ratio">gold on navy 6.7 : 1</span>
+      <p>Sharpest at small sizes. No sampled competitor uses these colours.</p>
+    </article>
+    <article class="option" style="--bg:#1B3A63;--bg-top:#224675;--ctl:#E9BE5E;--play:#FF5A43">
+      <span class="verdict">Allowed</span>
+      <div class="row"><div class="tile" style="width:120px">${dialB}</div><div class="tile" style="width:48px">${dialB}</div><div class="tile" style="width:29px">${dialB}</div></div>
+      <h3>Navy, gold C, red-orange play</h3>
+      <span class="ratio">red-orange on navy 3.8 : 1</span>
+      <p>Stronger video hint. Softer triangle at 32 px and a third colour.</p>
+    </article>
+    <article class="option" style="--bg:#1E7CF2;--bg-top:#4BA3FF;--ctl:#FFFFFF;--play:#FFFFFF">
+      <span class="verdict">Not advised</span>
+      <div class="row"><div class="tile" style="width:120px">${dialB}</div><div class="tile" style="width:48px">${dialB}</div><div class="tile" style="width:29px">${dialB}</div></div>
+      <h3>Safari blue</h3>
+      <span class="ratio">white on blue 4.0 : 1</span>
+      <p>Blends in next to Safari in the Dock. The toolbar icon gets Safari's tint anyway.</p>
+    </article>
+    <article class="option" style="--bg:#FF0000;--bg-top:#FF2B2B;--ctl:#FFFFFF;--play:#FFFFFF">
+      <span class="verdict">Not allowed</span>
+      <div class="row"><div class="tile" style="width:120px">${dialB}</div><div class="tile" style="width:48px">${dialB}</div><div class="tile" style="width:29px">${dialB}</div></div>
+      <h3>YouTube red and white</h3>
+      <span class="ratio">white on red 4.0 : 1</span>
+      <p>White play on red copies YouTube's trade dress, which its branding rules forbid. Shown only for comparison.</p>
+    </article>
+  </section>
+
+  <span class="label">Earlier rounds</span>
+
+  <div class="controls" role="group" aria-label="Preview options">
+    <span class="label">Palette</span>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="pal" id="pal-navy" value="navy" checked><span class="sw" style="background:#1B3A63"><i style="background:#E9BE5E"></i></span>Navy and gold (current)</label>
+      <label class="chip"><input type="radio" name="pal" id="pal-signal" value="signal"><span class="sw" style="background:#1B3A63"><i style="background:#FF5A43"></i></span>Navy with red-orange play</label>
+      <label class="chip"><input type="radio" name="pal" id="pal-paper" value="paper"><span class="sw" style="background:#F6F1E6;box-shadow:inset 0 0 0 1px #DED5C2"><i style="background:#F0442E"></i></span>Paper with red-orange play</label>
+    </div>
+    <label class="chip"><input type="checkbox" id="grey">Greyscale test</label>
+  </div>
+
+  <div id="concepts" style="display:grid;gap:28px"></div>
+
+  <section class="notes">
+    <h2>Colour and YouTube's rules</h2>
+    <ul>
+      <li>A red-orange triangle on navy reads as video at a glance and keeps the navy that none of the 16 sampled competitors use.</li>
+      <li>Out of bounds: a red tile with a white triangle, or red, white and near-black together. YouTube's branding rules name that colour combination and its product icons as trade dress.</li>
+      <li>Toolbar glyphs are black on transparent so Safari tints them; the blue version shows the active state on Mac.</li>
+      <li>Sizes 128 to 32 are the master scaled down. The 16 px toolbar glyph is a separate, simpler drawing.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const groups = [
+  { title: "Dial", items: [
+    { id: "dial-a", name: "Dial A · turned up", idea: "The C of Commander as a volume dial. The bright arc shows how far it has been turned; the knob sits where it stopped.", control: "A knob you have turned up.", small: "Knob merges into the ring; reads as a C around a play button.", risk: "Two-tone ring needs colour; in greyscale the track and fill get close." },
+    { id: "dial-b", name: "Dial B · handle at the tip", idea: "One solid C with a grab handle at its upper tip, as if you could drag the C closed.", control: "The letter itself is the slider.", small: "Cleanest of the four: ring, dot, triangle.", risk: "Lowest. Fewest shapes, survives greyscale and tint." }
+  ]},
+  { title: "Seek bar", items: [
+    { id: "seek-a", name: "Seek A · bar below", idea: "A play triangle above a seek bar with its handle half way.", control: "You decide where playback goes.", small: "Clear at 16 px: triangle plus one line.", risk: "Closest to a video player screen; keep the bar gold, not red." },
+    { id: "seek-b", name: "Seek B · play is the handle", idea: "The play triangle sits on the seek line as the playhead; the gold line behind it is what has played.", control: "You grab the play button and move it.", small: "A triangle on a line; the stubs left and right keep it from reading as a plain play icon.", risk: "One bold shape, so it holds up well; the line must stay thick enough to see at 32 px." }
+  ]}
+];
+const use = (id, size) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const card = c => `
+  <article class="concept" aria-label="${c.name}">
+    <div class="tile master" role="img" aria-label="${c.name} mark">${use("m-" + c.id, "100%")}</div>
+    <div class="info">
+      <h2>${c.name}</h2>
+      <dl>
+        <dt>Idea</dt><dd>${c.idea}</dd>
+        <dt>Control</dt><dd>${c.control}</dd>
+        <dt>At 16 px</dt><dd>${c.small}</dd>
+        <dt>Risk</dt><dd>${c.risk}</dd>
+      </dl>
+      <div class="sizes">
+        ${[128, 64, 32].map(s => `<div class="size"><div class="tile" style="width:${s}px">${use("m-" + c.id, s)}</div>${s}</div>`).join("")}
+        <div class="size"><div class="bars">
+          <div class="bar light"><span class="url"></span>${use("t-" + c.id, 16)}<span class="on">${use("t-" + c.id, 16)}</span></div>
+          <div class="bar dark"><span class="url"></span>${use("t-" + c.id, 16)}<span class="on">${use("t-" + c.id, 16)}</span></div>
+        </div>toolbar 16 · inactive, active</div>
+        <div class="size"><div class="bar light">${use("t-" + c.id, 32)}</div>32</div>
+      </div>
+    </div>
+  </article>`;
+document.getElementById("concepts").innerHTML = groups.map(g => `<section class="group"><span class="label">${g.title}</span>${g.items.map(card).join("")}</section>`).join("");
+document.querySelectorAll(".options .tile").forEach(t => t.innerHTML = use("m-dial-b", "100%"));
+const sheet = document.getElementById("sheet");
+document.querySelectorAll('input[name="pal"]').forEach(r => r.addEventListener("change", () => sheet.dataset.palette = r.value));
+document.getElementById("grey").addEventListener("change", e => sheet.classList.toggle("grey", e.target.checked));
+</script>

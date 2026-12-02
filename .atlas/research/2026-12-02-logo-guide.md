@@ -1,6 +1,6 @@
 # Logo guide: Commander for YouTube (2026-12-02)
 
-Status: pending (owner, 2026-12-02). Proposal only; nothing is drawn and the current icon stays until the owner returns to this. Raw research with every source: `.atlas/research/2026-12-02-logo-sources.md`.
+Status: chosen (owner, 2026-12-03): Dial B (C ring with a handle at its upper tip, play triangle inside), navy `#1B3A63` and gold `#E9BE5E`, flat. Rendered by `.atlas/runbooks/icon-render.swift`; toolbar moved from SVG to PNG 16/19/32/38. Not done yet: Icon Composer `.icon` file. Concepts and rejected options: `.atlas/research/2026-12-03-logo-concepts.html` (Mixer read as audio, Remote as gaming). Raw research with every source: `.atlas/research/2026-12-02-logo-sources.md`.
 
 ## 1. What is wrong with the current logo
 
