@@ -27,3 +27,5 @@ Internal tracking only; nothing in the shipped UI marks these. Delete a row once
 - No iPad is available. The owner accepts shipping v1 on the assumption that what passed on iPhone and Mac holds on iPad.
 - What that assumption covers: iPad loads the desktop site, so page features follow the Mac results (automated suites), and system behaviour (Background play, Audio mode, Play with sound) follows the iPhone results.
 - Not covered by either: the toolbar under the video with icons and names on a touch screen, and the narrow-window case where iPad may receive the mobile site while the settings still treat it as an iPad.
+- 2026-12-03: the app welcome screen has an iPad variant (address bar drawn at the top, extensions button described as a puzzle piece). Written without a device; the exact look of that button on iPadOS 26 and later is unconfirmed.
+- 2026-12-03: the app icon on iPad comes from the same `AppIcon.icon` document as the iPhone; never seen on an iPad.

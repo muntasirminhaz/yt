@@ -1,5 +1,6 @@
 function show(platform, enabled) {
     document.body.classList.add(`platform-${platform === "ipad" ? "ios" : platform}`);
+    document.body.classList.toggle("pad", platform === "ipad");
 
     if (typeof enabled === "boolean") {
         document.body.classList.toggle("state-on", enabled);

@@ -143,7 +143,7 @@ header p b {
     font: -apple-system-footnote;
 }
 
-body.platform-ios .demo.browser {
+body.platform-ios:not(.pad) .demo.browser {
     flex-direction: column-reverse;
 }
 
@@ -290,6 +290,8 @@ a {
 
 body:not(.platform-mac, .platform-ios) :is(.platform-mac, .platform-ios),
 body.platform-ios .platform-mac,
+body.pad .phone,
+body:not(.pad) .tablet,
 body.platform-mac .platform-ios,
 body:not(.state-on, .state-off) :is(.state-on, .state-off),
 body.state-on .state-off,
