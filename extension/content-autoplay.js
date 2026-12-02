@@ -33,13 +33,14 @@
   ytx.register({
     id: "autoplay",
     apply(ctx, reason) {
-      if (reason === "boot") browser.runtime.onMessage.addListener((msg) => { if (msg.type === "pauseOthers" && ctx.video && !ctx.video.paused) ytx.pause(ctx.video); });
+      if (reason === "boot") browser.runtime.onMessage.addListener((msg) => { if (msg.type === "pauseOthers") ytx.pause(ctx.video); });
       if (!ctx.settings.enabled) return;
       if (ctx.settings.autoplayOff && ctx.watch) setTimeout(() => autonavOff(ctx), 500);
       const video = ctx.video;
       if (video && !state.bound.has(video)) {
         state.bound.add(video);
         video.addEventListener("play", () => onPlay(ctx));
+        if (!video.paused) onPlay(ctx);
         video.addEventListener("timeupdate", () => { if (!video.paused) state.playingAt = performance.now(); });
       }
     },

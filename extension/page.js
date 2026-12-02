@@ -11,6 +11,7 @@
     let hiddenAt = -Infinity, blurAt = -Infinity, paused = null, pausedAt = -Infinity, userAt = -Infinity;
     const byUser = () => performance.now() - userAt < 1500;
     for (const type of ["touchend", "pointerup", "keydown", "ytx:hold"]) document.addEventListener(type, () => { userAt = performance.now(); }, true);
+    document.addEventListener("ytx:hold", () => { paused = null; pausedAt = -Infinity; });
     const session = navigator.mediaSession;
     if (session?.setActionHandler) {
       const set = session.setActionHandler.bind(session);
