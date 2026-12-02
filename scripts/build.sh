@@ -29,6 +29,17 @@ LOG="$LOGDIR/build-$PLATFORM-$CONFIG.log"
 if xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration "$CONFIG" -destination "$DEST" \
      -derivedDataPath "$LOGDIR/DerivedData" "${SIGN_ARGS[@]}" -quiet build >"$LOG" 2>&1; then
   echo "BUILD OK: $PLATFORM $CONFIG sign=$SIGN (log: ${LOG#"$ROOT"/})"
+  if [ "$PLATFORM" = macos ]; then
+    # A second Mac copy registers the extension again and Safari lists Commander twice.
+    for OTHER in Debug Release; do
+      STALE="$LOGDIR/DerivedData/Build/Products/$OTHER/$PRODUCT_NAME.app"
+      [ "$OTHER" = "$CONFIG" ] || [ ! -d "$STALE" ] || {
+        rm -rf "$STALE"
+        /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$STALE" >/dev/null 2>&1 || true
+        echo "removed the $OTHER Mac copy"
+      }
+    done
+  fi
 else
   echo "BUILD FAILED: $PLATFORM $CONFIG sign=$SIGN (log: ${LOG#"$ROOT"/})"
   grep -E 'error:' "$LOG" | sort -u | head -20
