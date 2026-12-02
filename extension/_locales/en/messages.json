@@ -1059,22 +1059,6 @@
     "message": "Resumed at",
     "description": "HUD pill shown before the time when a video resumes where you left off"
   },
-  "d_label": {
-    "message": "Defaults",
-    "description": "Label of the per-section defaults row"
-  },
-  "d_note": {
-    "message": "YouTube’s defaults turns everything in this section off, so YouTube behaves as it does on its own. Recommended applies our suggested values for this section.",
-    "description": "Note under the per-section defaults row"
-  },
-  "d_youtube": {
-    "message": "YouTube’s defaults",
-    "description": "Button: reset the section to YouTube’s own behaviour"
-  },
-  "d_recommended": {
-    "message": "Recommended",
-    "description": "Button: apply the recommended values for the section"
-  },
   "g_shorts": {
     "message": "Shorts",
     "description": "Settings group"

@@ -1,4 +1,4 @@
-const { SCHEMA, DEFAULTS, RELOAD, ACTIONS, NEEDS, t, el, button, renderRow, reveal, load, watch, save, PRESETS, device, neutral } = globalThis.ytx;
+const { SCHEMA, DEFAULTS, RELOAD, ACTIONS, NEEDS, t, el, button, renderRow, reveal, load, watch, device } = globalThis.ytx;
 const NS = "http://www.w3.org/2000/svg";
 const ICONS = {
   support: ["#34c759", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5", "M12 17h.01"],
@@ -62,12 +62,7 @@ const openBlock = (id, open = !blocks[id].classList.contains("open")) => {
   blocks[id].querySelector(".head").setAttribute("aria-expanded", String(open));
 };
 const entry = (id) => el("a", { href: "#" + id }, [tile(id), el("span", { textContent: t("g_" + id) })]);
-const apply = async (g, pick) => { await save(Object.fromEntries(g.rows.map((row) => [row.key, pick(row)]))); saved(g.rows.some((row) => RELOAD.has(row.key))); };
-const actions = (g) => el("div", { className: "row stack" }, [
-  el("span", { className: "text" }, [el("span", { className: "label", textContent: t("d_label") }), el("span", { className: "note", textContent: t("d_note") })]),
-  el("div", { className: "backup" }, [button(t("d_youtube"), () => apply(g, neutral)), button(t("d_recommended"), () => apply(g, (row) => row.recommended ?? PRESETS.recommended[row.key] ?? DEFAULTS[row.key]))]),
-]);
-const render = (g, s) => [...g.rows.flatMap((row) => [...(row.head ? [el("h3", { className: "sub", textContent: t(row.head) })] : []), renderRow(row, s)]), ...(g.id === "advanced" ? [] : [actions(g)])];
+const render = (g, s) => [...g.rows.flatMap((row) => [...(row.head ? [el("h3", { className: "sub", textContent: t(row.head) })] : []), renderRow(row, s)])];
 for (const g of groups) {
   nav.append(entry(g.id));
   sections[g.id] = el("section", { className: "group" }, render(g, settings));
