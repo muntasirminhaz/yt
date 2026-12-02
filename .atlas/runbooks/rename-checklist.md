@@ -14,7 +14,7 @@ After the rename, Safari treats the extension as new: enable it again in Safari 
 
 ## Still before the first archive
 
-- Icons done 2026-11-05 (direction A, brass chevrons on navy): iOS light, dark and tinted 1024 px, the ten macOS sizes, LaunchScreen LargeIcon, `extension/images/icon-*.png`, `Shared (App)/Resources/Icon.png`, toolbar SVG. Renderer: `.atlas/runbooks/icon-render.swift` (regenerate from it, never edit PNGs by hand).
+- Icons done 2026-11-05 (brass chevrons on navy), replaced 2026-12-03 by Dial B (gold C with handle around a play triangle, navy): iOS light, dark and tinted 1024 px, the ten macOS sizes, LaunchScreen LargeIcon, `extension/images/icon-*.png`, `Shared (App)/Resources/Icon.png`, toolbar PNGs. Kit: `.atlas/knowledge/brand/commander-logo/`. Renderer: `.atlas/runbooks/icon-render.swift` (regenerate from it, never edit PNGs by hand).
 - `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in the project file and `version` in `extension/manifest.json` should agree (1.0 / 1 / 1.0 today).
 
 ## Verify

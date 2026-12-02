@@ -10,10 +10,13 @@ WANT="$(printf '%s' "${2:-}" | tr '[:upper:]' '[:lower:]')"
 LIST="$ROOT/.atlas/tmp/build/devices.json"
 mkdir -p "$(dirname "$LIST")"
 xcrun devicectl list devices -j "$LIST" -q >/dev/null 2>&1
-UDID="$(jq -r --arg w "$WANT" '[.result.devices[] | select(.connectionProperties.tunnelState=="connected")
+UDID="$(jq -r --arg w "$WANT" '[.result.devices[] | select(.hardwareProperties.reality=="physical")
+  | select(.connectionProperties.pairingState=="paired" and .connectionProperties.tunnelState!="unavailable")
   | select((.hardwareProperties.platform // "") | test("iOS|iPadOS"))
-  | select((.deviceProperties.name | ascii_downcase) | contains($w))][0].hardwareProperties.udid // empty' "$LIST")"
-[ -n "$UDID" ] || { echo "no connected iPhone or iPad${WANT:+ matching '$WANT'}; unlock it, plug it in and trust this Mac (xcrun devicectl list devices)" >&2; exit 1; }
+  | select((.deviceProperties.name | ascii_downcase) | contains($w))]
+  | sort_by(.connectionProperties.tunnelState!="connected")[0].hardwareProperties.udid // empty' "$LIST")"
+[ -n "$UDID" ] && xcrun devicectl device info details --device "$UDID" -q >/dev/null 2>&1 \
+  || { echo "no connected iPhone or iPad${WANT:+ matching '$WANT'}; unlock it, plug it in and trust this Mac (xcrun devicectl list devices)" >&2; exit 1; }
 NAME="$(jq -r --arg u "$UDID" '.result.devices[] | select(.hardwareProperties.udid==$u) | .deviceProperties.name' "$LIST")"
 echo "Device: $NAME ($UDID)"
 

@@ -9,7 +9,7 @@ State: code and documents are ready for a first submission. What remains is the 
 | A1 | Skip video ads and Hide promoted videos on by default | Decided: stay on. Disclosed in the review notes. Remains the likeliest review question | `.atlas/research/2026-12-02-app-store-page.md` section 9 |
 | A2 | Background play on by default on iPhone and iPad | Decided: stays on. Disclosed in the review notes | Same |
 | A3 | Transcript | Decided and done: only "Open the transcript" ships; Copy transcript removed. Privacy mode and the cookies permission no longer exist | `.atlas/runbooks/review-notes.md` |
-| A4 | Logo | Pending by owner decision; the current icon is valid for submission | `.atlas/research/2026-12-02-logo-guide.md` |
+| A4 | Logo | Done 2026-12-03: Dial B, navy and gold, on every target | `.atlas/knowledge/brand/commander-logo/README.md` |
 | A5 | iPad | Ships on the strength of the iPhone and Mac tests; no iPad pass | `.atlas/runbooks/device-test-checklist.md` |
 
 ## B. Fixes
@@ -24,7 +24,7 @@ State: code and documents are ready for a first submission. What remains is the 
 | B6 | Description bullets true per device | Mini player bullet corrected to "Mac and iPad". Screenshot on iPhone not verified on the device |
 | B7 | Release build | Built for Mac and iPhone; Mac live suite 18 of 18 against it; installed on the iPhone, owner check pending |
 | B8 | "ai" live check | Passed on this run (it depends on what YouTube's search returns); the check now lists the titles it leaves visible |
-| B9 | Toolbar icon as PNG | Waits for the logo |
+| B9 | Toolbar icon as PNG | Done 2026-12-03: PNG 16, 19, 32, 38 |
 | B10 | Temporary features | Only one exists: Troubleshooting mode (Copy page info button and console logging). Off by default, behind a switch in Advanced |
 
 ## C. Apple account steps (owner)

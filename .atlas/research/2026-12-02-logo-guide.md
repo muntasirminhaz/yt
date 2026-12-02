@@ -1,6 +1,27 @@
 # Logo guide: Commander for YouTube (2026-12-02)
 
-Status: chosen (owner, 2026-12-03): Dial B (C ring with a handle at its upper tip, play triangle inside), navy `#1B3A63` and gold `#E9BE5E`, flat. Rendered by `.atlas/runbooks/icon-render.swift`; toolbar moved from SVG to PNG 16/19/32/38. Not done yet: Icon Composer `.icon` file. Concepts and rejected options: `.atlas/research/2026-12-03-logo-concepts.html` (Mixer read as audio, Remote as gaming). Raw research with every source: `.atlas/research/2026-12-02-logo-sources.md`.
+Status: shipped (owner, 2026-12-03), commits `a19b6bf` and later. Files, colours and geometry: `.atlas/knowledge/brand/commander-logo/README.md`. Sections 1 to 8 below are the original proposal, kept as the reasoning.
+
+## Decision (2026-12-03)
+
+| Item | Outcome |
+| --- | --- |
+| Mark | Dial B: gold C with a drag handle at its upper tip, play triangle inside. Section 2's C-ring, with the handle added so it reads as a control |
+| Colour | Navy `#1B3A63` and gold `#E9BE5E`, flat; red-orange triangle, Safari blue and YouTube red were weighed and rejected |
+| Why | Play triangle says video; handle says control; ring is the C; three shapes hold at 16 px and in greyscale; no sampled competitor uses navy, gold or a letter |
+| Rejected | Mixer (read as audio), Remote (read as gaming), Dial A (two-tone ring fades in greyscale), Seek A and B (no C, generic player) |
+| Concept sheet | `.atlas/research/2026-12-03-logo-concepts.html` |
+| Seen on device | Mac: Dock, welcome screen, Safari Extensions settings (no grey squircle), toolbar. iPhone: installed 2026-12-03 |
+
+## Open icon work
+
+| Item | Status |
+| --- | --- |
+| Icon Composer `.icon` file | Not made. Layers ready in the kit (`svg/layer-*.svg`); needs Icon Composer by hand. Mac shows the icon correctly without it today |
+| iPad | Same asset files; not installed on a physical iPad |
+| Support site favicon | Committed; live after the next push |
+| Acceptance check 3 (side by side with six competitors) | Not done |
+| Store screenshots (release checklist C6) | Not taken; will show the new icon | Raw research with every source: `.atlas/research/2026-12-02-logo-sources.md`.
 
 ## 1. What is wrong with the current logo
 
