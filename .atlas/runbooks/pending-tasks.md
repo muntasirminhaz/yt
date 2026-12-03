@@ -1,6 +1,6 @@
 # Pending tasks: Commander for YouTube (2026-12-04)
 
-State: the app, the listing text, the store images and the website pages are ready. What remains is App Store Connect, three website checks and the release itself. The archives to upload are the two dated 2026-12-04; the old ones are deleted. GitHub Pages is off and the `docs/` folder is gone, so the privacy policy text lives only in the cyberm3 site.
+State: the app, the listing text, the store images and the website pages are ready. What remains is App Store Connect, the release itself; the website checks are done. The Mac and iPhone test copies were rebuilt 2026-12-04 with the new address and links. The archives to upload are the two dated 2026-12-04; the old ones are deleted. GitHub Pages is off and the `docs/` folder is gone, so the privacy policy text lives only in the cyberm3 site.
 
 ## 1. App Store Connect (owner, in this order)
 
@@ -20,10 +20,10 @@ State: the app, the listing text, the store images and the website pages are rea
 
 | # | Task | Details | Status |
 | --- | --- | --- | --- |
-| 10 | Remove the extra SPF record | Cloudflare DNS: delete the TXT record `v=spf1 -all`, keep the Cloudflare one. Two SPF records are invalid | Open |
-| 11 | Test the mailbox | Send a message to `contact@cyberm3.com` from another account and confirm it arrives | Open, do before task 8 |
-| 12 | Turn off the bot-detection script | Cloudflare > Security > Bots: Bot Fight Mode and JavaScript Detections off. Removes the script Cloudflare adds to every page | Optional |
-| 12a | Confirm the old GitHub address is gone | Open `https://muntasirminhaz.github.io/yt/privacy`; it should say "not found" | Open, one look |
+| 10 | Remove the extra SPF record | Cloudflare DNS: delete the TXT record `v=spf1 -all`, keep the Cloudflare one. Two SPF records are invalid | Done 2026-12-04; one SPF record remains, checked |
+| 11 | Test the mailbox | Send a message to `contact@cyberm3.com` from another account and confirm it arrives | Done 2026-12-04, reported by the owner |
+| 12 | Turn off the bot-detection script | Cloudflare > Security > Bots: Bot Fight Mode and JavaScript Detections off. Removes the script Cloudflare adds to every page | Reported done by the owner; the script was still in the home page when checked 2026-12-04, so look again. Optional |
+| 12a | Confirm the old GitHub address is gone | Open `https://muntasirminhaz.github.io/yt/privacy`; it should say "not found" | Done 2026-12-04; the address shows GitHub's 404 page |
 
 ## 3. Available on request (Claude)
 
