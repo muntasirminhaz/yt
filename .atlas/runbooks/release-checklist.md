@@ -25,7 +25,7 @@ State: code and documents are ready for a first submission. What remains is the 
 | B7 | Release build | Rebuilt 2026-12-03 with the new icon for Mac and iPhone; installed on the iPhone. Owner check passed 2026-12-03 from screenshots: icon, Safari menu icon, settings page and welcome screen, light and dark, iPhone and Mac. The Mac live suite last ran against the 2026-12-02 build (18 of 18) |
 | B8 | "ai" live check | Passed on this run (it depends on what YouTube's search returns); the check now lists the titles it leaves visible |
 | B9 | Toolbar icon as PNG | Done 2026-12-03: PNG 16, 19, 32, 38, 48, 72 |
-| B10 | Temporary features | Only one exists: Troubleshooting mode (Copy page info button and console logging). Off by default, behind a switch in Advanced |
+| B10 | Temporary features | Only one exists: Troubleshooting mode (Copy page info button and console logging). Off by default, behind a switch in Advanced. Owner decided 2026-12-04: it stays in 1.0 |
 
 ## C. Apple account steps (owner)
 

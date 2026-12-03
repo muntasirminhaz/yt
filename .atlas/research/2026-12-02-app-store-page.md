@@ -67,6 +67,8 @@ Rules behind these choices:
 > • Works on youtube.com in Safari. It does not change the YouTube app.
 > • After installing, turn Commander on in Safari's extension settings and allow it on youtube.com.
 > • Commander is an independent product and is not affiliated with YouTube or Google.
+>
+> Screenshots show Big Buck Bunny © Blender Foundation, peach.blender.org, licensed under CC BY 3.0.
 
 Before using it: every bullet must be true on all three devices. Lines that are Mac or iPad only (mini player, screenshot) need "on Mac and iPad" added or must move out.
 
