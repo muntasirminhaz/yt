@@ -608,8 +608,8 @@
     "message": "Saved"
   },
   "support_email": {
-    "message": "xkmtrx@gmail.com",
-    "description": "Support contact shown on the Support page; change before release."
+    "message": "contact@cyberm3.com",
+    "description": "Support contact shown on the Support page."
   },
   "a_loopAB": {
     "message": "Loop a section"

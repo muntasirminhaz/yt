@@ -2,7 +2,7 @@
 
 Commander for YouTube is made by Cyber M3, an independent developer.
 
-Questions, bugs and ideas: xkmtrx@gmail.com. Say which device and Safari version you use and what you expected to happen. The Support page inside the extension's settings fills in the version and device for you.
+Questions, bugs and ideas: contact@cyberm3.com. Say which device and Safari version you use and what you expected to happen. The Support page inside the extension's settings fills in the version and device for you.
 
 ## Turning the extension on
 

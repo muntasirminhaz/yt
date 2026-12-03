@@ -6,7 +6,7 @@
 | App Store listing name | `Commander for YouTube` (entered when the App Store Connect record is created; "for YouTube" is the descriptor Google's brand page permits) |
 | Bundle IDs | `com.cyberm3.commander`, `com.cyberm3.commander.Extension` |
 | Extension name (`_locales`) | `Commander`; description unchanged |
-| GitHub repository | still `yt`, so the privacy and support URLs stay `https://muntasirminhaz.github.io/yt/`; if the repository is renamed, update `Main.html`, `extension/options.js` and the compliance skill |
+| GitHub repository | still `yt`, the privacy and support URLs moved to `https://cyberm3.com/commander-for-youtube/` on 2026-12-04; if the repository is renamed, update `Main.html`, `extension/options.js` and the compliance skill |
 
 Files changed: `Commander.xcodeproj/project.xcproj`, `scripts/env.sh`, `Shared (App)/ViewController.swift`, `Shared (App)/Resources/Base.lproj/Main.html`, `macOS (App)/Base.lproj/Main.storyboard`, `extension/_locales/en/messages.json`, `extension/options.js` and `extension/ui.js` (settings file name), `tests/live/*.mjs` (simulator storage path), `package.json`, `docs/privacy.md`, `README.md`, `CLAUDE.md`, `.claude/rules/*.md`, `.claude/skills/**`.
 

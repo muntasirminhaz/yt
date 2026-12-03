@@ -19,5 +19,5 @@ Permissions:
 
 What to try on https://www.youtube.com/watch?v=aqz-KE-bpKQ: the toolbar (under the player on iPhone and iPad, in the player on Mac) with speed and loop, and the Settings page: Quick setup, Toolbar, Playback, Ads and sponsors, Shorts, Clean up, Feeds, Watch page, Player, Captions, Theme, Shortcuts (Mac and iPad), Power tools, Creator tools, Advanced. Power tools and Creator tools are off by default. Copy and export buttons copy text to the clipboard or save the user's own settings or tracked-channel list.
 
-Privacy policy: https://muntasirminhaz.github.io/yt/privacy. Support: https://muntasirminhaz.github.io/yt/support.
+Privacy policy: https://cyberm3.com/commander-for-youtube/privacy/. Support: https://cyberm3.com/commander-for-youtube/support/.
 ```

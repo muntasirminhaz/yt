@@ -35,9 +35,9 @@ State: code and documents are ready for a first submission. What remains is the 
 | C2 | App Store Connect record | appstoreconnect.apple.com > Apps > + > New App. iOS and macOS, name "Commander for YouTube", bundle ID `com.cyberm3.commander`, price Free | Store page doc, sections 1 and 7 |
 | C3 | Listing text | Paste subtitle, promotional text, description, keywords, copyright | Store page doc, sections 2 and 3 |
 | C4 | Category and age rating | Utilities, secondary Productivity; 4+ | Store page doc, section 7 |
-| C5 | Privacy | Policy and support URLs (live); label "Data Not Collected" | Store page doc, section 8 |
+| C5 | Privacy | Policy `https://cyberm3.com/commander-for-youtube/privacy/` and support `https://cyberm3.com/commander-for-youtube/support/` (site not yet live 2026-12-04; must be live before submission), contact `contact@cyberm3.com`; label "Data Not Collected" | Store page doc, section 8 |
 | C6 | Screenshots (done 2026-12-03) | 16 final drafts built: 6 iPhone (1320 x 2868), 5 iPad (2064 x 2752), 5 Mac (2880 x 1800), in `.atlas/knowledge/store/screenshots/<device>/`; rebuilt by `python3 .atlas/runbooks/store-shots.py`. Blender's Big Buck Bunny (CC BY) in the player. Owner to approve, then upload | Store page doc, section 4 |
-| C7 | Archive and upload | Archives built 2026-12-03, version 1.0 (1), in Xcode Organizer; test export with distribution signing succeeded for both. Upload from Organizer once C2 exists | `.claude/skills/xcode-headless-build` |
+| C7 | Archive and upload | Archives rebuilt 2026-12-04 with the cyberm3.com links and address, version 1.0 (1), in Xcode Organizer; test export with distribution signing succeeded for both. Upload from Organizer once C2 exists | `.claude/skills/xcode-headless-build` |
 | C8 | TestFlight check | Install the uploaded build and run the device checklist once | `.atlas/runbooks/device-test-checklist.md` |
 | C9 | Submit for review | Paste the Notes for Review; choose manual release | `.atlas/runbooks/review-notes.md` |
 
