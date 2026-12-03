@@ -72,11 +72,13 @@ Before using it: every bullet must be true on all three devices. Lines that are 
 
 ## 4. Screenshots
 
+Built 2026-12-03: the final images, per-device headlines and crops are in `.atlas/runbooks/store-shots.py` and `.atlas/knowledge/store/screenshots/`. The table below is the original iPhone plan.
+
 Sizes to upload (smaller sizes are scaled by Apple):
 
 | Device | Size, pixels | How many |
 | --- | --- | --- |
-| iPhone | 1206 x 2622 portrait | 6 |
+| iPhone | 1320 x 2868 portrait (6.9-inch) | 6 |
 | iPad 13" | 2064 x 2752 portrait, or 2752 x 2064 landscape | 5 |
 | Mac | 2880 x 1800 | 5 |
 
@@ -89,7 +91,7 @@ Order (the first three are what search results show):
 | 1 | Your controls, right under the video | Watch page with the Commander toolbar: speed stepper, Audio, Loop, Sleep |
 | 2 | Keep listening | Audio mode on, speed at 1.5× |
 | 3 | A calmer page | Home feed in Compact list with Shorts and Mixes gone |
-| 4 | Skip what you don't watch | Progress bar with sponsor segments marked |
+| 4 | Any speed, light or dark | Watch page in dark at 1.5× (replaced the sponsor-segments shot 2026-12-03) |
 | 5 | Set up in one tap | Settings page with Quick setup at the top |
 | 6 | Private by design | Plain card: No account. No tracking. No data collected. |
 

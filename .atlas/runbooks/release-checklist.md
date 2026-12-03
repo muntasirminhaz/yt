@@ -36,7 +36,7 @@ State: code and documents are ready for a first submission. What remains is the 
 | C3 | Listing text | Paste subtitle, promotional text, description, keywords, copyright | Store page doc, sections 2 and 3 |
 | C4 | Category and age rating | Utilities, secondary Productivity; 4+ | Store page doc, section 7 |
 | C5 | Privacy | Policy and support URLs (live); label "Data Not Collected" | Store page doc, section 8 |
-| C6 | Screenshots | 6 iPhone (1206 x 2622), 5 iPad (2064 x 2752), 5 Mac (2880 x 1800); own or openly licensed video in the player | Store page doc, section 4 |
+| C6 | Screenshots (done 2026-12-03) | 16 final drafts built: 6 iPhone (1320 x 2868), 5 iPad (2064 x 2752), 5 Mac (2880 x 1800), in `.atlas/knowledge/store/screenshots/<device>/`; rebuilt by `python3 .atlas/runbooks/store-shots.py`. Blender's Big Buck Bunny (CC BY) in the player. Owner to approve, then upload | Store page doc, section 4 |
 | C7 | Archive and upload | Archives built 2026-12-03, version 1.0 (1), in Xcode Organizer; test export with distribution signing succeeded for both. Upload from Organizer once C2 exists | `.claude/skills/xcode-headless-build` |
 | C8 | TestFlight check | Install the uploaded build and run the device checklist once | `.atlas/runbooks/device-test-checklist.md` |
 | C9 | Submit for review | Paste the Notes for Review; choose manual release | `.atlas/runbooks/review-notes.md` |
@@ -44,6 +44,6 @@ State: code and documents are ready for a first submission. What remains is the 
 ## Order
 
 1. Done: owner check of the Release build.
-2. C1 and C2 (can start now).
-3. C6 screenshots, then C3 to C5.
+2. Done: C1. Open: C2.
+3. Done: C6 screenshots built. Next: C2, then C3 to C5.
 4. C7 to C9.
