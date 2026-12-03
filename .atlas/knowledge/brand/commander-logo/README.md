@@ -37,7 +37,7 @@ Gold on navy contrast: 6.7 : 1.
 | `png/toolbar-16`, `-19`, `-32`, `-38`, `-48`, `-72` | Safari toolbar button; 16 and 19 use the simplified drawing, 32 and up the full mark in black | `extension/images/`, `manifest.json` `action.default_icon` |
 | `png/large-128`, `-256`, `-384` | iOS launch screen | `LargeIcon.imageset/large.png`, `@2x`, `@3x` |
 | `png/icon-256.png` | App welcome screen | `Shared (App)/Resources/Icon.png` |
-| `png/favicon-64.png`, `png/apple-touch-icon-256.png` | Support site | `docs/assets/` |
+| `png/favicon-64.png`, `png/apple-touch-icon-256.png` | Support site | Formerly `docs/assets/`; the site is now the separate cyberm3 project |
 
 ## Regenerate
 

@@ -23,6 +23,7 @@ State: the app, the listing text, the store images and the website pages are rea
 | 10 | Remove the extra SPF record | Cloudflare DNS: delete the TXT record `v=spf1 -all`, keep the Cloudflare one. Two SPF records are invalid | Open |
 | 11 | Test the mailbox | Send a message to `contact@cyberm3.com` from another account and confirm it arrives | Open, do before task 8 |
 | 12 | Turn off the bot-detection script | Cloudflare > Security > Bots: Bot Fight Mode and JavaScript Detections off. Removes the script Cloudflare adds to every page | Optional |
+| 13a | Turn off GitHub Pages | GitHub > `yt` repository > Settings > Pages > Source "None". Do this before the commit that removes `docs/` is pushed | Open |
 
 ## 3. Available on request (Claude)
 
@@ -39,7 +40,7 @@ State: the app, the listing text, the store images and the website pages are rea
 | --- | --- | --- |
 | Store images | Approved | 2026-12-03 |
 | Maker name | "Cyber M3" on the pages and in the copyright line; the seller name on the listing stays the account holder's | 2026-12-03 |
-| Privacy and support pages | Live on cyberm3.com; the GitHub pages are pointers | 2026-12-04 |
+| Privacy and support pages | Live on cyberm3.com; the `docs/` folder is removed and GitHub Pages is to be turned off | 2026-12-04 |
 | Support address | `contact@cyberm3.com` in the app, the pages and the review notes | 2026-12-04 |
 | Troubleshooting mode | Stays in 1.0, off by default | 2026-12-04 |
 | Big Buck Bunny credit | Last line of the App Store description and on the website | 2026-12-04 |
