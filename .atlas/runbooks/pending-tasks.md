@@ -1,6 +1,6 @@
 # Pending tasks: Commander for YouTube (2026-12-04)
 
-State: the app, the listing text, the store images and the website pages are ready. What remains is App Store Connect, three website checks and the release itself.
+State: the app, the listing text, the store images and the website pages are ready. What remains is App Store Connect, three website checks and the release itself. The archives to upload are the two dated 2026-12-04; the old ones are deleted. GitHub Pages is off and the `docs/` folder is gone, so the privacy policy text lives only in the cyberm3 site.
 
 ## 1. App Store Connect (owner, in this order)
 
@@ -23,6 +23,7 @@ State: the app, the listing text, the store images and the website pages are rea
 | 10 | Remove the extra SPF record | Cloudflare DNS: delete the TXT record `v=spf1 -all`, keep the Cloudflare one. Two SPF records are invalid | Open |
 | 11 | Test the mailbox | Send a message to `contact@cyberm3.com` from another account and confirm it arrives | Open, do before task 8 |
 | 12 | Turn off the bot-detection script | Cloudflare > Security > Bots: Bot Fight Mode and JavaScript Detections off. Removes the script Cloudflare adds to every page | Optional |
+| 12a | Confirm the old GitHub address is gone | Open `https://muntasirminhaz.github.io/yt/privacy`; it should say "not found" | Open, one look |
 
 ## 3. Available on request (Claude)
 
@@ -39,7 +40,7 @@ State: the app, the listing text, the store images and the website pages are rea
 | --- | --- | --- |
 | Store images | Approved | 2026-12-03 |
 | Maker name | "Cyber M3" on the pages and in the copyright line; the seller name on the listing stays the account holder's | 2026-12-03 |
-| Privacy and support pages | Live on cyberm3.com; the `docs/` folder is removed and GitHub Pages is turned off | 2026-12-04 |
+| Privacy and support pages | Live on cyberm3.com; the `docs/` folder is removed and GitHub Pages is turned off. Checked 2026-12-04: `muntasirminhaz.github.io/yt/` returns "not found"; `/yt/privacy` was still served from GitHub's ten-minute cache at the time | 2026-12-04 |
 | Support address | `contact@cyberm3.com` in the app, the pages and the review notes | 2026-12-04 |
 | Troubleshooting mode | Stays in 1.0, off by default | 2026-12-04 |
 | Big Buck Bunny credit | Last line of the App Store description and on the website | 2026-12-04 |
