@@ -2,7 +2,7 @@
 
 Last updated: 3 December 2026
 
-Commander for YouTube is a Safari extension that adds playback and interface controls to youtube.com, with a small companion app. It is made by an individual developer.
+Commander for YouTube is a Safari extension that adds playback and interface controls to youtube.com, with a small companion app. It is made by Cyber M3, an independent developer.
 
 ## What is collected
 
