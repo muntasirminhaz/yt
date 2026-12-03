@@ -25,7 +25,7 @@ Status: proposal for the owner to approve or edit. Facts were read from Apple an
 | Subtitle, rejected alternative | 30 | Speed, background play, tidy. Dropped: background play is a paid YouTube Premium benefit, so it carries more review risk |
 | Promotional text | 170 | Speed stepper, background listening, loop, sleep timer and a cleaner page for YouTube in Safari. No account, no tracking, nothing leaves your device. (149) |
 | Keywords | 100 bytes | `speed,shorts,background,audio,sponsor,skip,ads,dislike,loop,pip,sleep,timer,captions,hide,extension` (99) |
-| Copyright | | 2026 followed by the seller name on the developer account |
+| Copyright | 2026 Cyber M3 | Brand name chosen by the owner 2026-12-03; the seller name on the listing stays the account holder's |
 | What's New | 4000 | Not shown for the first version |
 
 Rules behind these choices:
