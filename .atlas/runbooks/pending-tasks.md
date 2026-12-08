@@ -1,6 +1,6 @@
-# Pending tasks: Commander for YouTube (2026-12-07)
+# Pending tasks: Commander for YouTube (2026-12-08)
 
-State: the App Store Connect record exists (Apple ID 6843611090, SKU `commander-youtube-1`) with listing text, images, age rating and review notes entered for iOS and macOS on 2026-12-06. Builds are uploaded and checked through TestFlight. Both platforms were submitted on 2026-12-07 and are waiting for review. What remains is the release after approval.
+State: version 1.0 is live on the App Store for iPhone, iPad and Mac (`https://apps.apple.com/app/id6843611090`). iOS was released 2026-12-07, macOS after its approval (owner confirmed 2026-12-08). cyberm3.com links to the store page. Nothing blocks; what is left is optional or for a later version.
 
 ## 1. App Store Connect (owner, in this order)
 
@@ -15,22 +15,19 @@ State: the App Store Connect record exists (Apple ID 6843611090, SKU `commander-
 | 7 | TestFlight check | Install the uploaded build on the iPhone and the Mac, run `.atlas/runbooks/device-test-checklist.md` once. Confirm the Support page shows `contact@cyberm3.com` and the privacy and support links open cyberm3.com | Done 2026-12-07: iPhone and Mac TestFlight copies work (owner confirmed) |
 | 8 | Trader status (EU) | Declared "not a trader"; Digital Services Act compliance shows Active for 27 countries | Done 2026-12-06 |
 | 8a | Submit for review | Select the build on both version pages, then Add for Review; notes and manual release are already set | Done 2026-12-07: iOS 01:50, macOS 01:51, both "Waiting for Review" |
-| 9 | Release | After approval: put the App Store link on cyberm3.com in place of "Coming soon", then release the app | Later |
+| 9 | Release | iOS released 2026-12-07, macOS released after approval; cyberm3.com shows the App Store link, "Coming soon" is gone (checked 2026-12-08) | Done 2026-12-08 |
 
 ## 2. Available on request (Claude)
 
 | # | Task | When |
 | --- | --- | --- |
-| 10 | Walk through the New App form and each App Store Connect field | When task 1 starts |
-| 11 | Re-run the export test on the 2026-12-04 archives | Before task 6, if wanted; the earlier archives passed |
 | 12 | Build the iPhone Duo image set | Only if App Store Connect shows a Duo slot; raw captures are in `.atlas/knowledge/store/screenshots/duo/raw/` |
-| 13 | Draft the reply if App Review asks a question or rejects | After task 8 |
 
 ## 3. Current builds
 
 | Copy | State |
 | --- | --- |
-| Archives in Xcode Organizer | Two, dated 2026-12-04, version 1.0 (1), team-signed; the only ones to upload |
+| Archives in Xcode Organizer | Two, dated 2026-12-04, version 1.0 (1); these are the released builds. The next upload needs a higher version or build number |
 | Mac test copy | TestFlight 1.0 (1) in `/Applications`; the local Release build was removed 2026-12-07 |
 | iPhone test copy | Release build of 2026-12-04, installed on the device |
 
